@@ -144,7 +144,7 @@ function CustomGroup({ category, words }: { category: CustomCategory; words: Sav
         </div>
       )}
       {words.length === 0 ? (
-        <p className="saved-empty">Empty. Move a word here with its category menu.</p>
+        <p className="saved-empty">Empty. Move a word here with its 📁 button.</p>
       ) : (
         <WordList words={words} />
       )}
@@ -175,19 +175,26 @@ function WordList({ words }: { words: SavedWord[] }) {
               <span aria-hidden="true">🔊</span>
             </button>
           )}
-          <select
-            className="saved-move"
-            aria-label={`Category for ${w.word}`}
-            value={w.category && saved.custom.some((c) => c.id === w.category) ? w.category : ''}
-            onChange={(e) => saved.move(w.word, e.target.value || null)}
-          >
-            <option value="">{TOPIC_LABEL[defaultCategory(w.word).topic]}</option>
-            {saved.custom.map((c) => (
-              <option key={c.id} value={c.id}>
-                {c.name}
-              </option>
-            ))}
-          </select>
+          {/* A folder icon over the browser's own menu, made invisible: the
+              phone's native picker and keyboard use, at the size of an icon.
+              With no categories of your own there is nowhere to move a word. */}
+          {saved.custom.length > 0 && (
+            <span className="saved-icon saved-move" title="Move to a category">
+              <span aria-hidden="true">📁</span>
+              <select
+                aria-label={`Move ${w.word} to a category`}
+                value={w.category && saved.custom.some((c) => c.id === w.category) ? w.category : ''}
+                onChange={(e) => saved.move(w.word, e.target.value || null)}
+              >
+                <option value="">{TOPIC_LABEL[defaultCategory(w.word).topic]} (ready-made)</option>
+                {saved.custom.map((c) => (
+                  <option key={c.id} value={c.id}>
+                    {c.name}
+                  </option>
+                ))}
+              </select>
+            </span>
+          )}
           <button
             type="button"
             className="saved-icon"
