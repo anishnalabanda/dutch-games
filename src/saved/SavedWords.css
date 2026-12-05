@@ -1,0 +1,217 @@
+/* Saved-words sidebar: a corner button on every page, a drawer from the right. */
+
+/* Room under the last thing on a page, so the corner button never hides it. */
+#root {
+  padding-bottom: 4.5rem;
+}
+
+.saved-toggle {
+  position: fixed;
+  right: var(--space-3);
+  bottom: var(--space-3);
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--panel);
+  color: var(--paper);
+  font-family: var(--font-heading);
+  font-size: var(--text-base);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.35);
+  cursor: pointer;
+}
+.saved-toggle:hover,
+.saved-toggle:focus-visible {
+  border-color: var(--amber);
+  outline: none;
+}
+.saved-toggle-count,
+.saved-head-count,
+.saved-group-count {
+  color: var(--amber);
+  font-family: var(--font-heading);
+}
+
+.saved-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  background: rgb(0 0 0 / 0.45);
+}
+
+.saved-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 31;
+  width: min(24rem, 100vw);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  background: var(--board);
+  border-left: 1px solid var(--line);
+  animation: saved-slide var(--transition-base);
+}
+@keyframes saved-slide {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+.saved-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.saved-head h2 {
+  font-size: var(--text-lg);
+}
+.saved-head .saved-icon {
+  margin-left: auto;
+}
+
+.saved-empty {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.saved-group {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  padding: var(--space-2) var(--space-3);
+}
+.saved-group > summary {
+  cursor: pointer;
+  font-family: var(--font-heading);
+  font-size: var(--text-md);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  padding: var(--space-1) 0;
+}
+.saved-group-custom {
+  border-color: var(--amber);
+}
+.saved-group-tag {
+  margin-left: var(--space-2);
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  text-transform: none;
+}
+.saved-group-actions {
+  display: flex;
+  gap: var(--space-3);
+  padding-bottom: var(--space-1);
+}
+
+.saved-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+.saved-word {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) 0;
+  border-top: 1px solid var(--line);
+}
+.saved-word-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.saved-word-nl {
+  font-weight: 600;
+}
+.saved-word-gloss {
+  color: var(--muted);
+  font-size: var(--text-sm);
+  overflow-wrap: anywhere;
+}
+
+.saved-icon {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--paper);
+  cursor: pointer;
+}
+.saved-icon:hover,
+.saved-icon:focus-visible {
+  border-color: var(--amber);
+  outline: none;
+}
+
+.saved-move {
+  flex: none;
+  /* One width, so the buttons beside it line up from row to row. */
+  width: 8.5rem;
+  min-height: 2rem;
+  background: var(--board);
+  color: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font-size: var(--text-xs);
+}
+
+.saved-form {
+  display: flex;
+  gap: var(--space-2);
+  padding-bottom: var(--space-1);
+}
+.saved-form input {
+  flex: 1;
+  min-width: 0;
+  padding: var(--space-1) var(--space-2);
+  background: var(--board);
+  color: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.saved-form input:focus {
+  border-color: var(--amber);
+  outline: none;
+}
+.saved-new {
+  margin-top: auto;
+  padding-top: var(--space-2);
+}
+
+.saved-text-btn {
+  padding: var(--space-1) 0;
+  border: none;
+  background: none;
+  color: var(--amber);
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+.saved-text-btn:disabled {
+  color: var(--muted);
+  cursor: not-allowed;
+}
+.saved-text-btn:hover:not(:disabled),
+.saved-text-btn:focus-visible {
+  text-decoration: underline;
+  outline: none;
+}

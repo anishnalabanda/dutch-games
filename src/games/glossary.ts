@@ -1915,9 +1915,14 @@ export const glossary: Record<string, GlossEntry> = {
   fietscursus: { gloss: 'cycling course' },
 }
 
+/** The glossary key for a word as it appears in a text: lowercase, outer punctuation off. */
+export function normaliseWord(raw: string): string {
+  return raw.toLowerCase().replace(/^[^a-zà-ÿ]+|[^a-zà-ÿ]+$/g, '')
+}
+
 /** Looks a word up, ignoring case and surrounding punctuation. */
 export function lookupWord(raw: string): GlossEntry | null {
-  const word = raw.toLowerCase().replace(/^[^a-zà-ÿ]+|[^a-zà-ÿ]+$/g, '')
+  const word = normaliseWord(raw)
   if (word.length === 0) return null
   return glossary[word] ?? knmGlossary[word] ?? null
 }

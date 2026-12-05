@@ -111,6 +111,55 @@
 .word-tile:focus .word-tile-gloss {
   display: block;
 }
+/* With tool buttons the gloss takes the pointer, and stays open while a
+   button has focus. The ::after bridges the 4px gap above the word, so moving
+   the mouse up to the button does not close it on the way. */
+.word-tile:focus-within .word-tile-gloss-tools {
+  display: flex;
+}
+.word-tile:hover .word-tile-gloss-tools,
+.word-tile:focus .word-tile-gloss-tools {
+  display: flex;
+}
+.word-tile-gloss-tools {
+  align-items: center;
+  gap: var(--space-2);
+  pointer-events: auto;
+  cursor: default;
+}
+.word-tile-gloss-tools::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 6px;
+}
+.word-tile-tool {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2rem;
+  min-height: 2rem;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  color: var(--amber);
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+.word-tile-tool:hover,
+.word-tile-tool:focus-visible {
+  border-color: var(--amber);
+  outline: none;
+}
+.word-tile-tool-on {
+  border-color: var(--amber);
+  background: var(--amber);
+  color: var(--ink);
+}
 
 /* Tooltip (generic) */
 .tooltip-wrapper {

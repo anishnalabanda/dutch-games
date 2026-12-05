@@ -237,8 +237,24 @@ being written next to it. Use it for every Dutch sentence a game shows: **not** 
 (a block, an option) is a `role="radio"` element with `tabIndex={0}` and Enter/Space
 handling instead, so it can hold `GlossedText` (see Bericht bouwstenen). Words that are a
 noun in one reading and a verb form in another (`werk`, `vraag`, `fiets`) are deliberately
-not flagged as verbs. When a game adds new Dutch text, add its new words to the glossary;
+not flagged as verbs. A game can wrap its screen in `<WordToolsContext.Provider value>`
+(`src/components/wordTools.ts`) to give every tooltip two buttons: **＋** saves the word to
+the saved-words sidebar, and **🔊** says it with browser TTS (`speakDutch` in
+`luisteren/speech.ts`, the voice chosen in Luisteren). Their clicks are stopped there, so
+using them inside an answer chip does not pick it. Only the KNM games turn them on (the
+owner's choice, December 2026); another game can by wrapping its screen the same way.
+When a game adds new Dutch text, add its new words to the glossary;
 `npm run check:content` lists the missing ones for the games it covers.
+
+### Saved words (the sidebar)
+A **Saved words** button in the corner of every page opens a drawer (`src/saved/`) listing
+the words saved with ＋, grouped by category. Each word lands in a ready-made category of
+its own, by word type or topic, never by the game it was saved from: verbs by the glossary's
+`verb` flag, every other word from `saved/wordCategories.ts`. `npm run check:content` fails
+when a glossary word has no line there, so **a new glossary word needs a category too**. The
+owner can make, rename and delete their own categories and move a word into one; deleting a
+category sends its words back to their ready-made ones. Everything is one value under
+`nl.saved.words`, which syncs like progress, belongs to no game and is not private.
 
 ### Which language each string is in (strict)
 The split is by role, not by screen:

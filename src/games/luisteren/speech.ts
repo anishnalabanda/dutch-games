@@ -126,6 +126,50 @@ export interface SpeakOptions {
   onEnd?: () => void
 }
 
+/** False when the browser has no speech synthesis at all. */
+export const speechSupported = synth !== null
+
+/** The voice chosen in a Luisteren game, else the best Dutch one on the device. */
+function savedVoice(): SpeechSynthesisVoice | null {
+  if (!synth) return null
+  const voices = dutchVoices(synth.getVoices())
+  const uri = readSavedVoice()
+  return voices.find((v) => v.voiceURI === uri) ?? voices[0] ?? null
+}
+
+/**
+ * Say Dutch text without the hook: for a single word from a tooltip, which
+ * should not load the voice list once per word on the page.
+ */
+export function speakDutch(text: string, options: SpeakOptions = {}) {
+  const engine = synth
+  if (!engine) return
+  const v = options.voice ?? savedVoice()
+  // One utterance per sentence: Chrome's Google voices stop after about 15
+  // seconds of a single utterance, so a whole voicemail would be cut off.
+  const parts = splitSentences(text)
+  parts.forEach((part, i) => {
+    const utterance = new SpeechSynthesisUtterance(part)
+    utterance.lang = v?.lang ?? 'nl-NL'
+    if (v) utterance.voice = v
+    utterance.rate = options.slow ? SLOW_RATE : NORMAL_RATE
+    if (options.pitch) utterance.pitch = options.pitch
+    if (i === 0 && options.onStart) utterance.onstart = options.onStart
+    if (i === parts.length - 1 && options.onEnd) {
+      utterance.onend = options.onEnd
+      utterance.onerror = options.onEnd
+    }
+    const start = () => {
+      track(utterance)
+      engine.speak(utterance)
+    }
+    if (i === 0 && !options.queue) clearThen(start)
+    // Queued behind a cancel that is still waiting: it has to wait too, or the cancel would drop it.
+    else if (afterClear.length > 0) afterClear.push(start)
+    else start()
+  })
+}
+
 export interface DutchSpeech {
   /** False when the browser has no speech synthesis at all. */
   supported: boolean
@@ -168,34 +212,8 @@ export function useDutchSpeech(): DutchSpeech {
   }, [])
 
   const speak = useCallback(
-    (text: string, options: SpeakOptions = {}) => {
-      const engine = synth
-      if (!engine) return
-      const v = options.voice ?? voice
-      // One utterance per sentence: Chrome's Google voices stop after about 15
-      // seconds of a single utterance, so a whole voicemail would be cut off.
-      const parts = splitSentences(text)
-      parts.forEach((part, i) => {
-        const utterance = new SpeechSynthesisUtterance(part)
-        utterance.lang = v?.lang ?? 'nl-NL'
-        if (v) utterance.voice = v
-        utterance.rate = options.slow ? SLOW_RATE : NORMAL_RATE
-        if (options.pitch) utterance.pitch = options.pitch
-        if (i === 0 && options.onStart) utterance.onstart = options.onStart
-        if (i === parts.length - 1 && options.onEnd) {
-          utterance.onend = options.onEnd
-          utterance.onerror = options.onEnd
-        }
-        const start = () => {
-          track(utterance)
-          engine.speak(utterance)
-        }
-        if (i === 0 && !options.queue) clearThen(start)
-        // Queued behind a cancel that is still waiting: it has to wait too, or the cancel would drop it.
-        else if (afterClear.length > 0) afterClear.push(start)
-        else start()
-      })
-    },
+    (text: string, options: SpeakOptions = {}) =>
+      speakDutch(text, { ...options, voice: options.voice ?? voice ?? undefined }),
     [voice],
   )
 
@@ -207,7 +225,7 @@ export function useDutchSpeech(): DutchSpeech {
   }, [])
 
   return {
-    supported: synth !== null,
+    supported: speechSupported,
     noDutchVoice: loaded && voice === null,
     voices,
     voice,
