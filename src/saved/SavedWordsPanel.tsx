@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { lookupWord } from '../games/glossary'
 import { speakDutch, speechSupported } from '../games/luisteren/speech'
-import { CATEGORIES, CATEGORY_LABEL, defaultCategory } from './categories'
+import { TOPICS, TOPIC_LABEL, WORD_TYPES, defaultCategory } from './categories'
 import { useSavedWords, type CustomCategory, type SavedWord } from './SavedWords'
 import './SavedWords.css'
 
 /**
  * The saved-words sidebar, on every page: a button in the corner opens a drawer
- * with the words grouped by category, your own categories first.
+ * with the words grouped by topic, then word type, your own categories first.
  */
 export function SavedWordsPanel() {
   const saved = useSavedWords()
@@ -71,15 +71,24 @@ export function SavedWordsPanel() {
               <CustomGroup key={c.id} category={c} words={inCustom(c)} />
             ))}
 
-            {CATEGORIES.map((c) => {
-              const words = ready.filter((w) => defaultCategory(w.word) === c.id)
+            {TOPICS.map((t) => {
+              const words = ready.filter((w) => defaultCategory(w.word).topic === t.id)
               if (words.length === 0) return null
               return (
-                <details key={c.id} className="saved-group" open>
+                <details key={t.id} className="saved-group" open>
                   <summary>
-                    {c.label} <span className="saved-group-count">{words.length}</span>
+                    {t.label} <span className="saved-group-count">{words.length}</span>
                   </summary>
-                  <WordList words={words} />
+                  {WORD_TYPES.map((type) => {
+                    const ofType = words.filter((w) => defaultCategory(w.word).type === type.id)
+                    if (ofType.length === 0) return null
+                    return (
+                      <section key={type.id} className="saved-type">
+                        <h3 className="saved-type-head">{type.label}</h3>
+                        <WordList words={ofType} />
+                      </section>
+                    )
+                  })}
                 </details>
               )
             })}
@@ -172,7 +181,7 @@ function WordList({ words }: { words: SavedWord[] }) {
             value={w.category && saved.custom.some((c) => c.id === w.category) ? w.category : ''}
             onChange={(e) => saved.move(w.word, e.target.value || null)}
           >
-            <option value="">{CATEGORY_LABEL[defaultCategory(w.word)]}</option>
+            <option value="">{TOPIC_LABEL[defaultCategory(w.word).topic]}</option>
             {saved.custom.map((c) => (
               <option key={c.id} value={c.id}>
                 {c.name}

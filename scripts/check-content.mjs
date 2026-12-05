@@ -453,12 +453,15 @@ for (const theme of lw.THEMES) {
 }
 console.log(`luisteren woorden: ${lw.words.length} words in ${lw.THEMES.length} themes`)
 
-// Saved words: every glossary word lands in a ready-made category when saved.
-// Verbs go by their flag; every other word needs a line in wordCategories.ts.
+// Saved words: every glossary word lands in a ready-made topic and word type
+// when saved, so every word needs a line in wordCategories.ts, and a verb
+// (by its glossary flag) must be listed as one.
 const wc = await import(`${base}/../saved/wordCategories.ts`)
 const allGloss = { ...kg.knmGlossary, ...glossary.glossary }
 for (const [word, entry] of Object.entries(allGloss)) {
-  if (!entry.verb) ok(word in wc.WORD_CATEGORY, `saved words: "${word}" has no category in src/saved/wordCategories.ts`)
+  const listed = wc.WORD_CATEGORY[word]
+  ok(listed, `saved words: "${word}" has no category in src/saved/wordCategories.ts`)
+  if (listed && entry.verb) ok(listed.type === 'verbs', `saved words: "${word}" is a verb but listed under ${listed.type}`)
 }
 for (const word of Object.keys(wc.WORD_CATEGORY)) {
   ok(word in allGloss, `saved words: "${word}" in wordCategories.ts is not in any glossary`)
