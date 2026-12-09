@@ -4,14 +4,14 @@ import { speakDutch, speechSupported } from '../games/luisteren/speech'
 import { TOPICS, TOPIC_LABEL, WORD_TYPES, defaultCategory } from './categories'
 import { useSavedWords, type CustomCategory, type SavedWord } from './SavedWords'
 import { wordParts, type WordParts } from './wordParts'
+import { readGuessOn, readMarks, writeGuessOn, writeMarks, type Mark } from './guessMarks'
 import './SavedWords.css'
-
-type Mark = 'right' | 'wrong'
 
 /**
  * Guess mode: the English is blurred until tapped, then the word is marked
- * right or wrong. The marks last for this visit only; the on/off switch is
- * remembered on this device (no `nl.` prefix, so it never syncs).
+ * right or wrong. The switch and the marks are kept on this device
+ * (`guessMarks.ts`): turning the mode off and on again, or reloading, keeps
+ * every tick; only Reset or sign out clears them.
  */
 interface Guess {
   on: boolean
@@ -21,15 +21,6 @@ interface Guess {
   mark: (word: string, m: Mark) => void
 }
 const GuessContext = createContext<Guess | null>(null)
-const GUESS_KEY = '__saved_guess__'
-
-function readGuessOn(): boolean {
-  try {
-    return localStorage.getItem(GUESS_KEY) === 'on'
-  } catch {
-    return false
-  }
-}
 
 /**
  * The saved-words sidebar, on every page: a button in the corner opens a drawer
@@ -41,29 +32,30 @@ export function SavedWordsPanel() {
   const closeRef = useRef<HTMLButtonElement>(null)
   const open = saved?.open ?? false
   const [guessOn, setGuessOn] = useState(readGuessOn)
-  const [revealed, setRevealed] = useState<Set<string>>(() => new Set())
-  const [marks, setMarks] = useState<Record<string, Mark>>({})
+  const [marks, setMarks] = useState(readMarks)
+  // A marked word has been seen, so it opens with its meaning showing.
+  const [revealed, setRevealed] = useState<Set<string>>(() => new Set(Object.keys(marks)))
 
   const resetGuess = () => {
     setRevealed(new Set())
     setMarks({})
+    writeMarks({})
   }
   const toggleGuess = () => {
-    const next = !guessOn
-    setGuessOn(next)
-    resetGuess()
-    try {
-      localStorage.setItem(GUESS_KEY, next ? 'on' : 'off')
-    } catch {
-      /* private mode: the switch just isn't remembered */
-    }
+    setGuessOn(!guessOn)
+    writeGuessOn(!guessOn)
   }
   const guess: Guess = {
     on: guessOn,
     revealed,
     marks,
     reveal: (word) => setRevealed((s) => new Set(s).add(word)),
-    mark: (word, m) => setMarks((all) => ({ ...all, [word]: m })),
+    mark: (word, m) =>
+      setMarks((all) => {
+        const next = { ...all, [word]: m }
+        writeMarks(next)
+        return next
+      }),
   }
   // Counted over the words still saved, so removing a marked word cannot skew the tally.
   const current = saved?.words.map((w) => marks[w.word]) ?? []

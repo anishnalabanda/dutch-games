@@ -7,6 +7,7 @@ import { supabase } from './supabaseClient'
 import { clearEmail, getEmail, normaliseEmail, setEmail } from '../auth/identity'
 import { CLOUD_SYNC_ENABLED } from '../config'
 import { clearClaudeKey } from '../ai/key'
+import { clearMarks } from '../saved/guessMarks'
 
 interface StoreContextValue {
   store: ProgressStore
@@ -46,6 +47,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         await localStore.clear()
         // The API key is the owner's money: it leaves with the address.
         clearClaudeKey()
+        // Guess mode's ticks belong to this address's saved words.
+        clearMarks()
         clearEmail()
         setEmailState(null)
       },

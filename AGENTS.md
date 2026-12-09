@@ -258,8 +258,10 @@ owner can make, rename and delete their own categories and move a word into one;
 category sends its words back to their ready-made ones. Everything is one value under
 `nl.saved.words`, which syncs like progress, belongs to no game and is not private.
 **Guess mode** (a switch at the top of the drawer) blurs each English meaning until it is
-tapped, then offers ✓/✗ to mark it, with a tally. The marks last for the visit only and are
-never saved; the switch is kept in `__saved_guess__` (no `nl.` prefix, so it never syncs).
+tapped, then offers ✓/✗ to mark it, with a tally. The switch and the marks are kept on the
+device (`saved/guessMarks.ts`, keys `__saved_guess__` and `__saved_guess_marks__`, no `nl.`
+prefix, so they never sync): turning the mode off and on, or reloading, keeps every tick.
+Only **Reset** or sign out clears them.
 **Word parts**: under a compound's meaning the drawer shows the words it is written with,
 each over its own English (`kies + pijn`, *molar · pain*), hidden in guess mode until the
 meaning is shown. They come from `saved/wordParts.ts`, written and checked by hand (an
