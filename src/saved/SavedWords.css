@@ -152,6 +152,40 @@
   overflow-wrap: anywhere;
 }
 
+/* Word parts: each part of a compound over its own English. */
+.saved-parts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-1);
+  margin-top: var(--space-1);
+}
+.saved-part {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--space-1);
+}
+.saved-part-plus {
+  color: var(--muted);
+  font-size: var(--text-sm);
+  line-height: 1.4;
+}
+.saved-part-col {
+  display: inline-flex;
+  flex-direction: column;
+  padding: 0 var(--space-1);
+  border-left: 2px solid var(--line);
+}
+.saved-part-nl {
+  color: var(--paper);
+  font-size: var(--text-sm);
+  line-height: 1.4;
+}
+.saved-part-en {
+  color: var(--muted);
+  font-size: var(--text-xs);
+}
+
 /* Guess mode: the switch and the tally under the header. */
 .saved-guess-bar {
   display: flex;

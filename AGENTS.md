@@ -260,6 +260,12 @@ category sends its words back to their ready-made ones. Everything is one value 
 **Guess mode** (a switch at the top of the drawer) blurs each English meaning until it is
 tapped, then offers ✓/✗ to mark it, with a tally. The marks last for the visit only and are
 never saved; the switch is kept in `__saved_guess__` (no `nl.` prefix, so it never syncs).
+**Word parts**: under a compound's meaning the drawer shows the words it is written with,
+each over its own English (`kies + pijn`, *molar · pain*), hidden in guess mode until the
+meaning is shown. They come from `saved/wordParts.ts`, written and checked by hand (an
+automatic split gives `heb + ben` and the wrong sense of `kies`), so a new compound in the
+glossary needs a line there to get its parts. `npm run check:content` checks that every
+listed word is in a glossary and that its parts join back into it.
 
 ### Which language each string is in (strict)
 The split is by role, not by screen:

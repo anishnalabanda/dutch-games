@@ -468,6 +468,18 @@ for (const word of Object.keys(wc.WORD_CATEGORY)) {
 }
 console.log(`saved words: ${Object.keys(wc.WORD_CATEGORY).length} words categorised`)
 
+// Word parts: each listed compound is a glossary word, has two or more parts,
+// every part glossed, and the parts join back into the word (hyphens aside).
+const wp = await import(`${base}/../saved/wordParts.ts`)
+for (const [word, parts] of Object.entries(wp.WORD_PARTS)) {
+  ok(word in allGloss, `word parts: "${word}" is not in any glossary`)
+  ok(parts.length >= 2, `word parts: "${word}" has fewer than two parts`)
+  for (const [nl, en] of parts) ok(nl && en, `word parts: "${word}" has a part without Dutch or English`)
+  const joined = parts.map(([nl]) => nl).join('').replaceAll('-', '')
+  ok(joined === word.replaceAll('-', ''), `word parts: "${word}" parts join to "${joined}"`)
+}
+console.log(`word parts: ${Object.keys(wp.WORD_PARTS).length} compounds split`)
+
 if (problems.length) {
   console.log(`\n${problems.length} PROBLEM(S):`)
   for (const p of problems) console.log(' -', p)
