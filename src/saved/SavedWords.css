@@ -50,7 +50,7 @@
   right: 0;
   bottom: 0;
   z-index: 31;
-  width: min(24rem, 100vw);
+  width: min(30rem, 100vw);
   overflow-y: auto;
   display: flex;
   flex-direction: column;
@@ -150,6 +150,121 @@
   color: var(--muted);
   font-size: var(--text-sm);
   overflow-wrap: anywhere;
+}
+
+/* Guess mode: the switch and the tally under the header. */
+.saved-guess-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+.saved-guess-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-3) var(--space-1) var(--space-1);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--panel);
+  color: var(--paper);
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+.saved-guess-toggle:hover,
+.saved-guess-toggle:focus-visible {
+  border-color: var(--amber);
+  outline: none;
+}
+.saved-guess-knob {
+  width: 2rem;
+  height: 1.1rem;
+  border-radius: var(--radius-pill);
+  background: var(--line);
+  position: relative;
+  transition: background var(--transition-base);
+}
+.saved-guess-knob::after {
+  content: "";
+  position: absolute;
+  top: 0.15rem;
+  left: 0.15rem;
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  background: var(--paper);
+  transition: transform var(--transition-base);
+}
+.saved-guess-toggle[aria-checked="true"] .saved-guess-knob {
+  background: var(--amber);
+}
+.saved-guess-toggle[aria-checked="true"] .saved-guess-knob::after {
+  transform: translateX(0.9rem);
+  background: var(--ink);
+}
+.saved-guess-score {
+  display: inline-flex;
+  gap: var(--space-2);
+  font-family: var(--font-heading);
+  font-size: var(--text-base);
+}
+.saved-guess-right {
+  color: var(--ok);
+}
+.saved-guess-wrong {
+  color: var(--alert);
+}
+.saved-guess-left {
+  color: var(--muted);
+}
+.saved-guess-bar .saved-text-btn {
+  margin-left: auto;
+}
+
+/* The hidden meaning: blurred text, tap to show. */
+.saved-word-blur {
+  align-self: flex-start;
+  padding: 0;
+  border: none;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  filter: blur(5px);
+  user-select: none;
+}
+.saved-word-blur:hover {
+  filter: blur(4px);
+}
+.saved-word-blur:focus-visible {
+  outline: 1px dashed var(--amber);
+  outline-offset: 2px;
+}
+
+.saved-mark {
+  display: inline-flex;
+  gap: var(--space-1);
+}
+.saved-icon.saved-mark-right {
+  color: var(--ok);
+}
+.saved-icon.saved-mark-wrong {
+  color: var(--alert);
+}
+.saved-icon.saved-mark-right[aria-pressed="true"] {
+  background: var(--ok);
+  border-color: var(--ok);
+  color: var(--ink);
+}
+.saved-icon.saved-mark-wrong[aria-pressed="true"] {
+  background: var(--alert);
+  border-color: var(--alert);
+  color: var(--ink);
+}
+.saved-word-right .saved-word-nl {
+  color: var(--ok);
+}
+.saved-word-wrong .saved-word-nl {
+  color: var(--alert);
 }
 
 .saved-icon {

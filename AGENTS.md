@@ -257,6 +257,9 @@ topic and type too**. The
 owner can make, rename and delete their own categories and move a word into one; deleting a
 category sends its words back to their ready-made ones. Everything is one value under
 `nl.saved.words`, which syncs like progress, belongs to no game and is not private.
+**Guess mode** (a switch at the top of the drawer) blurs each English meaning until it is
+tapped, then offers ✓/✗ to mark it, with a tally. The marks last for the visit only and are
+never saved; the switch is kept in `__saved_guess__` (no `nl.` prefix, so it never syncs).
 
 ### Which language each string is in (strict)
 The split is by role, not by screen:

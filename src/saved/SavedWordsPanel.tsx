@@ -1,44 +1,112 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react'
-import { lookupWord } from '../games/glossary'
-import { speakDutch, speechSupported } from '../games/luisteren/speech'
-import { TOPICS, TOPIC_LABEL, WORD_TYPES, defaultCategory } from './categories'
-import { useSavedWords, type CustomCategory, type SavedWord } from './SavedWords'
-import './SavedWords.css'
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+  type FormEvent,
+} from "react";
+import { lookupWord } from "../games/glossary";
+import { speakDutch, speechSupported } from "../games/luisteren/speech";
+import { TOPICS, TOPIC_LABEL, WORD_TYPES, defaultCategory } from "./categories";
+import {
+  useSavedWords,
+  type CustomCategory,
+  type SavedWord,
+} from "./SavedWords";
+import "./SavedWords.css";
+
+type Mark = "right" | "wrong";
+
+/**
+ * Guess mode: the English is blurred until tapped, then the word is marked
+ * right or wrong. The marks last for this visit only; the on/off switch is
+ * remembered on this device (no `nl.` prefix, so it never syncs).
+ */
+interface Guess {
+  on: boolean;
+  revealed: Set<string>;
+  marks: Record<string, Mark>;
+  reveal: (word: string) => void;
+  mark: (word: string, m: Mark) => void;
+}
+const GuessContext = createContext<Guess | null>(null);
+const GUESS_KEY = "__saved_guess__";
+
+function readGuessOn(): boolean {
+  try {
+    return localStorage.getItem(GUESS_KEY) === "on";
+  } catch {
+    return false;
+  }
+}
 
 /**
  * The saved-words sidebar, on every page: a button in the corner opens a drawer
  * with the words grouped by topic, then word type, your own categories first.
  */
 export function SavedWordsPanel() {
-  const saved = useSavedWords()
-  const toggleRef = useRef<HTMLButtonElement>(null)
-  const closeRef = useRef<HTMLButtonElement>(null)
-  const open = saved?.open ?? false
+  const saved = useSavedWords();
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const open = saved?.open ?? false;
+  const [guessOn, setGuessOn] = useState(readGuessOn);
+  const [revealed, setRevealed] = useState<Set<string>>(() => new Set());
+  const [marks, setMarks] = useState<Record<string, Mark>>({});
+
+  const resetGuess = () => {
+    setRevealed(new Set());
+    setMarks({});
+  };
+  const toggleGuess = () => {
+    const next = !guessOn;
+    setGuessOn(next);
+    resetGuess();
+    try {
+      localStorage.setItem(GUESS_KEY, next ? "on" : "off");
+    } catch {
+      /* private mode: the switch just isn't remembered */
+    }
+  };
+  const guess: Guess = {
+    on: guessOn,
+    revealed,
+    marks,
+    reveal: (word) => setRevealed((s) => new Set(s).add(word)),
+    mark: (word, m) => setMarks((all) => ({ ...all, [word]: m })),
+  };
+  // Counted over the words still saved, so removing a marked word cannot skew the tally.
+  const current = saved?.words.map((w) => marks[w.word]) ?? [];
+  const right = current.filter((m) => m === "right").length;
+  const wrong = current.filter((m) => m === "wrong").length;
 
   useEffect(() => {
-    if (!open) return
-    closeRef.current?.focus()
+    if (!open) return;
+    closeRef.current?.focus();
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') saved?.setOpen(false)
-    }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [open, saved])
+      if (e.key === "Escape") saved?.setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open, saved]);
 
-  if (!saved) return null
+  if (!saved) return null;
   const close = () => {
-    saved.setOpen(false)
-    toggleRef.current?.focus()
-  }
+    saved.setOpen(false);
+    toggleRef.current?.focus();
+  };
 
-  const custom = saved.custom
-  const inCustom = (c: CustomCategory) => saved.words.filter((w) => w.category === c.id)
-  const known = new Set(custom.map((c) => c.id))
+  const custom = saved.custom;
+  const inCustom = (c: CustomCategory) =>
+    saved.words.filter((w) => w.category === c.id);
+  const known = new Set(custom.map((c) => c.id));
   // A word whose custom category is gone (deleted on another device) falls back to its ready-made one.
-  const ready = saved.words.filter((w) => !w.category || !known.has(w.category))
+  const ready = saved.words.filter(
+    (w) => !w.category || !known.has(w.category),
+  );
 
   return (
-    <>
+    <GuessContext.Provider value={guess}>
       <button
         ref={toggleRef}
         type="button"
@@ -46,24 +114,70 @@ export function SavedWordsPanel() {
         aria-expanded={open}
         onClick={() => saved.setOpen(!open)}
       >
-        Saved words <span className="saved-toggle-count">{saved.words.length}</span>
+        Saved words{" "}
+        <span className="saved-toggle-count">{saved.words.length}</span>
       </button>
 
       {open && (
         <>
           <div className="saved-backdrop" onClick={close} />
-          <aside className="saved-panel" role="dialog" aria-modal="true" aria-label="Saved words">
+          <aside
+            className="saved-panel"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Saved words"
+          >
             <header className="saved-head">
               <h2>Saved words</h2>
               <span className="saved-head-count">{saved.words.length}</span>
-              <button ref={closeRef} type="button" className="saved-icon" aria-label="Close" onClick={close}>
+              <button
+                ref={closeRef}
+                type="button"
+                className="saved-icon"
+                aria-label="Close"
+                onClick={close}
+              >
                 ✕
               </button>
             </header>
 
+            {saved.words.length > 0 && (
+              <div className="saved-guess-bar">
+                <button
+                  type="button"
+                  className="saved-guess-toggle"
+                  role="switch"
+                  aria-checked={guessOn}
+                  onClick={toggleGuess}
+                >
+                  <span className="saved-guess-knob" aria-hidden="true" />
+                  Guess mode
+                </button>
+                {guessOn && (
+                  <>
+                    <span className="saved-guess-score" aria-live="polite">
+                      <span className="saved-guess-right">✓ {right}</span>
+                      <span className="saved-guess-wrong">✗ {wrong}</span>
+                      <span className="saved-guess-left">
+                        {saved.words.length - right - wrong} left
+                      </span>
+                    </span>
+                    <button
+                      type="button"
+                      className="saved-text-btn"
+                      onClick={resetGuess}
+                    >
+                      Reset
+                    </button>
+                  </>
+                )}
+              </div>
+            )}
+
             {saved.words.length === 0 && (
               <p className="saved-empty">
-                Nothing saved yet. In a KNM game, hover or tap a word and press ＋ in its tooltip.
+                Nothing saved yet. In a KNM game, hover or tap a word and press
+                ＋ in its tooltip.
               </p>
             )}
 
@@ -72,50 +186,62 @@ export function SavedWordsPanel() {
             ))}
 
             {TOPICS.map((t) => {
-              const words = ready.filter((w) => defaultCategory(w.word).topic === t.id)
-              if (words.length === 0) return null
+              const words = ready.filter(
+                (w) => defaultCategory(w.word).topic === t.id,
+              );
+              if (words.length === 0) return null;
               return (
                 <details key={t.id} className="saved-group" open>
                   <summary>
-                    {t.label} <span className="saved-group-count">{words.length}</span>
+                    {t.label}{" "}
+                    <span className="saved-group-count">{words.length}</span>
                   </summary>
                   {WORD_TYPES.map((type) => {
-                    const ofType = words.filter((w) => defaultCategory(w.word).type === type.id)
-                    if (ofType.length === 0) return null
+                    const ofType = words.filter(
+                      (w) => defaultCategory(w.word).type === type.id,
+                    );
+                    if (ofType.length === 0) return null;
                     return (
                       <section key={type.id} className="saved-type">
                         <h3 className="saved-type-head">{type.label}</h3>
                         <WordList words={ofType} />
                       </section>
-                    )
+                    );
                   })}
                 </details>
-              )
+              );
             })}
 
             <NewCategory />
           </aside>
         </>
       )}
-    </>
-  )
+    </GuessContext.Provider>
+  );
 }
 
-function CustomGroup({ category, words }: { category: CustomCategory; words: SavedWord[] }) {
-  const saved = useSavedWords()!
-  const [renaming, setRenaming] = useState(false)
-  const [name, setName] = useState(category.name)
+function CustomGroup({
+  category,
+  words,
+}: {
+  category: CustomCategory;
+  words: SavedWord[];
+}) {
+  const saved = useSavedWords()!;
+  const [renaming, setRenaming] = useState(false);
+  const [name, setName] = useState(category.name);
 
   const submit = (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault()
-    saved.renameCategory(category.id, name)
-    setRenaming(false)
-  }
+    e.preventDefault();
+    saved.renameCategory(category.id, name);
+    setRenaming(false);
+  };
 
   return (
     <details className="saved-group saved-group-custom" open>
       <summary>
-        {category.name} <span className="saved-group-count">{words.length}</span>
+        {category.name}{" "}
+        <span className="saved-group-count">{words.length}</span>
         <span className="saved-group-tag">yours</span>
       </summary>
       {renaming ? (
@@ -129,95 +255,166 @@ function CustomGroup({ category, words }: { category: CustomCategory; words: Sav
           <button type="submit" className="saved-text-btn">
             Save
           </button>
-          <button type="button" className="saved-text-btn" onClick={() => setRenaming(false)}>
+          <button
+            type="button"
+            className="saved-text-btn"
+            onClick={() => setRenaming(false)}
+          >
             Cancel
           </button>
         </form>
       ) : (
         <div className="saved-group-actions">
-          <button type="button" className="saved-text-btn" onClick={() => setRenaming(true)}>
+          <button
+            type="button"
+            className="saved-text-btn"
+            onClick={() => setRenaming(true)}
+          >
             Rename
           </button>
-          <button type="button" className="saved-text-btn" onClick={() => saved.deleteCategory(category.id)}>
+          <button
+            type="button"
+            className="saved-text-btn"
+            onClick={() => saved.deleteCategory(category.id)}
+          >
             Delete category
           </button>
         </div>
       )}
       {words.length === 0 ? (
-        <p className="saved-empty">Empty. Move a word here with its 📁 button.</p>
+        <p className="saved-empty">
+          Empty. Move a word here with its 📁 button.
+        </p>
       ) : (
         <WordList words={words} />
       )}
     </details>
-  )
+  );
 }
 
 function WordList({ words }: { words: SavedWord[] }) {
-  const saved = useSavedWords()!
+  const saved = useSavedWords()!;
+  const guess = useContext(GuessContext)!;
   return (
     <ul className="saved-list">
-      {words.map((w) => (
-        <li key={w.word} className="saved-word">
-          <div className="saved-word-text">
-            <span lang="nl" className="saved-word-nl">
-              {w.word}
-            </span>
-            <span className="saved-word-gloss">{lookupWord(w.word)?.gloss ?? ''}</span>
-          </div>
-          {speechSupported && (
+      {words.map((w) => {
+        const gloss = lookupWord(w.word)?.gloss ?? "";
+        const hidden = guess.on && !guess.revealed.has(w.word);
+        const mark = guess.on ? guess.marks[w.word] : undefined;
+        return (
+          <li
+            key={w.word}
+            className={`saved-word${mark ? ` saved-word-${mark}` : ""}`}
+          >
+            <div className="saved-word-text">
+              <span lang="nl" className="saved-word-nl">
+                {w.word}
+              </span>
+              {hidden ? (
+                <button
+                  type="button"
+                  className="saved-word-gloss saved-word-blur"
+                  aria-label={`Show the meaning of ${w.word}`}
+                  onClick={() => guess.reveal(w.word)}
+                >
+                  <span aria-hidden="true">{gloss}</span>
+                </button>
+              ) : (
+                <span className="saved-word-gloss">{gloss}</span>
+              )}
+            </div>
+            {guess.on && !hidden && (
+              <span
+                className="saved-mark"
+                role="group"
+                aria-label={`Did you know ${w.word}?`}
+              >
+                <button
+                  type="button"
+                  className="saved-icon saved-mark-right"
+                  aria-label="I got it right"
+                  aria-pressed={mark === "right"}
+                  title="I got it right"
+                  onClick={() => guess.mark(w.word, "right")}
+                >
+                  ✓
+                </button>
+                <button
+                  type="button"
+                  className="saved-icon saved-mark-wrong"
+                  aria-label="I got it wrong"
+                  aria-pressed={mark === "wrong"}
+                  title="I got it wrong"
+                  onClick={() => guess.mark(w.word, "wrong")}
+                >
+                  ✗
+                </button>
+              </span>
+            )}
+            {speechSupported && (
+              <button
+                type="button"
+                className="saved-icon"
+                aria-label={`Hear ${w.word}`}
+                title="Hear it in Dutch"
+                onClick={() => speakDutch(w.word)}
+              >
+                <span aria-hidden="true">🔊</span>
+              </button>
+            )}
+            {/* A folder icon over the browser's own menu, made invisible: the
+              phone's native picker and keyboard use, at the size of an icon.
+              With no categories of your own there is nowhere to move a word. */}
+            {saved.custom.length > 0 && (
+              <span
+                className="saved-icon saved-move"
+                title="Move to a category"
+              >
+                <span aria-hidden="true">📁</span>
+                <select
+                  aria-label={`Move ${w.word} to a category`}
+                  value={
+                    w.category && saved.custom.some((c) => c.id === w.category)
+                      ? w.category
+                      : ""
+                  }
+                  onChange={(e) => saved.move(w.word, e.target.value || null)}
+                >
+                  <option value="">
+                    {TOPIC_LABEL[defaultCategory(w.word).topic]} (ready-made)
+                  </option>
+                  {saved.custom.map((c) => (
+                    <option key={c.id} value={c.id}>
+                      {c.name}
+                    </option>
+                  ))}
+                </select>
+              </span>
+            )}
             <button
               type="button"
               className="saved-icon"
-              aria-label={`Hear ${w.word}`}
-              title="Hear it in Dutch"
-              onClick={() => speakDutch(w.word)}
+              aria-label={`Remove ${w.word}`}
+              title="Remove"
+              onClick={() => saved.remove(w.word)}
             >
-              <span aria-hidden="true">🔊</span>
+              ✕
             </button>
-          )}
-          {/* A folder icon over the browser's own menu, made invisible: the
-              phone's native picker and keyboard use, at the size of an icon.
-              With no categories of your own there is nowhere to move a word. */}
-          {saved.custom.length > 0 && (
-            <span className="saved-icon saved-move" title="Move to a category">
-              <span aria-hidden="true">📁</span>
-              <select
-                aria-label={`Move ${w.word} to a category`}
-                value={w.category && saved.custom.some((c) => c.id === w.category) ? w.category : ''}
-                onChange={(e) => saved.move(w.word, e.target.value || null)}
-              >
-                <option value="">{TOPIC_LABEL[defaultCategory(w.word).topic]} (ready-made)</option>
-                {saved.custom.map((c) => (
-                  <option key={c.id} value={c.id}>
-                    {c.name}
-                  </option>
-                ))}
-              </select>
-            </span>
-          )}
-          <button
-            type="button"
-            className="saved-icon"
-            aria-label={`Remove ${w.word}`}
-            title="Remove"
-            onClick={() => saved.remove(w.word)}
-          >
-            ✕
-          </button>
-        </li>
-      ))}
+          </li>
+        );
+      })}
     </ul>
-  )
+  );
 }
 
 function NewCategory() {
-  const saved = useSavedWords()!
-  const [name, setName] = useState('')
+  const saved = useSavedWords()!;
+  const [name, setName] = useState("");
   const submit = (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault()
-    saved.addCategory(name)
-    setName('')
-  }
+    e.preventDefault();
+    saved.addCategory(name);
+    setName("");
+  };
   return (
     <form className="saved-form saved-new" onSubmit={submit}>
       <input
@@ -230,5 +427,5 @@ function NewCategory() {
         Add
       </button>
     </form>
-  )
+  );
 }
