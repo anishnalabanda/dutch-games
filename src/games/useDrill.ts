@@ -86,22 +86,30 @@ export interface Drill<T> {
  * every run, so the order is never memorised, and `done` means every item has
  * been answered correctly first time: not merely answered correctly once.
  */
-export function useDrill<T extends DrillItem>(key: string, items: T[]): Drill<T> {
+export function useDrill<T extends DrillItem>(key: string, items: T[], pool: T[] = items): Drill<T> {
   const { state: saved, loaded, save } = useGameProgress<DrillState>(key, initialDrillState)
   const state = useMemo(() => clean(saved, items), [saved, items])
   const [queue, setQueue] = useState<string[]>([])
   const [missed, setMissed] = useState(false)
   const [masteredNow, setMasteredNow] = useState(false)
   const [round, setRound] = useState(0)
-  const built = useRef(false)
+  const builtFor = useRef<T[] | null>(null)
 
-  // Build the working queue once, from whatever was still unmastered at load.
+  // Build the working queue from whatever is still unmastered at load, and
+  // again whenever the game narrows or widens the pool (a section filter).
+  // Mastery is still saved against every item, so a filter loses nothing.
   useEffect(() => {
-    if (!loaded || built.current) return
-    built.current = true
-    const remaining = items.filter((item) => !state.mastered.includes(item.id))
+    if (!loaded || builtFor.current === pool) return
+    const rebuilding = builtFor.current !== null
+    builtFor.current = pool
+    const remaining = pool.filter((item) => !state.mastered.includes(item.id))
     setQueue(shuffle(remaining).map((item) => item.id))
-  }, [loaded, items, state.mastered])
+    if (rebuilding) {
+      setMissed(false)
+      setMasteredNow(false)
+      setRound((r) => r + 1)
+    }
+  }, [loaded, pool, state.mastered])
 
   const current = queue.length > 0 ? (items.find((item) => item.id === queue[0]) ?? null) : null
 
@@ -140,11 +148,11 @@ export function useDrill<T extends DrillItem>(key: string, items: T[]): Drill<T>
 
   const restart = useCallback(() => {
     save({ ...initialDrillState, bestStreak: state.bestStreak })
-    setQueue(shuffle(items).map((item) => item.id))
+    setQueue(shuffle(pool).map((item) => item.id))
     setMissed(false)
     setMasteredNow(false)
     setRound((r) => r + 1)
-  }, [items, save, state.bestStreak])
+  }, [pool, save, state.bestStreak])
 
   return {
     loaded,

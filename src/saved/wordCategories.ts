@@ -88,7 +88,7 @@ const WORDS: Record<TopicId, Partial<Record<WordTypeId, string>>> = {
   },
   work: {
     nouns: `
-      aanmaning aansprakelijkheidsverzekering acceptgiro administratie advertentie afdeling
+      software developer aanmaning aansprakelijkheidsverzekering acceptgiro administratie advertentie afdeling
       aftrekpost aow aow-uitgaven aow-uitkering arbeidsconflict arbeidsmarkt
       arbeidsongeschiktheidsverzekering arbeidsovereenkomst arbeidsvoorwaarden arbeidswensen
       arbo-formulier arbodienst arbowet assistente avonddienst baan baas banen bank banken bankpas
@@ -239,7 +239,7 @@ const WORDS: Record<TopicId, Partial<Record<WordTypeId, string>>> = {
   },
   shopping: {
     nouns: `
-      aanbieding aankoop aardbeien abonnement abonnementen alcohol appel appels appeltaart avondeten
+      pasta aanbieding aankoop aardbeien abonnement abonnementen alcohol appel appels appeltaart avondeten
       bakker bakkerij beschuit bestelling bon bonen boodschappen boterham braderie brie brood buffet
       caissière cent cheddar chinees curry ei eieren eierkoeken etenswaren etiket euro fles flessen
       fruit garantie gehakt gerecht groente groentesoep ham ijsje ingrediënten italiaan kaas kaneel
@@ -412,7 +412,7 @@ const WORDS: Record<TopicId, Partial<Record<WordTypeId, string>>> = {
       voeren vond voorkomt vul vullen vult waren was weet weten wijzigen wil wilde willen wilt
       wisselen word worden wordt zal zat zet zetten zijn zoek zoeken zoekt zullen`,
     adjectives: `
-      aangepaste aanvullende aanwezig afhankelijk afwezig algemeen algemene apart aparte automatisch
+      saai aangepaste aanvullende aanwezig afhankelijk afwezig algemeen algemene apart aparte automatisch
       basis belangrijk belangrijke belangrijker belangrijkste bepaalde beschikbare best beter
       betrokken bewust bijtende bijzondere blauw blauwe bruin bruine chemisch dicht donker donkerder
       droog druk eigen erge eventuele extra fijne fout gebroken gebruikelijk gebruikte geel geheim

@@ -370,8 +370,28 @@ for (const theme of kd.KNM_THEMES) {
   knmTotal += list.length
 }
 console.log(`knm: ${knmTotal} questions in ${kd.KNM_THEMES.filter(t => t.questions.length > 0).length} of ${kd.KNM_THEMES.length} themes`)
+// Spreken, Patronen nazeggen: unique ids, every section filled, short safe
+// sentences (no omdat: the golden rule is want), all of it glossed.
+const sp = await import(`${base}/spreken/patronen/data.ts`)
+const spIds = new Set()
+for (const it of sp.patterns) {
+  ok(!spIds.has(it.id), `spreken patronen ${it.id}: id appears twice`)
+  spIds.add(it.id)
+  ok(sp.SECTIONS.includes(it.section), `spreken patronen ${it.id}: unknown section "${it.section}"`)
+  ok(/[.?!]$/.test(it.text), `spreken patronen ${it.id}: sentence has no end punctuation`)
+  ok(it.frame.length > 0 && it.note.length > 10, `spreken patronen ${it.id}: missing frame or note`)
+  ok(!/\bomdat\b/i.test(it.text), `spreken patronen ${it.id}: uses omdat; the golden rule is want`)
+  const sentences = it.text.split(/(?<=[.?!])\s+/)
+  ok(sentences.length <= 3, `spreken patronen ${it.id}: more than 3 sentences`)
+  for (const sentence of sentences) ok(sentence.split(/\s+/).length <= 14, `spreken patronen ${it.id}: "${sentence}" is too long for a safe A2 answer`)
+  needsGloss(`spreken patronen ${it.id}`, it.text)
+  needsGloss(`spreken patronen ${it.id}`, it.frame)
+}
+for (const section of sp.SECTIONS) ok(sp.patterns.some(it => it.section === section), `spreken patronen: no items in ${section}`)
+console.log(`spreken patronen: ${sp.patterns.length} sentences in ${sp.SECTIONS.length} sections`)
+
 for (const [word, where] of unglossed) ok(false, `${where}: "${word}" has no glossary entry`)
-console.log(`glossary: bouwstenen, the four exam-task games, Luisteren and KNM checked for missing words`)
+console.log(`glossary: bouwstenen, the four exam-task games, Luisteren, KNM and Spreken checked for missing words`)
 
 const d = await import(`${base}/schrijven/voorzetsels/data.ts`)
 const names = ['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag']

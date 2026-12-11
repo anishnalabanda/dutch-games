@@ -19,6 +19,7 @@ import { FormeleEmail } from './schrijven/formeel/FormeleEmail'
 import { WoordenLuisteren } from './luisteren/woorden/WoordenLuisteren'
 import { RouteVolgen } from './luisteren/route/RouteVolgen'
 import { KnmQuiz } from './knm/KnmQuiz'
+import { PatronenNazeggen } from './spreken/patronen/PatronenNazeggen'
 
 // Item counts come from the games' own data, so the hub and the exam page can
 // never quote a total the game does not actually have.
@@ -41,6 +42,7 @@ import { tasks as formeel } from './schrijven/formeel/data'
 import { STORE_PREFIX, THEMES, wordsByTheme } from './luisteren/woorden/data'
 import { routes } from './luisteren/route/data'
 import { KNM_THEMES, STORE_PREFIX as KNM_PREFIX } from './knm/data'
+import { patterns as sprekenPatronen } from './spreken/patronen/data'
 
 export interface RegisteredGame extends GameMeta {
   component: ComponentType
@@ -228,6 +230,17 @@ export const games: RegisteredGame[] = [
     total: theme.questions.length,
     component: KnmQuiz,
   })),
+  // Spreken: drilled by ear and out loud. The browser cannot grade
+  // pronunciation, so the games say so and point to the DUO oefenexamens.
+  {
+    id: 'nl.spreken.patronen',
+    exam: 'spreken',
+    title: 'Patronen nazeggen',
+    subtitle: 'Hear and repeat the safe answer patterns',
+    core: true,
+    total: sprekenPatronen.length,
+    component: PatronenNazeggen,
+  },
 ]
 
 export function gameSlug(id: string): string {

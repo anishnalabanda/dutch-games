@@ -1913,6 +1913,11 @@ export const glossary: Record<string, GlossEntry> = {
   tuinieren: { gloss: 'gardening; to garden', verb: true },
   busbedrijf: { gloss: 'bus company' },
   fietscursus: { gloss: 'cycling course' },
+  // Spreken: the answer patterns and exam questions
+  software: { gloss: 'software' },
+  developer: { gloss: 'developer' },
+  pasta: { gloss: 'pasta' },
+  saai: { gloss: 'boring' },
 }
 
 /** The glossary key for a word as it appears in a text: lowercase, outer punctuation off. */
