@@ -650,7 +650,7 @@ defines the structures. The video part has only **five**, each told apart by the
 (the owner's choice, December 2026: fourteen were too many to keep apart): `nu` (one question about
 now), `verleden` (the past), `toekomst` (the future), `ookvraag` (a question with Vertel ook wat /
 wanneer / waar / met wie / hoe) and `waarom` (waarom, or Vertel ook waarom). The picture parts have
-`beschrijf`, `zeggen`, `reageren`, `kiezen`, `verhaal`, and Noodzinnen `nood`): an English name, one tip, and 2 or 3 steps, each an English role and a Dutch frame.
+`beschrijf`, `zeggen`, `reageren`, `kiezen`, `verhaal`, and Noodzinnen `nood`. Each has an English name, one tip, and 2 or 3 steps, each an English role and a Dutch frame.
 Questions of the same kind share one, so the owner learns the shape of the answer, not one
 answer. Each step also has a `short` form, and `StructureCard` (`spreken/parts.tsx`) shows these first
 as one line, the whole answer's pattern (Start, Middle, End), then the numbered steps. Every
