@@ -1923,6 +1923,11 @@ export const glossary: Record<string, GlossEntry> = {
   fietsenmaker: { gloss: 'bike repair shop, bike mechanic' },
   cadeaus: { gloss: 'presents, gifts' },
   fijner: { gloss: 'nicer' },
+  films: { gloss: 'films, movies' },
+  bezoeken: { gloss: 'to visit', verb: true },
+  engineer: { gloss: 'engineer' },
+  websites: { gloss: 'websites' },
+  apps: { gloss: 'apps' },
   sterk: { gloss: 'strong' },
   sneeuw: { gloss: 'snow' },
 }

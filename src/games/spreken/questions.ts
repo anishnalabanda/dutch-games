@@ -51,34 +51,34 @@ export const questions: ExamQuestion[] = [
   // Part 1: video, a question about your own life
   // What do you do?
   v('v-weekend', 'doen', 'Wat doe je in het weekend?', 'Ik sport in het weekend. Ik ga ook naar de markt. Dat is leuk.'),
-  v('v-vrijetijd', 'doen', 'Wat doe je in je vrije tijd?', 'Ik lees graag. Ik wandel ook graag in het park. Dat is rustig.'),
+  v('v-vrijetijd', 'doen', 'Wat doe je in je vrije tijd?', 'Ik sport graag. Ik kijk ook graag films. Dat is leuk.'),
   v('v-eten', 'doen', 'Wat eet je graag?', 'Ik eet graag pasta. Ik kook het ook zelf. Dat is lekker.'),
-  v('v-drinken', 'doen', 'Wat drink je graag?', 'Ik drink graag thee. Ik drink ook graag water. Dat is gezond.'),
-  v('v-nawerk', 'doen', 'Wat doe je na je werk?', 'Ik kook na mijn werk. Ik kijk ook tv. Dat is fijn.'),
+  v('v-drinken', 'doen', 'Wat drink je graag?', 'Ik drink graag koffie. Ik drink ook veel water. Dat is gezond.'),
+  v('v-nawerk', 'doen', 'Wat doe je na je werk?', 'Ik ga na mijn werk sporten. Ik bel ook mijn familie. Dat is fijn.'),
   v('v-verjaardag', 'doen', 'Wat doe je op je verjaardag?', 'Ik eet met mijn vrienden. Ik krijg ook cadeaus. Dat is gezellig.'),
-  v('v-ontbijt', 'doen', 'Wat eet je bij het ontbijt?', 'Ik eet brood met kaas. Ik drink ook thee. Dat is lekker.'),
+  v('v-ontbijt', 'doen', 'Wat eet je bij het ontbijt?', 'Ik eet brood met kaas. Ik drink ook koffie. Dat is lekker.'),
   // What did you do?
   v('v-gisteren', 'verleden', 'Wat heb je gisteren gedaan?', 'Ik heb gisteren gewerkt. Daarna heb ik gekookt. Dat was leuk.'),
   v('v-vorigweekend', 'verleden', 'Wat heb je vorig weekend gedaan?', 'Ik heb mijn vrienden bezocht. Daarna hebben we samen gegeten. Dat was gezellig.'),
   v('v-zaterdag', 'verleden', 'Waar ben je zaterdag geweest?', 'Ik ben naar de markt gegaan. Daar heb ik groente gekocht. Dat was leuk.'),
-  v('v-vakantie', 'verleden', 'Waar ben je op vakantie geweest?', 'Ik ben naar Spanje gegaan. Daar heb ik veel gezwommen. Dat was mooi.'),
+  v('v-vakantie', 'verleden', 'Waar ben je op vakantie geweest?', 'Ik ben naar India gegaan. Daar heb ik mijn familie bezocht. Dat was fijn.'),
   // What are you going to do?
   v('v-morgen', 'toekomst', 'Wat ga je morgen doen?', 'Ik ga morgen werken. Daarna ga ik sporten. Dat vind ik leuk.'),
-  v('v-zomer', 'toekomst', 'Wat ga je deze zomer doen?', 'Ik ga deze zomer op vakantie. Ik ga ook veel wandelen. Dat vind ik leuk.'),
+  v('v-zomer', 'toekomst', 'Wat ga je deze zomer doen?', 'Ik ga deze zomer naar India. Ik ga ook mijn familie bezoeken. Dat vind ik leuk.'),
   v('v-ditweekend', 'toekomst', 'Wat ga je dit weekend doen?', 'Ik ga dit weekend boodschappen doen. Daarna ga ik naar mijn vrienden. Dat vind ik gezellig.'),
-  v('v-vanavond', 'toekomst', 'Wat ga je vanavond eten?', 'Ik ga vanavond rijst eten. Ik ga het zelf koken. Dat vind ik lekker.'),
+  v('v-vanavond', 'toekomst', 'Wat ga je vanavond eten?', 'Ik ga vanavond pasta eten. Ik ga het zelf koken. Dat vind ik lekker.'),
   // How, when, where, how often?
-  v('v-werkreis', 'hoe', 'Hoe ga je naar je werk?', 'Ik ga met de trein naar mijn werk. Dat duurt een half uur.'),
+  v('v-werkreis', 'hoe', 'Hoe ga je naar je werk?', 'Ik ga met de trein naar mijn werk. In de trein lees ik mijn e-mail.'),
   v('v-opstaan', 'hoe', 'Hoe laat sta je op?', 'Ik sta om zeven uur op. Dan ontbijt ik.'),
   v('v-boodschappen', 'hoe', 'Waar doe je boodschappen?', 'Ik doe boodschappen bij de supermarkt. Dat is dichtbij.'),
-  v('v-leren', 'hoe', 'Hoe leer je Nederlands?', 'Ik leer Nederlands met een app. Ik kijk ook Nederlandse tv.'),
-  v('v-lang', 'hoe', 'Hoe lang woon je al in Nederland?', 'Ik woon al twee jaar in Nederland. Ik woon in Amsterdam.'),
+  v('v-leren', 'hoe', 'Hoe leer je Nederlands?', 'Ik leer Nederlands met een app. Ik oefen elke dag.'),
+  v('v-lang', 'hoe', 'Hoe lang woon je al in Nederland?', 'Ik woon al een paar jaar in Nederland. Ik vind het hier fijn.'),
   v('v-sporten', 'hoe', 'Hoe vaak sport je?', 'Ik sport twee keer per week. Dan ga ik naar de sportschool.'),
   // Yes or no
   v('v-buren', 'janee', 'Ken je je buren?', 'Ja, ik ken mijn buren. Ze zijn aardig.'),
   v('v-huisdier', 'janee', 'Heb je een huisdier?', 'Nee, ik heb geen huisdier. Ik vind katten wel leuk.'),
-  v('v-werkleuk', 'janee', 'Vind je je werk leuk?', "Ja, ik vind mijn werk leuk. Mijn collega's zijn aardig."),
-  v('v-auto', 'janee', 'Heb je een auto?', 'Nee, ik heb geen auto. Ik ga met de fiets.'),
+  v('v-werkleuk', 'janee', 'Vind je je werk leuk?', 'Ja, ik vind mijn werk leuk. Ik maak software.'),
+  v('v-auto', 'janee', 'Heb je een auto?', 'Nee, ik heb geen auto. Ik ga met de trein.'),
   // What do you think?
   v('v-wijk', 'mening', 'Wat vind je van je wijk?', 'Ik vind mijn wijk mooi. Het is rustig.'),
   v('v-moeilijk', 'mening', 'Wat vind je moeilijk aan Nederlands?', 'Ik vind luisteren moeilijk. Mensen praten snel.'),
@@ -87,9 +87,9 @@ export const questions: ExamQuestion[] = [
   v('v-nederlands', 'waarom', 'Waarom leer je Nederlands?', 'Ik leer Nederlands, want ik woon in Nederland. Ik wil ook met mijn buren praten.'),
   v('v-waaromnl', 'waarom', 'Waarom woon je in Nederland?', 'Ik woon in Nederland, want ik werk hier. Het is ook een mooi land.'),
   // Tell me about …
-  v('v-familie', 'vertel', 'Vertel iets over je familie.', 'Ik heb een broer en een zus. Ze wonen niet in Nederland. Ik bel ze elke week.'),
+  v('v-familie', 'vertel', 'Vertel iets over je familie.', 'Mijn familie woont in India. Ik heb een broer en een zus. Ik bel ze elke week.'),
   v('v-huis', 'vertel', 'Vertel iets over je huis.', 'Ik woon in een appartement. Het is niet groot. Ik vind het fijn.'),
-  v('v-werk', 'vertel', 'Vertel iets over je werk.', 'Ik werk als software developer. Ik werk op een kantoor. Ik vind mijn werk leuk.'),
+  v('v-werk', 'vertel', 'Vertel iets over je werk.', 'Ik werk als software engineer. Ik maak websites en apps. Ik vind mijn werk leuk.'),
 
   // Part 2: one picture
   // What do you see?
@@ -111,7 +111,7 @@ export const questions: ExamQuestion[] = [
   q('e-sleutel', 'een', 'reageren', 'U bent uw sleutel kwijt. Wat doet u?', 'Ik bel de huisbaas. Hij heeft een sleutel.', [pic('🔑❓', 'De sleutel is weg')]),
 
   // Part 3: two pictures, choose one and say why
-  q('t-reizen', 'twee', 'kiezen', 'Hoe gaat u liever naar uw werk? Waarom?', 'Ik kies de fiets, want dat is gezond. Het is ook goedkoop.', [pic('🚆', 'De trein'), pic('🚲', 'De fiets')]),
+  q('t-reizen', 'twee', 'kiezen', 'Hoe gaat u liever naar uw werk? Waarom?', 'Ik kies de trein, want dat is makkelijk. In de trein kan ik werken.', [pic('🚆', 'De trein'), pic('🚲', 'De fiets')]),
   q('t-avond', 'twee', 'kiezen', 'Wat doet u liever op zaterdagavond? Waarom?', 'Ik kies de film thuis, want dat is rustig. De bioscoop is te duur.', [pic('🎬🍿', 'Naar de bioscoop'), pic('🛋️📺', 'Een film thuis')]),
   q('t-eten', 'twee', 'kiezen', 'Wat doet u liever: zelf koken of eten bestellen? Waarom?', 'Ik kies koken, want ik kook graag. Het is ook goedkoper.', [pic('🍳', 'Zelf koken'), pic('🍕🛵', 'Eten bestellen')]),
   q('t-winkel', 'twee', 'kiezen', 'Waar doet u liever boodschappen? Waarom?', 'Ik kies de markt, want het eten is vers. Het is ook gezellig.', [pic('🥕🧺', 'De markt'), pic('🛒', 'De supermarkt')]),

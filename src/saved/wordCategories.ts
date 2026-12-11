@@ -88,7 +88,7 @@ const WORDS: Record<TopicId, Partial<Record<WordTypeId, string>>> = {
   },
   work: {
     nouns: `
-      software developer aanmaning aansprakelijkheidsverzekering acceptgiro administratie advertentie afdeling
+      software developer engineer websites apps aanmaning aansprakelijkheidsverzekering acceptgiro administratie advertentie afdeling
       aftrekpost aow aow-uitgaven aow-uitkering arbeidsconflict arbeidsmarkt
       arbeidsongeschiktheidsverzekering arbeidsovereenkomst arbeidsvoorwaarden arbeidswensen
       arbo-formulier arbodienst arbowet assistente avonddienst baan baas banen bank banken bankpas
@@ -338,7 +338,7 @@ const WORDS: Record<TopicId, Partial<Record<WordTypeId, string>>> = {
       vriendin vrijwilligers vrouw vrouwen zelfredzaamheid zelfreflectie zoenen zoon zus zwembad
       zwemles zwemvereniging`,
     verbs: `
-      aangemoedigd begroeten bemoeit beoefenen bevalt bezocht condoleren dansen deelnemen feliciteer
+      bezoeken aangemoedigd begroeten bemoeit beoefenen bevalt bezocht condoleren dansen deelnemen feliciteer
       feliciteren geboren geholpen gespeeld gewaardeerd gezongen gezwommen hardlopen help helpen
       helpt hopen houd houden houdt huilt ken kende kennen kennismaken kent langskomen langskomt
       leiden leidt meedoen negeert negeren nodigen omgaan omgegaan ontmoet ontmoeten overnachten
@@ -373,7 +373,7 @@ const WORDS: Record<TopicId, Partial<Record<WordTypeId, string>>> = {
   },
   daily: {
     nouns: `
-      aanpassing achterkant achternaam apparatuur balie beeld behoeften benadering beslissingen
+      films aanpassing achterkant achternaam apparatuur balie beeld behoeften benadering beslissingen
       beurt bibliotheekpasje boek boeken bord broek broeken bronnen capuchon combinatie computer
       computers criticus dagboek deel digitalisering dingen doel doelen effect ervaringen extract
       foto foto's geboorteplaats gedeelte gevaar gevolg glas goud groei hindernissen hoogte horloge
