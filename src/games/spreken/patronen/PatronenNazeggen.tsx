@@ -8,7 +8,8 @@ import { Tag } from '../../../components/Tag'
 import { useDutchSpeech } from '../../luisteren/speech'
 import { VoiceSettings } from '../../luisteren/VoiceSettings'
 import { useRecognition } from '../useRecognition'
-import { GoldenRules, MicButton, PartTabs, Pictures, StructureCard } from '../parts'
+import { GoldenRules, MicButton, PartTabs, PatternSidebar, Pictures, StructureCard } from '../parts'
+import { STRUCTURES, type StructureId } from '../structures'
 import { usePlayer } from '../usePlayer'
 import { WordToolsContext } from '../../../components/wordTools'
 import { useParts } from '../useParts'
@@ -126,6 +127,11 @@ export function PatronenNazeggen() {
   }
 
   const partItems = patterns.filter((item) => item.section === section)
+  // Every pattern in the shown question's part, in the structures' own order.
+  const shownPart = current ? patterns.filter((item) => item.section === current.section) : []
+  const partPatterns = (Object.keys(STRUCTURES) as StructureId[])
+    .map((id) => ({ id, count: shownPart.filter((item) => item.structure === id).length }))
+    .filter((entry) => entry.count > 0)
   const doneInPart = partItems.filter((item) => drill.state.mastered.includes(item.id)).length
   const isMarked = current ? marks.state.ids.includes(current.id) : false
 
@@ -177,6 +183,8 @@ export function PatronenNazeggen() {
               {reviewing === null && <StreakBadge label="Streak" value={drill.state.streak} />}
             </span>
           </div>
+
+          <PatternSidebar structures={partPatterns} current={current.structure} title={SECTION_LABEL[current.section]} />
 
           <div className="sp-board">
             <Pictures pictures={current.pictures} />

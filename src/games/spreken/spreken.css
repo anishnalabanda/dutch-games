@@ -437,3 +437,85 @@
   padding: var(--space-1) var(--space-3);
   font-size: var(--text-sm);
 }
+
+/* Every answer pattern of the part (PatternSidebar). Beside the 640px game
+   column when the window is wide enough, folded above the board otherwise. */
+.sp-side {
+  position: fixed;
+  top: var(--space-4);
+  left: max(var(--space-3), calc(50vw - 320px - 17rem - var(--space-4)));
+  width: 17rem;
+  max-height: calc(100vh - 2 * var(--space-4));
+  overflow-y: auto;
+  padding-right: var(--space-1);
+}
+.sp-side-title {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-heading);
+  font-size: var(--text-md);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.sp-side-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-2);
+}
+.sp-side-item {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-2) var(--space-3);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--line);
+  border-radius: var(--radius);
+}
+.sp-side-on {
+  border-color: var(--amber);
+  background: var(--board);
+}
+.sp-side-kind {
+  font-family: var(--font-heading);
+  font-size: var(--text-sm);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.sp-side-on .sp-side-kind {
+  color: var(--amber);
+}
+.sp-side-line {
+  font-family: var(--font-reading);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  color: var(--paper);
+}
+.sp-side-line .sp-pattern-arrow {
+  width: 1.2em;
+  text-align: center;
+  color: var(--muted);
+}
+.sp-side-count {
+  font-size: var(--text-xs);
+  color: var(--muted);
+}
+.sp-side-on .sp-side-count b {
+  color: var(--amber);
+  font-weight: 600;
+}
+.sp-side-fold {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: var(--space-2) var(--space-3);
+  background: var(--panel);
+}
+.sp-side-fold summary {
+  cursor: pointer;
+  color: var(--paper);
+}
+.sp-side-fold[open] summary {
+  margin-bottom: var(--space-2);
+}

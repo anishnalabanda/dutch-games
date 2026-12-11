@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { Fragment, useEffect, useRef, useSyncExternalStore, type ReactNode } from 'react'
 import { Button } from '../../components/Button'
 import { GlossedText } from '../../components/GlossedText'
 import { GOLDEN_RULES } from './types'
@@ -242,5 +242,90 @@ export function PartTabs<S extends string>({
       })}
       {children}
     </div>
+  )
+}
+
+const WIDE = '(min-width: 1200px)'
+const subscribeWide = (cb: () => void) => {
+  const query = window.matchMedia(WIDE)
+  query.addEventListener('change', cb)
+  return () => query.removeEventListener('change', cb)
+}
+/** True when the window has room for the patterns beside the game column. */
+function useWide(): boolean {
+  return useSyncExternalStore(subscribeWide, () => window.matchMedia(WIDE).matches, () => false)
+}
+
+/**
+ * Every answer pattern ("formula") used in one part, with the current
+ * question's highlighted: the part's whole toolkit at a glance. Beside the
+ * game column on a wide window; folded above it on a narrow one.
+ */
+export function PatternSidebar({
+  structures,
+  current,
+  title,
+}: {
+  structures: { id: StructureId; count: number }[]
+  current: StructureId
+  title: string
+}) {
+  const wide = useWide()
+  const asideRef = useRef<HTMLElement>(null)
+
+  // Keep the highlighted pattern in view inside the sidebar's own scroll.
+  useEffect(() => {
+    const aside = asideRef.current
+    const on = aside?.querySelector<HTMLElement>('.sp-side-on')
+    if (!aside || !on) return
+    if (on.offsetTop < aside.scrollTop || on.offsetTop + on.offsetHeight > aside.scrollTop + aside.clientHeight) {
+      aside.scrollTop = on.offsetTop - aside.clientHeight / 3
+    }
+  }, [current, wide])
+
+  const list = (
+    <ol className="sp-side-list">
+      {structures.map(({ id, count }) => {
+        const info = STRUCTURES[id]
+        const on = id === current
+        return (
+          <li key={id} className={`sp-side-item ${on ? 'sp-side-on' : ''}`} aria-current={on ? 'true' : undefined}>
+            <span className="sp-side-kind">{info.kind}</span>
+            <span className="sp-side-line" lang="nl">
+              {info.steps.map((step, i) => (
+                <Fragment key={step.role}>
+                  {i > 0 && (
+                    <span className="sp-pattern-arrow" aria-hidden="true">
+                      →
+                    </span>
+                  )}
+                  <GlossedText text={step.short} />
+                </Fragment>
+              ))}
+            </span>
+            <span className="sp-side-count">
+              {count} {count === 1 ? 'question' : 'questions'}
+              {on && <b> · this question</b>}
+            </span>
+          </li>
+        )
+      })}
+    </ol>
+  )
+  if (wide) {
+    return (
+      <aside className="sp-side" ref={asideRef} aria-label={`Patterns for ${title}`}>
+        <h3 className="sp-side-title">Patterns for {title}</h3>
+        {list}
+      </aside>
+    )
+  }
+  return (
+    <details className="sp-side-fold">
+      <summary>
+        All {structures.length} patterns for {title}
+      </summary>
+      {list}
+    </details>
   )
 }

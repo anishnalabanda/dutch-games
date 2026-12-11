@@ -679,7 +679,10 @@ there, not moved.
    question of the part this is (mastered + 1 of the part's total). **Bookmark** (☆/★) marks any
    question; the bookmarks, in the order they were added, are saved under `nl.spreken.bookmarks`
    (not a game, no bar) and shown as a **★ Bookmarked** chip after the parts, to step through with
-   Previous/Next whether mastered or not, without touching mastery.
+   Previous/Next whether mastered or not, without touching mastery. **Patterns for <part>**
+   (`PatternSidebar` in `parts.tsx`) lists every answer structure the part uses, each as its one-line
+   pattern with how many questions use it, the current question's highlighted: fixed beside the
+   640px game column from 1200px wide, folded above the board below that.
    The parts come in exam order (Video, Eén plaatje, Twee plaatjes, Drie plaatjes, then
    Noodzinnen) with no mixed "all" mode: see **One part at a time** below.
 2. `nl.spreken.examen`: **Examen oefenen**, core, the test step: the same bank, no help shown
