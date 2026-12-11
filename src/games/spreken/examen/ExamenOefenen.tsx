@@ -14,7 +14,7 @@ import { ClaudeError } from '../../../ai/claude'
 import { useDutchSpeech } from '../../luisteren/speech'
 import { VoiceSettings } from '../../luisteren/VoiceSettings'
 import { useRecognition } from '../useRecognition'
-import { GoldenRules, MicButton, PartTabs, Pictures, StructureCard } from '../parts'
+import { GoldenRules, MicButton, PartTabs, Pictures, PronunciationKey, SpokenText, StructureCard } from '../parts'
 import { useParts } from '../useParts'
 import { WordToolsContext } from '../../../components/wordTools'
 import { STRUCTURES } from '../structures'
@@ -415,10 +415,11 @@ function ModelAnswer({ text, title, onSay }: { text: string; title: string; onSa
   return (
     <div className="g-worksheet">
       <h4>{title}</h4>
-      <p lang="nl">
-        <GlossedText text={text} />
+      <p className="sp-step-example" lang="nl">
+        <SpokenText text={text} />
       </p>
       <Button onClick={() => onSay(text)}>&#9654; Hear it</Button>
+      <PronunciationKey />
     </div>
   )
 }

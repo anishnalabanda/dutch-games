@@ -653,7 +653,7 @@ Questions of the same kind share one, so the owner learns the shape of the answe
 answer. Each step also has a `short` form, and `StructureCard` (`spreken/parts.tsx`) shows these first
 as one line, the whole answer's pattern (Start, Middle, End), then the numbered steps. Every
 model answer has exactly one sentence per step, so each step shows the sentence that fills it,
-with its own ▶ to hear that sentence alone; a single word is heard from its tooltip's 🔊. Adding a question means
+with its own ▶ to hear that sentence alone; a single word is heard from its tooltip's 🔊. Under every word of a model answer (the bank's and Claude's) is a rough English-style respelling (`SpokenText`; `spreken/pronounce.ts`: rules for regular spelling plus `OVERRIDES` for loan words and misses, with a folded key to read it). It is a reading aid, not phonetics; `npm run check:content` checks every answer word gets one, but a new word's respelling still needs a look by eye. Adding a question means
 adding it to the bank: both games get it.
 
 Shared code in `src/games/spreken/`: `types.ts` (the four question types, rules, the no-key

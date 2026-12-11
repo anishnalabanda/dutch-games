@@ -384,3 +384,43 @@
   border-color: var(--amber);
   outline: none;
 }
+
+/* An answer with a respelling under each word (SpokenText). */
+.sp-say-line {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.45em;
+  row-gap: var(--space-1);
+}
+.sp-say {
+  display: inline-flex;
+  flex-direction: column;
+}
+.sp-say-pron {
+  font-family: var(--font-body);
+  font-size: 0.72em;
+  font-weight: 400;
+  line-height: 1.2;
+  color: #6b7684;
+  white-space: nowrap;
+}
+.sp-say-key {
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+  color: #55606d;
+}
+.sp-say-key summary {
+  cursor: pointer;
+}
+.sp-say-key p {
+  margin: var(--space-1) 0;
+}
+.sp-say-key ul {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+.sp-say-key b {
+  display: inline-block;
+  min-width: 2rem;
+  color: var(--ink);
+}

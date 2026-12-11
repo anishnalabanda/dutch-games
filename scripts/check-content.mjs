@@ -423,6 +423,13 @@ for (const it of sp.patterns) {
 }
 for (const section of sp.SECTIONS) ok(sp.patterns.some(it => it.section === section), `spreken patronen: no items in ${section}`)
 const perType = Object.keys(sq.PICTURE_COUNT).map(t => `${sq.questions.filter(it => it.type === t).length} ${t}`).join(', ')
+const spPron = await import(`${base}/spreken/pronounce.ts`)
+for (const it of sp.patterns) {
+  for (const word of it.model.match(/[A-Za-zÀ-ÿ]+(?:['’-][A-Za-zÀ-ÿ]+)*/g) ?? []) {
+    const said = spPron.pronounce(word)
+    ok(said && /^[a-z' -]+$/.test(said), `spreken ${it.id}: no respelling for "${word}" (got "${said}")`)
+  }
+}
 console.log(`spreken: ${sq.questions.length} questions (${perType}) in both games, ${sp.patterns.length - sq.questions.length} emergency answers in Patronen nazeggen`)
 
 for (const [word, where] of unglossed) ok(false, `${where}: "${word}" has no glossary entry`)

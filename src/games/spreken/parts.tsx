@@ -2,6 +2,7 @@ import { Button } from '../../components/Button'
 import { GlossedText } from '../../components/GlossedText'
 import { GOLDEN_RULES } from './types'
 import { STRUCTURES, type StructureId } from './structures'
+import { pronounce, PRONUNCIATION_KEY } from './pronounce'
 import type { Picture } from './questions'
 import type { SpeechInput } from './useRecognition'
 import type { Parts } from './useParts'
@@ -9,6 +10,48 @@ import type { Parts } from './useParts'
 /** A model answer cut into its sentences: one per step of its structure. */
 export function sentencesOf(text: string): string[] {
   return text.trim().split(/(?<=[.?!])\s+/)
+}
+
+const WORD = /[A-Za-zÀ-ÿ]+(?:['’-][A-Za-zÀ-ÿ]+)*/
+
+/**
+ * A Dutch answer with a rough English-style respelling under every word, so
+ * the owner can read how it sounds. Each word keeps its glossed tooltip.
+ */
+export function SpokenText({ text }: { text: string }) {
+  const chunks = text.trim().split(/\s+/)
+  return (
+    <span className="sp-say-line">
+      {chunks.map((chunk, i) => {
+        const word = chunk.match(WORD)?.[0]
+        return (
+          <span key={i} className="sp-say">
+            <GlossedText text={chunk} />
+            <span className="sp-say-pron" aria-hidden="true">
+              {word ? pronounce(word) : '\u00a0'}
+            </span>
+          </span>
+        )
+      })}
+    </span>
+  )
+}
+
+/** How to read the grey respelling line, folded away until wanted. */
+export function PronunciationKey() {
+  return (
+    <details className="sp-say-key">
+      <summary>How to read the grey line</summary>
+      <p>Read it as English. It is a rough guide: copy the voice (&#9654; or a word's 🔊), not the spelling.</p>
+      <ul>
+        {PRONUNCIATION_KEY.map((k) => (
+          <li key={k.sound}>
+            <b>{k.sound}</b> {k.says}
+          </li>
+        ))}
+      </ul>
+    </details>
+  )
 }
 
 /** Where each step sits in the answer, for the one-line pattern. */
@@ -70,7 +113,7 @@ export function StructureCard({
               {aligned && (
                 <div className="sp-step-line">
                   <p className="sp-step-example" lang="nl">
-                    <GlossedText text={sentences[i]} />
+                    <SpokenText text={sentences[i]} />
                   </p>
                   {onSay && (
                     <button
@@ -91,9 +134,10 @@ export function StructureCard({
       </ol>
       {model && !aligned && (
         <p className="sp-step-example" lang="nl">
-          <GlossedText text={model} />
+          <SpokenText text={model} />
         </p>
       )}
+      {model && <PronunciationKey />}
     </div>
   )
 }
