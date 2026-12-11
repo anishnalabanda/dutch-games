@@ -212,7 +212,7 @@ const NOT_GLOSSED = new Set([
   'visser', 'boer', 'sanne', 'smit', 'bakker', 'jansen', 'noor', 'peters', 'koster', 'dekker', 'hendriks',
   'mulder', 'yasmina', 'lotte', 'fatma', 'daan', 'mark', 'sara', 'tim', 'lisa', 'emma', 'ilse', 'ruben',
   'rotterdam', 'amsterdam', 'molenstraat', 'b', 'x', 'india',
-  'pieter', 'fatima', 'joris', 'ahmed', 'eva',
+  'pieter', 'fatima', 'joris', 'ahmed', 'eva', 'spanje',
   // Names, towns and countries in the Luisteren sentences and conversations
   'amersfoort', 'breda', 'delft', 'den', 'dorpsstraat', 'duitsland', 'groningen', 'haag', 'haarlem', 'italië', 'kees', 'leiden', 'lina', 'lindestraat', 'marokko', 'milan', 'parijs', 'peter', 'regenboog', 'sandra', 'schoolstraat', 'sem', 'stationsstraat', 'tom', 'toms', 'turkije', 'zwolle',
 ])
@@ -370,53 +370,56 @@ for (const theme of kd.KNM_THEMES) {
   knmTotal += list.length
 }
 console.log(`knm: ${knmTotal} questions in ${kd.KNM_THEMES.filter(t => t.questions.length > 0).length} of ${kd.KNM_THEMES.length} themes`)
-// Spreken, Patronen nazeggen: unique ids, every section filled, short safe
-// sentences (no omdat: the golden rule is want), all of it glossed.
+// Spreken: one question bank for both games. Unique ids, the right number of
+// pictures per part, at least 6 per part, and a model answer that is safe A2
+// (no omdat, no long sentences) with exactly one sentence per step of its
+// answer structure, so the steps and the example line up on screen.
+const sst = await import(`${base}/spreken/structures.ts`)
+const sq = await import(`${base}/spreken/questions.ts`)
 const sp = await import(`${base}/spreken/patronen/data.ts`)
+for (const [id, st] of Object.entries(sst.STRUCTURES)) {
+  ok(st.steps.length >= 2 && st.steps.length <= 3, `spreken structure ${id}: ${st.steps.length} steps, aim for 2 or 3`)
+  ok(st.kind && st.tip, `spreken structure ${id}: no kind or tip`)
+  for (const step of st.steps) needsGloss(`spreken structure ${id}`, step.frame)
+}
+function checkAnswer(where, it, kind) {
+  ok(it.question.trim().length > 0, `${where}: no question`)
+  ok(typeof it.model === 'string' && it.model.trim().length > 0, `${where}: no model answer`)
+  const st = sst.STRUCTURES[it.structure]
+  ok(st, `${where}: unknown structure "${it.structure}"`)
+  const sentences = it.model.trim().split(/(?<=[.?!])\s+/)
+  if (st) ok(sentences.length === st.steps.length, `${where}: model has ${sentences.length} sentences, its structure "${it.structure}" has ${st.steps.length} steps`)
+  for (const sentence of sentences) ok(sentence.split(/\s+/).length <= 14, `${where}: "${sentence}" is too long for a safe A2 answer`)
+  ok(!/\bomdat\b/i.test(it.model), `${where}: model uses omdat; the golden rule is want`)
+  if (kind === 'twee') ok(it.model.startsWith('Ik kies'), `${where}: a two-picture answer must start with "Ik kies"`)
+  if (kind === 'drie') ok(/^Eerst .*\bDan .*\bDaarna /.test(it.model), `${where}: a three-picture answer must go Eerst, Dan, Daarna`)
+  for (const pic of it.pictures) ok(pic.emoji && pic.caption, `${where}: a picture without emoji or caption`)
+  needsGloss(where, it.question)
+  needsGloss(where, it.model)
+  for (const pic of it.pictures) needsGloss(where, pic.caption)
+}
+const sqIds = new Set()
+for (const it of sq.questions) {
+  const where = `spreken ${it.id}`
+  ok(!sqIds.has(it.id), `${where}: id appears twice`)
+  sqIds.add(it.id)
+  ok(it.pictures.length === sq.PICTURE_COUNT[it.type], `${where}: ${it.pictures.length} pictures, a ${it.type} question needs exactly ${sq.PICTURE_COUNT[it.type]}`)
+  checkAnswer(where, it, it.type)
+}
+for (const type of Object.keys(sq.PICTURE_COUNT)) {
+  const n = sq.questions.filter(it => it.type === type).length
+  ok(n >= 6, `spreken: only ${n} ${type} questions (need 6+)`)
+}
 const spIds = new Set()
 for (const it of sp.patterns) {
   ok(!spIds.has(it.id), `spreken patronen ${it.id}: id appears twice`)
   spIds.add(it.id)
   ok(sp.SECTIONS.includes(it.section), `spreken patronen ${it.id}: unknown section "${it.section}"`)
-  ok(/[.?!]$/.test(it.text), `spreken patronen ${it.id}: sentence has no end punctuation`)
-  ok(it.frame.length > 0 && it.note.length > 10, `spreken patronen ${it.id}: missing frame or note`)
-  ok(!/\bomdat\b/i.test(it.text), `spreken patronen ${it.id}: uses omdat; the golden rule is want`)
-  const sentences = it.text.split(/(?<=[.?!])\s+/)
-  ok(sentences.length <= 3, `spreken patronen ${it.id}: more than 3 sentences`)
-  for (const sentence of sentences) ok(sentence.split(/\s+/).length <= 14, `spreken patronen ${it.id}: "${sentence}" is too long for a safe A2 answer`)
-  needsGloss(`spreken patronen ${it.id}`, it.text)
-  needsGloss(`spreken patronen ${it.id}`, it.frame)
+  if (it.section === 'nood') checkAnswer(`spreken patronen ${it.id}`, it, 'nood')
 }
 for (const section of sp.SECTIONS) ok(sp.patterns.some(it => it.section === section), `spreken patronen: no items in ${section}`)
-console.log(`spreken patronen: ${sp.patterns.length} sentences in ${sp.SECTIONS.length} sections`)
-
-// Spreken, Examen oefenen: unique ids, at least 6 per part, the right number
-// of pictures per part, and a model answer that follows the golden rules.
-const se = await import(`${base}/spreken/examen/data.ts`)
-const seIds = new Set()
-for (const it of se.questions) {
-  const where = `spreken examen ${it.id}`
-  ok(!seIds.has(it.id), `${where}: id appears twice`)
-  seIds.add(it.id)
-  ok(it.question.trim().length > 0, `${where}: no question`)
-  ok(typeof it.model === 'string' && it.model.trim().length > 0, `${where}: no model answer`)
-  ok(it.pictures.length === se.PICTURE_COUNT[it.type], `${where}: ${it.pictures.length} pictures, a ${it.type} question needs exactly ${se.PICTURE_COUNT[it.type]}`)
-  for (const pic of it.pictures) ok(pic.emoji && pic.caption, `${where}: a picture without emoji or caption`)
-  const sentences = it.model.split(/(?<=[.?!])\s+/)
-  ok(sentences.length >= 2 && sentences.length <= 3, `${where}: model answer has ${sentences.length} sentences, aim for 2 or 3`)
-  for (const sentence of sentences) ok(sentence.split(/\s+/).length <= 14, `${where}: "${sentence}" is too long for a safe A2 answer`)
-  ok(!/\bomdat\b/i.test(it.model), `${where}: model uses omdat; the golden rule is want`)
-  if (it.type === 'twee') ok(it.model.startsWith('Ik kies'), `${where}: a two-picture answer must start with "Ik kies"`)
-  if (it.type === 'drie') ok(/^Eerst .*\bDan .*\bDaarna /.test(it.model), `${where}: a three-picture answer must go Eerst, Dan, Daarna`)
-  needsGloss(where, it.question)
-  needsGloss(where, it.model)
-  for (const pic of it.pictures) needsGloss(where, pic.caption)
-}
-for (const type of Object.keys(se.PICTURE_COUNT)) {
-  const n = se.questions.filter(it => it.type === type).length
-  ok(n >= 6, `spreken examen: only ${n} ${type} questions (need 6+)`)
-}
-console.log(`spreken examen: ${se.questions.length} questions`)
+const perType = Object.keys(sq.PICTURE_COUNT).map(t => `${sq.questions.filter(it => it.type === t).length} ${t}`).join(', ')
+console.log(`spreken: ${sq.questions.length} questions (${perType}) in both games, ${sp.patterns.length - sq.questions.length} emergency answers in Patronen nazeggen`)
 
 for (const [word, where] of unglossed) ok(false, `${where}: "${word}" has no glossary entry`)
 console.log(`glossary: bouwstenen, the four exam-task games, Luisteren, KNM and Spreken checked for missing words`)

@@ -15,7 +15,8 @@ import { useDrill } from '../../useDrill'
 import { useDutchSpeech } from '../../luisteren/speech'
 import { VoiceSettings } from '../../luisteren/VoiceSettings'
 import { useRecognition } from '../useRecognition'
-import { GoldenRules, MicButton } from '../parts'
+import { GoldenRules, MicButton, Pictures, StructureCard } from '../parts'
+import { STRUCTURES } from '../structures'
 import { GOLDEN_RULES, SELF_CHECK, TYPE_INFO, type QuestionType } from '../types'
 import { ANSWER_SECONDS, PREP_SECONDS, questions, type ExamQuestion } from './data'
 import '../../../ai/ai.css'
@@ -179,7 +180,10 @@ export function ExamenOefenen() {
           part: info.about,
           question: question.question,
           pictures: question.pictures.map((p) => p.caption),
-          rules: PART_RULES[question.type],
+          rules: [
+            ...PART_RULES[question.type],
+            `The answer structure being practised: ${STRUCTURES[question.structure].steps.map((st, i) => `${i + 1}. ${st.role} (${st.frame})`).join(' ')}`,
+          ],
         },
         transcript,
       )
@@ -216,7 +220,7 @@ export function ExamenOefenen() {
       </div>
 
       <div className="sp-board">
-        {question.pictures.length > 0 && <Pictures question={question} />}
+        <Pictures pictures={question.pictures} />
         <p className="sp-question" lang="nl">
           <GlossedText text={question.question} />
         </p>
@@ -307,7 +311,7 @@ export function ExamenOefenen() {
           </div>
           {error && <p className="ai-error" role="status">{error} Mark it yourself instead.</p>}
           {review ? (
-            <Review review={review} onSay={(text) => speak(text, { slow })} />
+            <Review review={review} structure={question.structure} onSay={(text) => speak(text, { slow })} />
           ) : (
             <SelfCheck question={question} judged={judged} onMark={mark} onSay={(text) => speak(text, { slow })} />
           )}
@@ -333,26 +337,6 @@ export function ExamenOefenen() {
       <ClaudePanel copy={PANEL_COPY} />
       <VoiceSettings speech={speech} />
     </Shell>
-  )
-}
-
-/** One card per picture, numbered when the order matters. */
-function Pictures({ question }: { question: ExamQuestion }) {
-  const numbered = question.type === 'drie'
-  return (
-    <div className={`sp-pictures sp-pictures-${question.pictures.length}`}>
-      {question.pictures.map((picture, i) => (
-        <figure key={i} className="sp-picture">
-          {numbered && <span className="sp-picture-n">{i + 1}</span>}
-          <span className="sp-picture-emoji" aria-hidden="true">
-            {picture.emoji}
-          </span>
-          <figcaption className="sp-picture-caption" lang="nl">
-            <GlossedText text={picture.caption} />
-          </figcaption>
-        </figure>
-      ))}
-    </div>
   )
 }
 
@@ -399,7 +383,7 @@ function ModelAnswer({ text, title, onSay }: { text: string; title: string; onSa
 }
 
 /** Claude's marking: the verdict, what to fix, and a safe answer to say next time. */
-function Review({ review, onSay }: { review: SpeakingReview; onSay: (text: string) => void }) {
+function Review({ review, structure, onSay }: { review: SpeakingReview; structure: ExamQuestion['structure']; onSay: (text: string) => void }) {
   const verdict = VERDICT[review.verdict] ?? VERDICT.borderline
   return (
     <section className="ai-review" aria-label="Claude's review">
@@ -425,7 +409,8 @@ function Review({ review, onSay }: { review: SpeakingReview; onSay: (text: strin
         <p className="ai-small">None: nothing an examiner would mark.</p>
       )}
 
-      {review.model.trim() !== '' && <ModelAnswer text={review.model} title="A safe answer" onSay={onSay} />}
+      {review.model.trim() !== '' && <ModelAnswer text={review.model} title="A safe answer, from Claude" onSay={onSay} />}
+      <StructureCard structure={structure} />
       <p className="ai-small">
         Claude reads a transcript, not your voice, and it can be wrong too. Likely to pass on the first
         try masters the question; borderline and not yet bring it back later.
@@ -448,7 +433,10 @@ function SelfCheck({
 }) {
   return (
     <>
-      <ModelAnswer text={question.model} title="A safe answer" onSay={onSay} />
+      <StructureCard structure={question.structure} model={question.model} />
+      <div className="g-actions">
+        <Button onClick={() => onSay(question.model)}>&#9654; Hear the answer</Button>
+      </div>
       <div>
         <span className="g-label">Check yourself</span>
         <ul className="sp-checklist">

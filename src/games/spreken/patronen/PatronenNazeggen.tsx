@@ -9,7 +9,7 @@ import { useDrill } from '../../useDrill'
 import { useDutchSpeech } from '../../luisteren/speech'
 import { VoiceSettings } from '../../luisteren/VoiceSettings'
 import { useRecognition } from '../useRecognition'
-import { GoldenRules, MicButton } from '../parts'
+import { GoldenRules, MicButton, Pictures, StructureCard } from '../parts'
 import { SECTION_ABOUT, SECTION_LABEL, SECTIONS, patterns, type Section } from './data'
 import '../spreken.css'
 
@@ -18,9 +18,13 @@ const STORE_KEY = 'nl.spreken.patronen'
 type Filter = Section | 'all'
 
 /**
- * Hear a model sentence slowly, say it out loud, and mark yourself. Got it the
- * first time an item is shown masters it; Again sends it back into the queue.
- * The mic, where the browser has one, shows what it heard: a hint, not a grade.
+ * The learn step: an exam question, how to answer that kind of question (its
+ * structure, step by step) and a model answer filling it in. Hear it, say the
+ * whole answer out loud, and mark yourself. Examen oefenen then asks the same
+ * questions with no help. Got it the first time an item is shown masters it. Again keeps
+ * the same sentence on screen to say once more; it can no longer be mastered
+ * this time round, so it comes back later. The mic, where the browser has one,
+ * shows what it heard: a hint, not a grade.
  */
 export function PatronenNazeggen() {
   const [filter, setFilter] = useState<Filter>('all')
@@ -28,7 +32,7 @@ export function PatronenNazeggen() {
   const drill = useDrill(STORE_KEY, patterns, pool)
   const speech = useDutchSpeech()
   const mic = useRecognition()
-  // Set by Got it / Again; the next render advances, once the drill has seen the mark.
+  // Set by Got it; the next render advances, once the drill has seen the mark.
   const [judged, setJudged] = useState(false)
   const current = drill.current
   const currentId = current?.id
@@ -37,7 +41,7 @@ export function PatronenNazeggen() {
 
   useEffect(() => {
     reset()
-    if (current) speak(current.text, { slow: true })
+    if (current) playBoth(current.question, current.model)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentId, drill.round])
 
@@ -55,12 +59,24 @@ export function PatronenNazeggen() {
     return `${list.filter((p) => mastered.has(p.id)).length}/${list.length}`
   }
 
-  function judge(gotIt: boolean) {
+  /** The question as it is asked, then the answer slowly. */
+  function playBoth(question: string, answer: string) {
+    speak(question)
+    speak(answer, { slow: true, queue: true })
+  }
+
+  function gotIt() {
     stop()
     reset()
-    if (gotIt) drill.hit()
-    else drill.miss()
+    drill.hit()
     setJudged(true)
+  }
+
+  /** Stay on this sentence and say it again. Only the first miss is recorded. */
+  function again() {
+    if (!drill.missed) drill.miss()
+    reset()
+    if (current) speak(current.model, { slow: true })
   }
 
   function choose(next: Filter) {
@@ -111,42 +127,49 @@ export function PatronenNazeggen() {
           </div>
 
           <div className="sp-board">
-            <p className="sp-target" lang="nl">
-              <GlossedText text={current.text} />
-            </p>
-            <div className="sp-frame">
-              <span className="g-label">Pattern</span>
-              <p lang="nl">
-                <GlossedText text={current.frame} />
+            <Pictures pictures={current.pictures} />
+            <div className="sp-asked">
+              <span className="g-label">{current.section === 'nood' ? 'A question that is hard to answer' : 'The exam question'}</span>
+              <p className="sp-question" lang="nl">
+                <GlossedText text={current.question} />
               </p>
-              <p className="g-hint">{current.note}</p>
             </div>
+            <StructureCard structure={current.structure} model={current.model} />
             {speech.supported && (
               <div className="g-actions">
-                <Button onClick={() => speak(current.text, { slow: true })}>&#9654; Slow</Button>
-                <Button variant="secondary" onClick={() => speak(current.text)}>
+                <Button onClick={() => speak(current.model, { slow: true })}>&#9654; Answer, slow</Button>
+                <Button variant="secondary" onClick={() => speak(current.model)}>
                   Normal speed
+                </Button>
+                <Button variant="secondary" onClick={() => playBoth(current.question, current.model)}>
+                  Question and answer
                 </Button>
               </div>
             )}
           </div>
 
           <div className="sp-say">
-            <p className="g-prompt">Now say it out loud.</p>
+            <p className="g-prompt">Now say the whole answer out loud.</p>
             {mic.supported && (
               <>
                 <MicButton mic={mic} onStart={stop} />
-                <Heard target={current.text} heard={mic.text} interim={mic.interim} />
+                <Heard target={current.model} heard={mic.text} interim={mic.interim} />
                 {mic.error && <p className="sp-error">{mic.error}</p>}
               </>
             )}
           </div>
 
+          {drill.missed && (
+            <p className="g-hint">
+              Say it again as often as you like. This one comes back later: only Got it on the first
+              try counts.
+            </p>
+          )}
           <div className="g-actions">
-            <Button onClick={() => judge(true)} disabled={judged}>
-              Got it
+            <Button onClick={gotIt} disabled={judged}>
+              {drill.missed ? 'Got it now: next' : 'Got it'}
             </Button>
-            <Button variant="secondary" onClick={() => judge(false)} disabled={judged}>
+            <Button variant="secondary" onClick={again} disabled={judged}>
               Again
             </Button>
           </div>
@@ -155,7 +178,7 @@ export function PatronenNazeggen() {
         <div className="g-done">
           <FeedbackBox
             correct
-            message={`Done. You said all ${patterns.length} sentences right first time. Best streak: ${drill.state.bestStreak}. Now try them in Examen oefenen.`}
+            message={`Done. You said all ${patterns.length} answers right first time. Best streak: ${drill.state.bestStreak}. Now answer the same questions on your own in Examen oefenen.`}
           />
           <div className="g-actions">
             <Button variant="secondary" onClick={drill.restart}>
@@ -167,7 +190,7 @@ export function PatronenNazeggen() {
         <div className="g-done">
           <FeedbackBox
             correct
-            message={`Every sentence in ${filter === 'all' ? 'this set' : SECTION_LABEL[filter]} is done for now. Pick another part above.`}
+            message={`Every answer in ${filter === 'all' ? 'this set' : SECTION_LABEL[filter]} is done for now. Pick another part above.`}
           />
           {filter !== 'all' && (
             <div className="g-actions">

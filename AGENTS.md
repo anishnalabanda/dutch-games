@@ -643,34 +643,49 @@ fronted time the verb comes before the subject; two pictures, say `Ik kies …`;
 all three in order. Content never goes beyond A2: `npm run check:content` rejects `omdat`, more
 than 3 sentences, or a sentence over 14 words in either game's data.
 
+**Learn, then test, on one question bank.** `spreken/questions.ts` holds every exam-style
+question (65: 33 video, 14 one picture, 10 two pictures, 8 three pictures), each with its emoji
+pictures and Dutch captions, an **answer structure** and a model answer. `spreken/structures.ts`
+defines the structures, one per kind of question (`doen`, `verleden`, `toekomst`, `hoe`,
+`janee`, `mening`, `waarom`, `vertel`, `beschrijf`, `zeggen`, `reageren`, `kiezen`, `verhaal`,
+`nood`): an English name, one tip, and 2 or 3 steps, each an English role and a Dutch frame.
+Questions of the same kind share one, so the owner learns the shape of the answer, not one
+answer. Every model answer has exactly one sentence per step, so `StructureCard`
+(`spreken/parts.tsx`) shows each step with the sentence that fills it. Adding a question means
+adding it to the bank: both games get it.
+
 Shared code in `src/games/spreken/`: `types.ts` (the four question types, rules, the no-key
 self-check list per type), `useRecognition.ts` (browser speech-to-text, nl-NL, interim results;
 `SpeechRecognition` or `webkitSpeechRecognition`; Firefox has neither, so the mic is hidden and
-the answer is typed), `parts.tsx` (`GoldenRules`, `MicButton`). Speech out is the Luisteren
-voice (`luisteren/speech.ts`, `VoiceSettings`), imported from there, not moved.
+the answer is typed), `parts.tsx` (`StructureCard`, `Pictures`, `GoldenRules`, `MicButton`).
+Speech out is the Luisteren voice (`luisteren/speech.ts`, `VoiceSettings`), imported from
+there, not moved.
 
-1. `nl.spreken.patronen`: **Patronen nazeggen**, core. 33 model sentences in five sections (the
-   four parts plus **Noodzinnen**, what to say when stuck), each with its reusable frame (`…`
-   for the part you swap) and an English note. The sentence plays slowly on arrival; replay slow
-   or normal. Say it out loud; the optional mic shows what it heard, words not in the sentence
-   marked and sentence words not heard listed: a warning sign, never a grade. **Got it** the
-   first time masters it, **Again** requeues it. Filter chips drill one section; they pass a
-   `pool` to `useDrill` (its optional third argument), so a filter never drops the mastery of
-   items outside it.
-2. `nl.spreken.examen`: **Examen oefenen**, core. 30 questions, at least 6 per part, each with
-   emoji pictures and Dutch captions (two side by side, three numbered in order) and a stored
-   model answer. The question is spoken (slow by default, a toggle for normal), then 5 seconds
-   to think, then an answer timer of 30 s (video, one picture) or 45 s (two, three): a guide
-   that turns red and counts over time, never a cut-off. The mic starts with the answer timer;
-   the transcript is editable before it is checked, because recognition makes mistakes. **With
-   a Claude key**, `claudeSpeakingReview` (`src/ai/speaking.ts`, on `askJson`) returns a verdict
+1. `nl.spreken.patronen`: **Patronen nazeggen**, core, the learn step. Every bank question plus
+   4 **Noodzinnen** (a question that is hard to answer, and a way out that still scores). Each
+   shows the pictures, the question, then how to answer that kind of question with the example
+   filled in step by step. The question and then the answer (slowly) play on arrival; replay the
+   answer slow or normal, or both. Say the whole answer out loud; the optional mic shows what it
+   heard, words not in the answer marked and answer words not heard listed: a warning sign,
+   never a grade. **Got it** the first time masters it. **Again** records a miss and stays on the
+   same question to say it again; the next Got it moves on and the question comes back later.
+   Filter chips drill one part; they pass a `pool` to `useDrill` (its optional third argument),
+   so a filter never drops the mastery of items outside it.
+2. `nl.spreken.examen`: **Examen oefenen**, core, the test step: the same bank, no help shown
+   until the answer is in. The question is spoken (slow by default, a toggle for normal), then
+   5 seconds to think, then an answer timer of 30 s (video, one picture) or 45 s (two, three):
+   a guide that turns red and counts over time, never a cut-off. The mic starts with the answer
+   timer; the transcript is editable before it is checked, because recognition makes mistakes.
+   **With a Claude key**, `claudeSpeakingReview` (`src/ai/speaking.ts`, on `askJson`) gets the
+   question, captions, the part's rules and its answer structure, and returns a verdict
    (`likely_pass`, `borderline`, `not_yet`), a short English summary, whether the question was
    answered, up to 4 corrections (`FixDiff`, each flagged **Possibly misheard** when it is
-   likely the recogniser; missing punctuation and capitals are never marked) and a safe 2 or 3
-   sentence model answer. Only `likely_pass` on the first attempt masters a question. **Without
-   a key** (or when Claude fails) the stored model answer and the type's self-check list are
-   shown and the owner marks it. A question not passed can be tried again in place, but only
-   the first attempt counts. The `ClaudePanel` takes speaking-specific copy here.
+   likely the recogniser; missing punctuation and capitals are never marked) and a safe model
+   answer; the structure card follows it. Only `likely_pass` on the first attempt masters a
+   question. **Without a key** (or when Claude fails) the structure card with the stored model
+   answer and the type's self-check list are shown and the owner marks it. A question not
+   passed can be tried again in place, but only the first attempt counts. The `ClaudePanel`
+   takes speaking-specific copy here.
 
 Honest limits, said in both games: the browser cannot grade pronunciation, Claude reads only a
 transcript, and the DUO oefenexamens Spreken and practice with a person are still needed.

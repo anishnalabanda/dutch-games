@@ -261,3 +261,65 @@
 .sp-pictures-3 .sp-picture-caption {
   font-size: var(--text-xs);
 }
+
+/* Patronen nazeggen: the question asked, above the answer to say. */
+.sp-asked {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: var(--space-2);
+  width: 100%;
+}
+
+/* How to answer this kind of question: numbered steps on the worksheet. */
+.sp-structure h4 {
+  margin-bottom: var(--space-1);
+}
+.sp-structure p.sp-structure-tip {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  color: #55606d;
+  margin-bottom: var(--space-3);
+}
+.sp-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-3);
+}
+.sp-step {
+  display: grid;
+  grid-template-columns: 1.8rem 1fr;
+  gap: var(--space-2);
+  align-items: start;
+}
+.sp-step-n {
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--amber);
+  font-family: var(--font-heading);
+  font-size: var(--text-md);
+  display: grid;
+  place-items: center;
+}
+.sp-step-role {
+  display: block;
+  font-family: var(--font-heading);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: var(--text-xs);
+  color: #55606d;
+}
+.sp-structure p.sp-step-frame {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: #55606d;
+}
+.sp-structure p.sp-step-example,
+.sp-step-example {
+  margin: var(--space-1) 0 0;
+  font-size: var(--text-md);
+  font-weight: 600;
+  color: var(--ink);
+}

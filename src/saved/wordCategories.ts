@@ -239,7 +239,7 @@ const WORDS: Record<TopicId, Partial<Record<WordTypeId, string>>> = {
   },
   shopping: {
     nouns: `
-      pasta aanbieding aankoop aardbeien abonnement abonnementen alcohol appel appels appeltaart avondeten
+      pasta cadeaus aanbieding aankoop aardbeien abonnement abonnementen alcohol appel appels appeltaart avondeten
       bakker bakkerij beschuit bestelling bon bonen boodschappen boterham braderie brie brood buffet
       caissière cent cheddar chinees curry ei eieren eierkoeken etenswaren etiket euro fles flessen
       fruit garantie gehakt gerecht groente groentesoep ham ijsje ingrediënten italiaan kaas kaneel
@@ -293,7 +293,7 @@ const WORDS: Record<TopicId, Partial<Record<WordTypeId, string>>> = {
   },
   time: {
     nouns: `
-      aanvang afspraak afspraken agenda april augustus avond dag dagen datum december dinsdag
+      sneeuw aanvang afspraak afspraken agenda april augustus avond dag dagen datum december dinsdag
       dinsdagavond dinsdagochtend donderdag eeuw eind einddatum einde februari geboortedatum haast
       herfst jaar januari jaren juli juni keer keren kwartaal kwartier leeftijd lente
       lievelingsseizoen maand maandag maandagavond maandagochtend maanden maart mei middag minuten
@@ -412,7 +412,7 @@ const WORDS: Record<TopicId, Partial<Record<WordTypeId, string>>> = {
       voeren vond voorkomt vul vullen vult waren was weet weten wijzigen wil wilde willen wilt
       wisselen word worden wordt zal zat zet zetten zijn zoek zoeken zoekt zullen`,
     adjectives: `
-      saai aangepaste aanvullende aanwezig afhankelijk afwezig algemeen algemene apart aparte automatisch
+      saai sterk fijner aangepaste aanvullende aanwezig afhankelijk afwezig algemeen algemene apart aparte automatisch
       basis belangrijk belangrijke belangrijker belangrijkste bepaalde beschikbare best beter
       betrokken bewust bijtende bijzondere blauw blauwe bruin bruine chemisch dicht donker donkerder
       droog druk eigen erge eventuele extra fijne fout gebroken gebruikelijk gebruikte geel geheim

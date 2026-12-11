@@ -544,7 +544,7 @@ export const glossary: Record<string, GlossEntry> = {
   koorts: { gloss: 'fever' },
   hoofdpijn: { gloss: 'headache' },
   honger: { gloss: 'hunger' },
-  kies: { gloss: 'molar, tooth' },
+  kies: { gloss: 'I choose (kiezen); molar, tooth' },
   vraag: { gloss: 'question …' },
   antwoord: { gloss: 'answer' },
   woord: { gloss: 'word' },
@@ -1921,6 +1921,10 @@ export const glossary: Record<string, GlossEntry> = {
   bestellen: { gloss: 'to order', verb: true },
   verhuiswagen: { gloss: 'removal van' },
   fietsenmaker: { gloss: 'bike repair shop, bike mechanic' },
+  cadeaus: { gloss: 'presents, gifts' },
+  fijner: { gloss: 'nicer' },
+  sterk: { gloss: 'strong' },
+  sneeuw: { gloss: 'snow' },
 }
 
 /** The glossary key for a word as it appears in a text: lowercase, outer punctuation off. */
