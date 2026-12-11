@@ -127,6 +127,7 @@ const OVERRIDES: Record<string, string> = {
   vrijwilligerswerk: 'vrai-wil-luh-khurs-werk',
   ziekenhuis: 'zee-kuh-hows',
   vooral: 'vohr-al',
+  goedendag: 'khoo-duh-dakh',
   beter: 'bay-tur',
   geleden: 'khuh-lay-duh',
   begrijp: 'buh-khraip',

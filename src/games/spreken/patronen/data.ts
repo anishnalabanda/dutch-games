@@ -42,9 +42,9 @@ const nood = (id: string, question: string, model: string): Pattern => ({
 
 /** Questions that are hard to answer, with a way out that still scores. */
 const stuck: Pattern[] = [
-  nood('n-weet', 'Hoeveel mensen wonen er in uw straat?', 'Ik weet het niet precies. Ik denk vijftig.'),
-  nood('n-moeilijk', 'Gaat u liever met de trein of met de auto? Waarom?', 'Dat vind ik moeilijk. Ik kies de trein, want dat is makkelijk.'),
-  nood('n-vaak', 'Hoe vaak gaat u naar het theater?', 'Ik doe dat niet vaak. Ik kijk liever een film thuis.'),
+  nood('n-weet', 'Hoeveel mensen wonen er in uw straat?', 'Dat vind ik moeilijk. Ik denk vijftig.'),
+  nood('n-moeilijk', 'Gaat u liever met de trein of met de auto? Waarom?', 'Dat vind ik moeilijk. Ik denk de trein, want dat is makkelijk.'),
+  nood('n-vaak', 'Hoe vaak gaat u naar het theater?', 'Dat vind ik moeilijk. Ik denk een keer per jaar.'),
   nood('n-herhalen', 'Wat vindt u van het openbaar vervoer in uw stad?', 'Sorry, ik begrijp het niet. Kunt u de vraag herhalen?'),
 ]
 

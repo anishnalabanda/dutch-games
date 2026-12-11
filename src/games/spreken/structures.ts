@@ -5,20 +5,11 @@
  * Every model answer has exactly one sentence per step (`npm run check:content`).
  */
 export type StructureId =
-  | 'doen'
+  | 'nu'
   | 'verleden'
   | 'toekomst'
-  | 'hoe'
-  | 'janee'
-  | 'mening'
-  | 'waarom'
-  | 'vertel'
   | 'ookvraag'
-  | 'ookwanneer'
-  | 'ookwat'
-  | 'ookwie'
-  | 'ookhoe'
-  | 'ookwaarom'
+  | 'waarom'
   | 'beschrijf'
   | 'zeggen'
   | 'reageren'
@@ -44,177 +35,100 @@ export interface AnswerStructure {
 }
 
 export const STRUCTURES: Record<StructureId, AnswerStructure> = {
-  doen: {
-    kind: '"What do you do?" questions',
-    tip: 'Take the verb from the question and put Ik in front: Wat eet je? Ik eet …',
+  nu: {
+    kind: 'One question, about now',
+    tip: 'Spot it: one question, no Vertel ook, not about the past or the future. Answer it, add one thing with ook, end with Dat is … .',
     steps: [
-      { role: 'Answer the question', frame: 'Ik … graag … / Ik … in het weekend.', short: 'Ik … graag …' },
-      { role: 'Add one more thing', frame: 'Ik … ook …', short: 'Ik … ook …' },
-      { role: 'Say what you think of it', frame: 'Dat is leuk / lekker / gezond.', short: 'Dat is leuk.' },
+      { role: 'Answer the question', frame: 'Ik speel graag tennis. / Ja, ik ken mijn buren. / Nee, ik heb geen auto.', short: 'Ik … / Ja, ik … / Nee, ik …' },
+      { role: 'Add one thing, with ook', frame: 'Ik kijk ook graag films. / Ik praat ook met ze.', short: 'Ik … ook …' },
+      { role: 'End: what it is like', frame: 'Dat is leuk. / Dat is fijn. / Dat is lekker.', short: 'Dat is …' },
     ],
   },
   verleden: {
-    kind: '"What did you do?" questions (the past)',
-    tip: 'The question says heb je … gedaan, so answer with Ik heb …, the participle at the end. Going somewhere: Ik ben … gegaan.',
+    kind: 'One question, about the past',
+    tip: 'Spot it: heb je … gedaan, ben je … geweest, gisteren, vorig weekend. Answer with Ik heb or Ik ben, the participle at the end.',
     steps: [
-      { role: 'What you did', frame: 'Ik heb … gewerkt / gekookt. / Ik ben naar … gegaan.', short: 'Ik heb … gewerkt.' },
-      { role: 'What came next', frame: 'Daarna heb ik … / Daar heb ik …', short: 'Daarna heb ik …' },
-      { role: 'How it was', frame: 'Dat was leuk / gezellig / lekker.', short: 'Dat was leuk.' },
+      { role: 'What you did', frame: 'Ik heb gisteren gewerkt. / Ik ben naar de markt gegaan.', short: 'Ik heb … / Ik ben …' },
+      { role: 'What came next', frame: 'Daarna heb ik gekookt. / Daarna ben ik naar huis gegaan.', short: 'Daarna heb ik … / Daarna ben ik …' },
+      { role: 'End: how it was', frame: 'Dat was leuk. / Dat was gezellig. / Dat was lekker.', short: 'Dat was …' },
     ],
   },
   toekomst: {
-    kind: '"What are you going to do?" questions',
-    tip: 'Ik ga, and the second verb at the very end: Ik ga morgen werken.',
+    kind: 'One question, about the future',
+    tip: 'Spot it: ga je … doen, morgen, dit weekend, deze zomer. Ik ga, and the second verb at the very end.',
     steps: [
-      { role: 'Answer the question', frame: 'Ik ga … (werken / sporten / koken).', short: 'Ik ga … werken.' },
-      { role: 'One more plan', frame: 'Daarna ga ik … / Ik ga ook …', short: 'Daarna ga ik …' },
-      { role: 'Say what you think of it', frame: 'Dat vind ik leuk / gezellig.', short: 'Dat vind ik leuk.' },
-    ],
-  },
-  hoe: {
-    kind: '"How, when, where, how often?" questions',
-    tip: 'Give the fact the question asks for in the first sentence: a time, a place, a way.',
-    steps: [
-      { role: 'Give the fact', frame: 'Ik ga met de … / Ik sta om … uur op. / Ik … twee keer per week.', short: 'Ik ga / Ik sta / Ik doe …' },
-      { role: 'Add one detail', frame: 'Dat duurt … / Dat is dichtbij. / Dan …', short: 'Dat is … / Dan …' },
-    ],
-  },
-  janee: {
-    kind: 'Yes/no questions',
-    tip: 'Never just Ja or Nee: say the question back as an Ik sentence. Nee with a thing is geen.',
-    steps: [
-      { role: 'Ja or Nee, and the question as a sentence', frame: 'Ja, ik … / Nee, ik heb geen …', short: 'Ja, ik … / Nee, ik … geen …' },
-      { role: 'Add one fact', frame: 'Ze zijn … / Ik vind … wel leuk.', short: 'Ze zijn … / Ik vind …' },
-    ],
-  },
-  mening: {
-    kind: '"What do you think of …?" questions',
-    tip: 'Ik vind, the thing, then the word for what you think: Ik vind mijn wijk mooi.',
-    steps: [
-      { role: 'Your opinion', frame: 'Ik vind … leuk / mooi / moeilijk.', short: 'Ik vind … mooi.' },
-      { role: 'Why, in one short sentence', frame: 'Het is … / Mensen …', short: 'Het is …' },
-    ],
-  },
-  waarom: {
-    kind: '"Why …?" questions',
-    tip: 'Give the reason with want: the word order after want stays normal.',
-    steps: [
-      { role: 'Answer with want', frame: 'Ik …, want ik … / want het is …', short: 'Ik …, want …' },
-      { role: 'One more reason', frame: 'Ik wil ook … / Het is ook …', short: 'Het is ook …' },
-    ],
-  },
-  vertel: {
-    kind: '"Tell me about …" questions',
-    tip: 'Three facts, three short sentences. Start each one with Ik, Het or Ze.',
-    steps: [
-      { role: 'Who or what', frame: 'Ik heb … / Ik woon in … / Ik werk als …', short: 'Ik heb / Ik woon / Ik werk …' },
-      { role: 'One detail', frame: 'Ze wonen … / Het is … / Ik werk …', short: 'Het is … / Ze …' },
-      { role: 'What you do or think', frame: 'Ik … elke week. / Ik vind het …', short: 'Ik vind het …' },
-    ],
-  },
-  ookwanneer: {
-    kind: '"… Vertel ook wanneer." questions',
-    tip: 'Wanneer asks for a time: a day, a time of day, or als ik ziek ben. Sentence 1 answers the first question, sentence 2 exactly what Vertel ook asks: those two pass. Sentence 3 adds one more detail.',
-    steps: [
-      { role: 'Answer the question: its verb, with ik', frame: 'Ik [werkwoord] … / Ja, ik … / Nee, ik … niet …', short: 'Ik [werkwoord] …' },
-      { role: 'Say when', frame: 'Ik doe dat op zaterdag. / Ik … elke ochtend. / Ik ga als ik ziek ben.', short: 'Ik doe dat op …' },
-      { role: 'One more detail on the same point', frame: 'Ik … ook … / Soms … ik … / Dat is …, want …', short: 'Ik … ook …' },
-    ],
-  },
-  ookwat: {
-    kind: '"… Vertel ook wat …" questions',
-    tip: 'Wat asks for things or actions: name one or two. Sentence 1 answers the first question, sentence 2 exactly what Vertel ook asks: those two pass. Sentence 3 adds one more detail.',
-    steps: [
-      { role: 'Answer the question: its verb, with ik', frame: 'Ik [werkwoord] … / Ja, ik … / Nee, ik … niet …', short: 'Ik [werkwoord] …' },
-      { role: 'Say what', frame: 'Ik koop … en … / Ik lees … / De kapper knipt …', short: 'Ik koop … en …' },
-      { role: 'One more detail on the same point', frame: 'Ik … ook … / Soms … ik … / Dat is …, want …', short: 'Ik … ook …' },
-    ],
-  },
-  ookwie: {
-    kind: '"… Vertel ook met wie / wie …" questions',
-    tip: 'Wie asks for people: name them. Sentence 1 answers the first question, sentence 2 exactly what Vertel ook asks: those two pass. Sentence 3 adds one more detail.',
-    steps: [
-      { role: 'Answer the question: its verb, with ik', frame: 'Ik [werkwoord] … / Ja, ik … / Nee, ik … niet …', short: 'Ik [werkwoord] …' },
-      { role: 'Say who', frame: 'Ik … met mijn vrienden. / Mijn collega\'s komen. / Ik bel mijn …', short: 'Ik … met mijn …' },
-      { role: 'One more detail on the same point', frame: 'Ik … ook … / Soms … ik … / Dat is …, want …', short: 'Ik … ook …' },
-    ],
-  },
-  ookhoe: {
-    kind: '"… Vertel ook hoe …" questions',
-    tip: 'Hoe asks for the way: what you use, or the first step. Sentence 1 answers the first question, sentence 2 exactly what Vertel ook asks: those two pass. Sentence 3 adds one more detail.',
-    steps: [
-      { role: 'Answer the question: its verb, with ik', frame: 'Ik [werkwoord] … / Ja, ik … / Nee, ik … niet …', short: 'Ik [werkwoord] …' },
-      { role: 'Say how', frame: 'Ik … met de … / Eerst … ik … / Het ging goed.', short: 'Ik … met … / Eerst …' },
-      { role: 'One more detail on the same point', frame: 'Ik … ook … / Soms … ik … / Dat is …, want …', short: 'Ik … ook …' },
+      { role: 'Your plan', frame: 'Ik ga morgen werken. / Ik ga deze zomer naar India.', short: 'Ik ga …' },
+      { role: 'Your next plan', frame: 'Daarna ga ik tennissen. / Daarna ga ik koken.', short: 'Daarna ga ik …' },
+      { role: 'End: what you think of it', frame: 'Dat vind ik leuk. / Dat vind ik fijn.', short: 'Dat vind ik …' },
     ],
   },
   ookvraag: {
-    kind: '"… Vertel ook waar / hoe vaak / hoe lang …" questions',
-    tip: 'Answer exactly the question word: waar is a place, hoe vaak how often, hoe lang how long. Sentence 1 answers the first question, sentence 2 exactly what Vertel ook asks: those two pass. Sentence 3 adds one more detail.',
+    kind: 'A question with Vertel ook (wat, wanneer, waar, met wie, hoe)',
+    tip: 'Spot it: Vertel ook, but not waarom. Sentence 1 answers the first question, sentence 2 the Vertel ook part. Those two pass; sentence 3 adds one thing with ook.',
     steps: [
-      { role: 'Answer the question: its verb, with ik', frame: 'Ik [werkwoord] … / Ja, ik … / Nee, ik … niet …', short: 'Ik [werkwoord] …' },
-      { role: 'Answer the Vertel ook word', frame: 'Ik eet in de kantine. / Ik bel elke week. / Het duurt een uur.', short: 'Ik … in … / elke week' },
-      { role: 'One more detail on the same point', frame: 'Ik … ook … / Soms … ik … / Dat is …, want …', short: 'Ik … ook …' },
+      { role: 'Answer the first question', frame: 'Ik doe op zaterdag boodschappen. / Ja, ik help mijn buren.', short: 'Ik … / Ja, ik … / Nee, ik …' },
+      { role: 'Answer the Vertel ook part', frame: 'Ik koop groente en rijst. / Ik ga met vrienden. / Ik begin om negen uur.', short: 'Ik … [Vertel ook]' },
+      { role: 'Add one thing, with ook', frame: 'Ik koop ook brood. / Ik vind dat ook fijn.', short: 'Ik … ook …' },
     ],
   },
-  ookwaarom: {
-    kind: '"… Vertel ook waarom." questions',
-    tip: 'Vertel ook waarom asks for a reason: answer first, then give the reason in the second sentence, with want.',
+  waarom: {
+    kind: 'Waarom, or Vertel ook waarom',
+    tip: 'Spot it: waarom. Answer it, then the reason: Dat is …, want … (want keeps the normal word order). End with one thing with ook.',
     steps: [
-      { role: 'Answer the question', frame: 'Ik koop … bij … / Ik vind … het leukst. / Ik … liever …', short: 'Ik … liever …' },
-      { role: 'Say why, with want', frame: 'Dat vind ik fijn, want … / Dat is makkelijk, want …', short: 'Dat is …, want …' },
-      { role: 'Add one more thing', frame: 'Het is ook … / Ik … ook …', short: 'Het is ook …' },
+      { role: 'Answer the question', frame: 'Ik koop mijn brood bij de supermarkt. / Nee, ik wil geen huisdier.', short: 'Ik … / Ja, ik … / Nee, ik …' },
+      { role: 'The reason, with want', frame: 'Dat is makkelijk, want het is dichtbij. / Dat was nodig, want …', short: 'Dat is …, want … / Dat was …, want …' },
+      { role: 'Add one thing, with ook', frame: 'Ik vind het ook goedkoop. / Ik heb ook een fiets.', short: 'Ik … ook …' },
     ],
   },
   beschrijf: {
     kind: '"What do you see?" (one picture)',
-    tip: 'Say who and where first, then what they do, then one more thing you see.',
+    tip: 'Say who you see and where, then what they do, then one more thing about the picture.',
     steps: [
-      { role: 'Who and where', frame: 'Ik zie een … in de … / De man is bij …', short: 'Ik zie een …' },
-      { role: 'What happens', frame: 'Hij … / Ze … / Er zijn veel …', short: 'Hij … / Ze …' },
-      { role: 'One more thing', frame: 'Het is druk / rustig. / Hij heeft …', short: 'Het is …' },
+      { role: 'Who and where', frame: 'Ik zie een man in de winkel. / Ik zie een station.', short: 'Ik zie …' },
+      { role: 'What happens', frame: 'Hij koopt brood. / Ze eten samen. / Er zijn veel mensen.', short: 'Hij … / Ze … / Er …' },
+      { role: 'One more thing', frame: 'Het is druk. / Het is mooi weer.', short: 'Het is …' },
     ],
   },
   zeggen: {
     kind: '"What do you say?" (one picture)',
-    tip: 'Talk to the person in the picture, not about them. Say u to a stranger, a shop or an official.',
+    tip: 'Talk to the person in the picture, not about them, and say u. Goedendag fits any time of day.',
     steps: [
-      { role: 'Start politely', frame: 'Goedemiddag. / Pardon. / Sorry.', short: 'Goedemiddag.' },
-      { role: 'Say what you want or what happened', frame: 'Ik wil graag … / Ik zoek … / Ik ben …', short: 'Ik wil graag …' },
-      { role: 'Ask or add one thing', frame: 'Hoeveel kost dat? / Kunt u mij helpen? / Waar is …?', short: 'Kunt u …?' },
+      { role: 'Start politely', frame: 'Goedendag. / Pardon. / Sorry.', short: 'Goedendag / Pardon / Sorry.' },
+      { role: 'Say what you want or what happened', frame: 'Ik wil graag een brood. / Ik zoek het station. / Ik ben te laat.', short: 'Ik …' },
+      { role: 'Ask, or add one thing', frame: 'Kunt u mij helpen? / Hoeveel kost dat? / Ik had vertraging.', short: 'Kunt u …? / Hoeveel …? / Ik …' },
     ],
   },
   reageren: {
     kind: '"What do you do?" (one picture)',
     tip: 'Say what you do, with Ik, then what happens next.',
     steps: [
-      { role: 'What you do', frame: 'Ik blijf … / Ik bel …', short: 'Ik …' },
-      { role: 'What comes next', frame: 'Ik … / Hij …', short: 'Ik … / Hij …' },
+      { role: 'What you do', frame: 'Ik blijf thuis. / Ik bel de huisbaas.', short: 'Ik …' },
+      { role: 'What comes next', frame: 'Ik kijk een film. / Hij heeft een sleutel.', short: 'Ik … / Hij …' },
     ],
   },
   kiezen: {
     kind: 'Two pictures: choose one',
     tip: 'Choose one, and only one, in the first sentence. Give the reason with want.',
     steps: [
-      { role: 'Choose, with a reason', frame: 'Ik kies …, want dat is …', short: 'Ik kies …, want …' },
-      { role: 'One more reason, or why not the other', frame: 'Het is ook … / … is te duur / te koud.', short: 'Het is ook … / … is te …' },
+      { role: 'Choose, with a reason', frame: 'Ik kies de trein, want dat is makkelijk.', short: 'Ik kies …, want …' },
+      { role: 'One more reason, or why not the other', frame: 'Het is ook snel. / Tv kijken is te saai.', short: 'Het is ook … / … is te …' },
     ],
   },
   verhaal: {
     kind: 'Three pictures: tell the story',
     tip: 'One sentence per picture, in order. After Eerst, Dan and Daarna: the verb first, then the person.',
     steps: [
-      { role: 'Picture 1', frame: 'Eerst … de man / de vrouw …', short: 'Eerst … de man …' },
-      { role: 'Picture 2', frame: 'Dan … hij / ze …', short: 'Dan … hij …' },
-      { role: 'Picture 3', frame: 'Daarna … hij / ze …', short: 'Daarna … hij …' },
+      { role: 'Picture 1', frame: 'Eerst staat de man op. / Eerst gaat de vrouw …', short: 'Eerst …' },
+      { role: 'Picture 2', frame: 'Dan ontbijt hij. / Dan koopt ze …', short: 'Dan …' },
+      { role: 'Picture 3', frame: 'Daarna gaat hij … / Daarna betaalt ze …', short: 'Daarna …' },
     ],
   },
   nood: {
     kind: 'When you are stuck',
-    tip: 'Silence scores nothing. Say you find it hard, then still give a simple answer.',
+    tip: 'Silence scores nothing. Say it is hard, then still give a simple answer, or ask for the question again.',
     steps: [
-      { role: 'Say so', frame: 'Ik weet het niet precies. / Dat vind ik moeilijk. / Sorry, ik begrijp het niet.', short: 'Ik weet het niet precies.' },
-      { role: 'Still answer something', frame: 'Ik denk … / Ik kies … / Kunt u de vraag herhalen?', short: 'Ik denk …' },
+      { role: 'Say so', frame: 'Dat vind ik moeilijk. / Sorry, ik begrijp het niet.', short: 'Dat vind ik moeilijk. / Sorry, …' },
+      { role: 'Still answer something', frame: 'Ik denk vijftig. / Kunt u de vraag herhalen?', short: 'Ik denk … / Kunt u …?' },
     ],
   },
 }

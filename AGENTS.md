@@ -646,13 +646,15 @@ than 3 sentences, or a sentence over 14 words in either game's data.
 **Learn, then test, on one question bank.** `spreken/questions.ts` holds every exam-style
 question (179: 147 video, 14 one picture, 10 two pictures, 8 three pictures). 97 of the video ones have a second part, **Vertel ook …**, as nearly every exam question does (46 of 48 tasks in the three DUO oefenexamens ask for two things, per a published analysis); 25 of them open with a scene the speaker sets, each with its emoji
 pictures and Dutch captions, an **answer structure** and a model answer. `spreken/structures.ts`
-defines the structures, one per kind of question (`doen`, `verleden`, `toekomst`, `hoe`,
-`janee`, `mening`, `waarom`, `vertel`, the two-part ones by their Vertel ook word (`ookwanneer`, `ookwat`, `ookwie`, `ookhoe`, `ookwaarom`, and `ookvraag` for waar / hoe vaak / hoe lang), `beschrijf`, `zeggen`, `reageren`, `kiezen`, `verhaal`,
-`nood`): an English name, one tip, and 2 or 3 steps, each an English role and a Dutch frame.
+defines the structures. The video part has only **five**, each told apart by the question itself
+(the owner's choice, December 2026: fourteen were too many to keep apart): `nu` (one question about
+now), `verleden` (the past), `toekomst` (the future), `ookvraag` (a question with Vertel ook wat /
+wanneer / waar / met wie / hoe) and `waarom` (waarom, or Vertel ook waarom). The picture parts have
+`beschrijf`, `zeggen`, `reageren`, `kiezen`, `verhaal`, and Noodzinnen `nood`): an English name, one tip, and 2 or 3 steps, each an English role and a Dutch frame.
 Questions of the same kind share one, so the owner learns the shape of the answer, not one
 answer. Each step also has a `short` form, and `StructureCard` (`spreken/parts.tsx`) shows these first
 as one line, the whole answer's pattern (Start, Middle, End), then the numbered steps. Every
-model answer has exactly one sentence per step, so each step shows the sentence that fills it,
+model answer has exactly one sentence per step, and each sentence **fits its step's `short` word for word** (`…` and `[…]` stand for any words, ` / ` separates alternatives; `npm run check:content` enforces it), so each step shows the sentence that fills it,
 with its own ▶ to hear that sentence alone; a single word is heard from its tooltip's 🔊. Under every word of a model answer (the bank's and Claude's) is a rough English-style respelling (`SpokenText`; `spreken/pronounce.ts`: rules for regular spelling plus `OVERRIDES` for loan words and misses, with a folded key to read it). It is a reading aid, not phonetics; `npm run check:content` checks every answer word gets one, but a new word's respelling still needs a look by eye. Adding a question means
 adding it to the bank: both games get it.
 

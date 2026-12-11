@@ -386,6 +386,18 @@ for (const [id, st] of Object.entries(sst.STRUCTURES)) {
     needsGloss(`spreken structure ${id}`, step.short ?? '')
   }
 }
+/** Does a sentence fit a short pattern? "…" and "[…]" stand for any words; " / " separates alternatives. */
+function fitsShort(sentence, short) {
+  const bare = (t) => t.trim().replace(/[.?!]+$/, '')
+  return short.split(' / ').some((alt) => {
+    const source = bare(alt)
+      .split(/(…|\[[^\]]*\])/)
+      .map((part, i) => (i % 2 === 1 ? '.+' : part.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')))
+      .join('')
+      .replace(/ \.\+$/, '(?: .+)?')
+    return new RegExp(`^${source}$`, 'i').test(bare(sentence))
+  })
+}
 function checkAnswer(where, it, kind) {
   ok(it.question.trim().length > 0, `${where}: no question`)
   ok(typeof it.model === 'string' && it.model.trim().length > 0, `${where}: no model answer`)
@@ -394,6 +406,14 @@ function checkAnswer(where, it, kind) {
   const sentences = it.model.trim().split(/(?<=[.?!])\s+/)
   if (st) ok(sentences.length === st.steps.length, `${where}: model has ${sentences.length} sentences, its structure "${it.structure}" has ${st.steps.length} steps`)
   for (const sentence of sentences) ok(sentence.split(/\s+/).length <= 14, `${where}: "${sentence}" is too long for a safe A2 answer`)
+  // Each sentence fits its step's short pattern word for word, so the
+  // pattern on screen is exactly the shape of the answer under it.
+  if (st && sentences.length === st.steps.length) {
+    sentences.forEach((sentence, i) => {
+      const short = st.steps[i].short
+      ok(fitsShort(sentence, short), `${where}: sentence ${i + 1} "${sentence}" does not fit its pattern "${short}"`)
+    })
+  }
   ok(!/\bomdat\b/i.test(it.model), `${where}: model uses omdat; the golden rule is want`)
   if (kind === 'twee') ok(it.model.startsWith('Ik kies'), `${where}: a two-picture answer must start with "Ik kies"`)
   if (kind === 'drie') ok(/^Eerst .*\bDan .*\bDaarna /.test(it.model), `${where}: a three-picture answer must go Eerst, Dan, Daarna`)
