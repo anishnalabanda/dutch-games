@@ -9,6 +9,8 @@ import { useDutchSpeech } from '../../luisteren/speech'
 import { VoiceSettings } from '../../luisteren/VoiceSettings'
 import { useRecognition } from '../useRecognition'
 import { GoldenRules, MicButton, PartTabs, Pictures, StructureCard } from '../parts'
+import { usePlayer } from '../usePlayer'
+import { WordToolsContext } from '../../../components/wordTools'
 import { useParts } from '../useParts'
 import { SECTION_ABOUT, SECTION_LABEL, SECTIONS, patterns, type Pattern, type Section } from './data'
 import '../spreken.css'
@@ -36,7 +38,8 @@ export function PatronenNazeggen() {
   const [judged, setJudged] = useState(false)
   const current = drill.current
   const currentId = current?.id
-  const { speak, stop } = speech
+  const player = usePlayer(speech)
+  const { play, stop } = player
   const { reset } = mic
 
   useEffect(() => {
@@ -55,9 +58,11 @@ export function PatronenNazeggen() {
 
   /** The question as it is asked, then the answer slowly. */
   function playBoth(question: string, answer: string) {
-    speak(question)
-    speak(answer, { slow: true, queue: true })
+    play([{ text: question }, { text: answer, slow: true }])
   }
+
+  /** One sentence or one line, slowly: to repeat a part without the whole answer. */
+  const say = (text: string) => play([{ text, slow: true }])
 
   function gotIt() {
     stop()
@@ -70,7 +75,7 @@ export function PatronenNazeggen() {
   function again() {
     if (!drill.missed) drill.miss()
     reset()
-    if (current) speak(current.model, { slow: true })
+    if (current) say(current.model)
   }
 
   function choose(part: Section) {
@@ -80,6 +85,7 @@ export function PatronenNazeggen() {
   }
 
   return (
+    <WordToolsContext.Provider value>
     <Shell
       title="Patronen nazeggen"
       backTo="/spreken"
@@ -106,17 +112,37 @@ export function PatronenNazeggen() {
                 <GlossedText text={current.question} />
               </p>
             </div>
-            <StructureCard structure={current.structure} model={current.model} />
+            <StructureCard structure={current.structure} model={current.model} onSay={speech.supported ? say : undefined} />
             {speech.supported && (
-              <div className="g-actions">
-                <Button onClick={() => speak(current.model, { slow: true })}>&#9654; Answer, slow</Button>
-                <Button variant="secondary" onClick={() => speak(current.model)}>
-                  Normal speed
-                </Button>
-                <Button variant="secondary" onClick={() => playBoth(current.question, current.model)}>
-                  Question and answer
-                </Button>
-              </div>
+              <>
+                <div className="g-actions">
+                  <Button onClick={() => say(current.model)}>&#9654; Whole answer, slow</Button>
+                  <Button variant="secondary" onClick={() => play([{ text: current.model }])}>
+                    Normal speed
+                  </Button>
+                  <Button variant="secondary" onClick={() => play([{ text: current.question }])}>
+                    Question
+                  </Button>
+                  <Button variant="secondary" onClick={() => playBoth(current.question, current.model)}>
+                    Question and answer
+                  </Button>
+                </div>
+                <div className="g-actions">
+                  {player.state === 'paused' ? (
+                    <Button variant="secondary" onClick={player.resume}>
+                      &#9654; Resume
+                    </Button>
+                  ) : (
+                    <Button variant="secondary" onClick={player.pause} disabled={player.state === 'idle'}>
+                      &#10074;&#10074; Pause
+                    </Button>
+                  )}
+                  <Button variant="secondary" onClick={stop} disabled={player.state === 'idle'}>
+                    &#9632; Stop
+                  </Button>
+                </div>
+                <p className="g-hint">Tap a word to hear just that word (🔊).</p>
+              </>
             )}
           </div>
 
@@ -186,6 +212,7 @@ export function PatronenNazeggen() {
       <GoldenRules />
       <VoiceSettings speech={speech} />
     </Shell>
+    </WordToolsContext.Provider>
   )
 }
 

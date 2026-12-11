@@ -16,6 +16,7 @@ import { VoiceSettings } from '../../luisteren/VoiceSettings'
 import { useRecognition } from '../useRecognition'
 import { GoldenRules, MicButton, PartTabs, Pictures, StructureCard } from '../parts'
 import { useParts } from '../useParts'
+import { WordToolsContext } from '../../../components/wordTools'
 import { STRUCTURES } from '../structures'
 import { GOLDEN_RULES, QUESTION_TYPES, SELF_CHECK, TYPE_INFO, type QuestionType } from '../types'
 import { ANSWER_SECONDS, PREP_SECONDS, questions, type ExamQuestion } from './data'
@@ -247,6 +248,7 @@ export function ExamenOefenen() {
   }
 
   return (
+    <WordToolsContext.Provider value>
     <Shell title="Examen oefenen" backTo="/spreken" progress={{ value: drill.mastered, max: drill.total }} countLabel="passed first time">
       {tabs}
       <div className="g-row">
@@ -375,6 +377,7 @@ export function ExamenOefenen() {
       <ClaudePanel copy={PANEL_COPY} />
       <VoiceSettings speech={speech} />
     </Shell>
+    </WordToolsContext.Provider>
   )
 }
 
@@ -471,7 +474,7 @@ function SelfCheck({
 }) {
   return (
     <>
-      <StructureCard structure={question.structure} model={question.model} />
+      <StructureCard structure={question.structure} model={question.model} onSay={onSay} />
       <div className="g-actions">
         <Button onClick={() => onSay(question.model)}>&#9654; Hear the answer</Button>
       </div>

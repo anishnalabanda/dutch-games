@@ -88,8 +88,20 @@ function flush() {
  * word that is already playing, or words queued behind it, is fine.
  */
 function clearThen(action: () => void) {
+  // A paused engine keeps new words paused too, and its paused word never
+  // reaches the start the cancel waits for: let it go first.
+  if (synth?.paused) synth.resume()
   afterClear = [action]
   flush()
+}
+
+/** Pause the voice mid-word; `resumeDutch` carries on from there. Playing anything new resumes too. */
+export function pauseDutch() {
+  synth?.pause()
+}
+
+export function resumeDutch() {
+  synth?.resume()
 }
 
 function track(utterance: SpeechSynthesisUtterance) {

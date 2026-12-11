@@ -243,7 +243,7 @@ not flagged as verbs. A game can wrap its screen in `<WordToolsContext.Provider 
 (`src/components/wordTools.ts`) to give every tooltip two buttons: **＋** saves the word to
 the saved-words sidebar, and **🔊** says it with browser TTS (`speakDutch` in
 `luisteren/speech.ts`, the voice chosen in Luisteren). Their clicks are stopped there, so
-using them inside an answer chip does not pick it. Only the KNM games turn them on (the
+using them inside an answer chip does not pick it. The KNM and Spreken games turn them on (the
 owner's choice, December 2026); another game can by wrapping its screen the same way.
 When a game adds new Dutch text, add its new words to the glossary;
 `npm run check:content` lists the missing ones for the games it covers.
@@ -650,8 +650,10 @@ defines the structures, one per kind of question (`doen`, `verleden`, `toekomst`
 `janee`, `mening`, `waarom`, `vertel`, `beschrijf`, `zeggen`, `reageren`, `kiezen`, `verhaal`,
 `nood`): an English name, one tip, and 2 or 3 steps, each an English role and a Dutch frame.
 Questions of the same kind share one, so the owner learns the shape of the answer, not one
-answer. Every model answer has exactly one sentence per step, so `StructureCard`
-(`spreken/parts.tsx`) shows each step with the sentence that fills it. Adding a question means
+answer. Each step also has a `short` form, and `StructureCard` (`spreken/parts.tsx`) shows these first
+as one line, the whole answer's pattern (Start, Middle, End), then the numbered steps. Every
+model answer has exactly one sentence per step, so each step shows the sentence that fills it,
+with its own ▶ to hear that sentence alone; a single word is heard from its tooltip's 🔊. Adding a question means
 adding it to the bank: both games get it.
 
 Shared code in `src/games/spreken/`: `types.ts` (the four question types, rules, the no-key
@@ -665,7 +667,9 @@ there, not moved.
    4 **Noodzinnen** (a question that is hard to answer, and a way out that still scores). Each
    shows the pictures, the question, then how to answer that kind of question with the example
    filled in step by step. The question and then the answer (slowly) play on arrival; replay the
-   answer slow or normal, or both. Say the whole answer out loud; the optional mic shows what it
+   whole answer slow or normal, the question, both, or one sentence, and **Pause / Resume /
+   Stop** it (`spreken/usePlayer.ts`; `pauseDutch` and `resumeDutch` in `luisteren/speech.ts`,
+   which also resumes a paused engine before anything new is said). Say the whole answer out loud; the optional mic shows what it
    heard, words not in the answer marked and answer words not heard listed: a warning sign,
    never a grade. **Got it** the first time masters it. **Again** records a miss and stays on the
    same question to say it again; the next Got it moves on and the question comes back later.

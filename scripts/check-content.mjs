@@ -380,7 +380,11 @@ const sp = await import(`${base}/spreken/patronen/data.ts`)
 for (const [id, st] of Object.entries(sst.STRUCTURES)) {
   ok(st.steps.length >= 2 && st.steps.length <= 3, `spreken structure ${id}: ${st.steps.length} steps, aim for 2 or 3`)
   ok(st.kind && st.tip, `spreken structure ${id}: no kind or tip`)
-  for (const step of st.steps) needsGloss(`spreken structure ${id}`, step.frame)
+  for (const step of st.steps) {
+    ok(step.short && step.short.length <= 40, `spreken structure ${id}: step "${step.role}" needs a short pattern chunk (40 characters at most)`)
+    needsGloss(`spreken structure ${id}`, step.frame)
+    needsGloss(`spreken structure ${id}`, step.short ?? '')
+  }
 }
 function checkAnswer(where, it, kind) {
   ok(it.question.trim().length > 0, `${where}: no question`)

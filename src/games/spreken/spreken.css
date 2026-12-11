@@ -323,3 +323,64 @@
   font-weight: 600;
   color: var(--ink);
 }
+
+/* The whole answer on one line: start, middle, end. */
+.sp-pattern {
+  list-style: none;
+  margin: 0 0 var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-2);
+  align-items: flex-end;
+  border: 1px dashed #b9b2a0;
+  border-radius: var(--radius);
+}
+.sp-pattern li {
+  display: flex;
+  flex-direction: column;
+  font-size: var(--text-base);
+}
+.sp-pattern li + li .sp-pattern-place {
+  padding-left: 1.4em;
+}
+.sp-pattern-arrow {
+  display: inline-block;
+  width: 1.4em;
+  color: #8a826f;
+}
+.sp-pattern-place {
+  font-family: var(--font-heading);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: var(--text-xs);
+  color: #8a6d00;
+}
+
+/* One sentence of the example, with its own play button. */
+.sp-step-line {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+.sp-step-line .sp-step-example {
+  flex: 1;
+}
+.sp-step-play {
+  margin-top: var(--space-1);
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  border: 1px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  font-size: var(--text-sm);
+}
+.sp-step-play:hover,
+.sp-step-play:focus-visible {
+  background: var(--amber);
+  border-color: var(--amber);
+  outline: none;
+}

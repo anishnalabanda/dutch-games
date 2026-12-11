@@ -11,12 +11,29 @@ export function sentencesOf(text: string): string[] {
   return text.trim().split(/(?<=[.?!])\s+/)
 }
 
+/** Where each step sits in the answer, for the one-line pattern. */
+function placeOf(i: number, count: number): string {
+  if (i === 0) return 'Start'
+  if (i === count - 1) return 'End'
+  return 'Middle'
+}
+
 /**
- * How to answer this kind of question: numbered steps, each with what it does
- * (English) and its Dutch frame. With a model answer, each step shows the
- * sentence of the example that fills it.
+ * How to answer this kind of question: first the whole pattern on one line
+ * (start, middle, end), then numbered steps, each with what it does (English)
+ * and its Dutch frame. With a model answer, each step shows the sentence of
+ * the example that fills it, with a play button for that sentence alone when
+ * `onSay` is given.
  */
-export function StructureCard({ structure, model }: { structure: StructureId; model?: string }) {
+export function StructureCard({
+  structure,
+  model,
+  onSay,
+}: {
+  structure: StructureId
+  model?: string
+  onSay?: (text: string) => void
+}) {
   const info = STRUCTURES[structure]
   const sentences = model ? sentencesOf(model) : []
   const aligned = sentences.length === info.steps.length
@@ -24,6 +41,21 @@ export function StructureCard({ structure, model }: { structure: StructureId; mo
     <div className="g-worksheet sp-structure">
       <h4>How to answer: {info.kind}</h4>
       <p className="sp-structure-tip">{info.tip}</p>
+      <ol className="sp-pattern" aria-label="The pattern">
+        {info.steps.map((step, i) => (
+          <li key={step.role}>
+            <span className="sp-pattern-place">{placeOf(i, info.steps.length)}</span>
+            <span className="sp-pattern-chunk" lang="nl">
+              {i > 0 && (
+                <span className="sp-pattern-arrow" aria-hidden="true">
+                  →
+                </span>
+              )}
+              <GlossedText text={step.short} />
+            </span>
+          </li>
+        ))}
+      </ol>
       <ol className="sp-steps">
         {info.steps.map((step, i) => (
           <li key={step.role} className="sp-step">
@@ -36,9 +68,22 @@ export function StructureCard({ structure, model }: { structure: StructureId; mo
                 <GlossedText text={step.frame} />
               </p>
               {aligned && (
-                <p className="sp-step-example" lang="nl">
-                  <GlossedText text={sentences[i]} />
-                </p>
+                <div className="sp-step-line">
+                  <p className="sp-step-example" lang="nl">
+                    <GlossedText text={sentences[i]} />
+                  </p>
+                  {onSay && (
+                    <button
+                      type="button"
+                      className="sp-step-play"
+                      aria-label={`Play sentence ${i + 1}`}
+                      title="Play this sentence"
+                      onClick={() => onSay(sentences[i])}
+                    >
+                      &#9654;
+                    </button>
+                  )}
+                </div>
               )}
             </div>
           </li>
