@@ -6,7 +6,7 @@ const synth: SpeechSynthesis | null =
 // The chosen voice, per device. Not `nl.`-prefixed, so it is never synced as progress.
 const VOICE_KEY = '__dutch_voice__'
 
-const SLOW_RATE = 0.5
+const SLOW_RATE = 0.6
 const NORMAL_RATE = 0.95
 
 function readSavedVoice(): string | null {
