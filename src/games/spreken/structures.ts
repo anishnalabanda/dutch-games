@@ -14,6 +14,10 @@ export type StructureId =
   | 'waarom'
   | 'vertel'
   | 'ookvraag'
+  | 'ookwanneer'
+  | 'ookwat'
+  | 'ookwie'
+  | 'ookhoe'
   | 'ookwaarom'
   | 'beschrijf'
   | 'zeggen'
@@ -108,13 +112,49 @@ export const STRUCTURES: Record<StructureId, AnswerStructure> = {
       { role: 'What you do or think', frame: 'Ik … elke week. / Ik vind het …', short: 'Ik vind het …' },
     ],
   },
-  ookvraag: {
-    kind: '"… Vertel ook …" questions (two parts)',
-    tip: 'Vertel ook is a second question. Sentence 1 answers the first part, sentence 2 exactly what Vertel ook asks (wat, wanneer, met wie, hoe). Those two pass; sentence 3 adds one more detail about the same thing.',
+  ookwanneer: {
+    kind: '"… Vertel ook wanneer." questions',
+    tip: 'Wanneer asks for a time: a day, a time of day, or als ik ziek ben. Sentence 1 answers the first question, sentence 2 exactly what Vertel ook asks: those two pass. Sentence 3 adds one more detail.',
     steps: [
-      { role: 'Answer the first question', frame: 'Ik … op zaterdag. / Ik … elke week. / Ja, ik …', short: 'Ik … op zaterdag.' },
-      { role: 'Answer exactly what Vertel ook asks', frame: 'Ik koop … / Ik … met … / Ik … om … uur.', short: 'Ik koop / Ik … met …' },
-      { role: 'One more detail on the same point', frame: 'Ik … ook … / Soms … ik … / Daarna … ik …', short: 'Ik … ook …' },
+      { role: 'Answer the question: its verb, with ik', frame: 'Ik [werkwoord] … / Ja, ik … / Nee, ik … niet …', short: 'Ik [werkwoord] …' },
+      { role: 'Say when', frame: 'Ik doe dat op zaterdag. / Ik … elke ochtend. / Ik ga als ik ziek ben.', short: 'Ik doe dat op …' },
+      { role: 'One more detail on the same point', frame: 'Ik … ook … / Soms … ik … / Dat is …, want …', short: 'Ik … ook …' },
+    ],
+  },
+  ookwat: {
+    kind: '"… Vertel ook wat …" questions',
+    tip: 'Wat asks for things or actions: name one or two. Sentence 1 answers the first question, sentence 2 exactly what Vertel ook asks: those two pass. Sentence 3 adds one more detail.',
+    steps: [
+      { role: 'Answer the question: its verb, with ik', frame: 'Ik [werkwoord] … / Ja, ik … / Nee, ik … niet …', short: 'Ik [werkwoord] …' },
+      { role: 'Say what', frame: 'Ik koop … en … / Ik lees … / De kapper knipt …', short: 'Ik koop … en …' },
+      { role: 'One more detail on the same point', frame: 'Ik … ook … / Soms … ik … / Dat is …, want …', short: 'Ik … ook …' },
+    ],
+  },
+  ookwie: {
+    kind: '"… Vertel ook met wie / wie …" questions',
+    tip: 'Wie asks for people: name them. Sentence 1 answers the first question, sentence 2 exactly what Vertel ook asks: those two pass. Sentence 3 adds one more detail.',
+    steps: [
+      { role: 'Answer the question: its verb, with ik', frame: 'Ik [werkwoord] … / Ja, ik … / Nee, ik … niet …', short: 'Ik [werkwoord] …' },
+      { role: 'Say who', frame: 'Ik … met mijn vrienden. / Mijn collega\'s komen. / Ik bel mijn …', short: 'Ik … met mijn …' },
+      { role: 'One more detail on the same point', frame: 'Ik … ook … / Soms … ik … / Dat is …, want …', short: 'Ik … ook …' },
+    ],
+  },
+  ookhoe: {
+    kind: '"… Vertel ook hoe …" questions',
+    tip: 'Hoe asks for the way: what you use, or the first step. Sentence 1 answers the first question, sentence 2 exactly what Vertel ook asks: those two pass. Sentence 3 adds one more detail.',
+    steps: [
+      { role: 'Answer the question: its verb, with ik', frame: 'Ik [werkwoord] … / Ja, ik … / Nee, ik … niet …', short: 'Ik [werkwoord] …' },
+      { role: 'Say how', frame: 'Ik … met de … / Eerst … ik … / Het ging goed.', short: 'Ik … met … / Eerst …' },
+      { role: 'One more detail on the same point', frame: 'Ik … ook … / Soms … ik … / Dat is …, want …', short: 'Ik … ook …' },
+    ],
+  },
+  ookvraag: {
+    kind: '"… Vertel ook waar / hoe vaak / hoe lang …" questions',
+    tip: 'Answer exactly the question word: waar is a place, hoe vaak how often, hoe lang how long. Sentence 1 answers the first question, sentence 2 exactly what Vertel ook asks: those two pass. Sentence 3 adds one more detail.',
+    steps: [
+      { role: 'Answer the question: its verb, with ik', frame: 'Ik [werkwoord] … / Ja, ik … / Nee, ik … niet …', short: 'Ik [werkwoord] …' },
+      { role: 'Answer the Vertel ook word', frame: 'Ik eet in de kantine. / Ik bel elke week. / Het duurt een uur.', short: 'Ik … in … / elke week' },
+      { role: 'One more detail on the same point', frame: 'Ik … ook … / Soms … ik … / Dat is …, want …', short: 'Ik … ook …' },
     ],
   },
   ookwaarom: {

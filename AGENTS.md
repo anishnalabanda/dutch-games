@@ -647,7 +647,7 @@ than 3 sentences, or a sentence over 14 words in either game's data.
 question (179: 147 video, 14 one picture, 10 two pictures, 8 three pictures). 97 of the video ones have a second part, **Vertel ook …**, as nearly every exam question does (46 of 48 tasks in the three DUO oefenexamens ask for two things, per a published analysis); 25 of them open with a scene the speaker sets, each with its emoji
 pictures and Dutch captions, an **answer structure** and a model answer. `spreken/structures.ts`
 defines the structures, one per kind of question (`doen`, `verleden`, `toekomst`, `hoe`,
-`janee`, `mening`, `waarom`, `vertel`, `ookvraag`, `ookwaarom`, `beschrijf`, `zeggen`, `reageren`, `kiezen`, `verhaal`,
+`janee`, `mening`, `waarom`, `vertel`, the two-part ones by their Vertel ook word (`ookwanneer`, `ookwat`, `ookwie`, `ookhoe`, `ookwaarom`, and `ookvraag` for waar / hoe vaak / hoe lang), `beschrijf`, `zeggen`, `reageren`, `kiezen`, `verhaal`,
 `nood`): an English name, one tip, and 2 or 3 steps, each an English role and a Dutch frame.
 Questions of the same kind share one, so the owner learns the shape of the answer, not one
 answer. Each step also has a `short` form, and `StructureCard` (`spreken/parts.tsx`) shows these first
