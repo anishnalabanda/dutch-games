@@ -4,6 +4,7 @@ import { GOLDEN_RULES } from './types'
 import { STRUCTURES, type StructureId } from './structures'
 import type { Picture } from './questions'
 import type { SpeechInput } from './useRecognition'
+import type { Parts } from './useParts'
 
 /** A model answer cut into its sentences: one per step of its structure. */
 export function sentencesOf(text: string): string[] {
@@ -105,5 +106,44 @@ export function MicButton({ mic, onStart, label = 'Say it' }: { mic: SpeechInput
     >
       <span aria-hidden="true">🎤</span> {label}
     </Button>
+  )
+}
+
+/**
+ * The exam's parts as numbered tabs, in order. A part still locked says which
+ * one to finish first. Used by both Spreken games with `useParts`.
+ */
+export function PartTabs<S extends string>({
+  parts,
+  label,
+  about,
+  onChoose,
+}: {
+  parts: Parts<{ id: string }, S>
+  label: Record<S, string>
+  about: Record<S, string>
+  onChoose: (section: S) => void
+}) {
+  return (
+    <div className="g-chips" role="group" aria-label="Exam part">
+      {parts.sections.map((part, i) => {
+        const open = parts.open(part)
+        return (
+          <button
+            key={part}
+            type="button"
+            lang="nl"
+            title={open ? about[part] : `Finish ${label[parts.sections[i - 1]]} first`}
+            className={`g-chip ${parts.section === part ? 'g-chip-selected' : ''}`}
+            aria-pressed={parts.section === part}
+            disabled={!open}
+            onClick={() => onChoose(part)}
+          >
+            {open ? `${i + 1}. ` : '🔒 '}
+            {label[part]} <span className="sp-chip-count">{parts.count(part)}</span>
+          </button>
+        )
+      })}
+    </div>
   )
 }

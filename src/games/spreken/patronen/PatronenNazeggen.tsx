@@ -1,35 +1,35 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Shell } from '../../../components/Shell'
 import { Button } from '../../../components/Button'
 import { FeedbackBox } from '../../../components/FeedbackBox'
 import { GlossedText } from '../../../components/GlossedText'
 import { StreakBadge } from '../../../components/StreakBadge'
 import { Tag } from '../../../components/Tag'
-import { useDrill } from '../../useDrill'
 import { useDutchSpeech } from '../../luisteren/speech'
 import { VoiceSettings } from '../../luisteren/VoiceSettings'
 import { useRecognition } from '../useRecognition'
-import { GoldenRules, MicButton, Pictures, StructureCard } from '../parts'
-import { SECTION_ABOUT, SECTION_LABEL, SECTIONS, patterns, type Section } from './data'
+import { GoldenRules, MicButton, PartTabs, Pictures, StructureCard } from '../parts'
+import { useParts } from '../useParts'
+import { SECTION_ABOUT, SECTION_LABEL, SECTIONS, patterns, type Pattern, type Section } from './data'
 import '../spreken.css'
 
 const STORE_KEY = 'nl.spreken.patronen'
 
-type Filter = Section | 'all'
+const sectionOf = (item: Pattern) => item.section
 
 /**
  * The learn step: an exam question, how to answer that kind of question (its
  * structure, step by step) and a model answer filling it in. Hear it, say the
  * whole answer out loud, and mark yourself. Examen oefenen then asks the same
- * questions with no help. Got it the first time an item is shown masters it. Again keeps
- * the same sentence on screen to say once more; it can no longer be mastered
- * this time round, so it comes back later. The mic, where the browser has one,
- * shows what it heard: a hint, not a grade.
+ * questions with no help. The parts come in exam order, each opening once the
+ * one before is finished. Got it the first time an item is shown masters it.
+ * Again keeps the same question on screen to say once more; it can no longer
+ * be mastered this time round, so it comes back later. The mic, where the
+ * browser has one, shows what it heard: a hint, not a grade.
  */
 export function PatronenNazeggen() {
-  const [filter, setFilter] = useState<Filter>('all')
-  const pool = useMemo(() => (filter === 'all' ? patterns : patterns.filter((p) => p.section === filter)), [filter])
-  const drill = useDrill(STORE_KEY, patterns, pool)
+  const parts = useParts(STORE_KEY, patterns, SECTIONS, sectionOf)
+  const { drill, section, next } = parts
   const speech = useDutchSpeech()
   const mic = useRecognition()
   // Set by Got it; the next render advances, once the drill has seen the mark.
@@ -51,13 +51,7 @@ export function PatronenNazeggen() {
     drill.advance()
   }, [judged, drill])
 
-  if (!drill.loaded) return null
-
-  const mastered = new Set(drill.state.mastered)
-  const count = (section: Section) => {
-    const list = patterns.filter((p) => p.section === section)
-    return `${list.filter((p) => mastered.has(p.id)).length}/${list.length}`
-  }
+  if (!drill.loaded || section === null) return null
 
   /** The question as it is asked, then the answer slowly. */
   function playBoth(question: string, answer: string) {
@@ -79,10 +73,10 @@ export function PatronenNazeggen() {
     if (current) speak(current.model, { slow: true })
   }
 
-  function choose(next: Filter) {
+  function choose(part: Section) {
     stop()
     reset()
-    setFilter(next)
+    parts.choose(part)
   }
 
   return (
@@ -92,29 +86,7 @@ export function PatronenNazeggen() {
       progress={{ value: drill.mastered, max: drill.total }}
       countLabel="said right first time"
     >
-      <div className="g-chips" role="group" aria-label="Exam part to practise">
-        <button
-          type="button"
-          className={`g-chip ${filter === 'all' ? 'g-chip-selected' : ''}`}
-          aria-pressed={filter === 'all'}
-          onClick={() => choose('all')}
-        >
-          All
-        </button>
-        {SECTIONS.map((section) => (
-          <button
-            key={section}
-            type="button"
-            lang="nl"
-            title={SECTION_ABOUT[section]}
-            className={`g-chip ${filter === section ? 'g-chip-selected' : ''}`}
-            aria-pressed={filter === section}
-            onClick={() => choose(section)}
-          >
-            {SECTION_LABEL[section]} <span className="sp-chip-count">{count(section)}</span>
-          </button>
-        ))}
-      </div>
+      <PartTabs parts={parts} label={SECTION_LABEL} about={SECTION_ABOUT} onChoose={choose} />
 
       {current ? (
         <>
@@ -181,8 +153,14 @@ export function PatronenNazeggen() {
             message={`Done. You said all ${patterns.length} answers right first time. Best streak: ${drill.state.bestStreak}. Now answer the same questions on your own in Examen oefenen.`}
           />
           <div className="g-actions">
-            <Button variant="secondary" onClick={drill.restart}>
-              Practise again
+            <Button
+              variant="secondary"
+              onClick={() => {
+                drill.restart()
+                choose(SECTIONS[0])
+              }}
+            >
+              Practise again from the start
             </Button>
           </div>
         </div>
@@ -190,11 +168,11 @@ export function PatronenNazeggen() {
         <div className="g-done">
           <FeedbackBox
             correct
-            message={`Every answer in ${filter === 'all' ? 'this set' : SECTION_LABEL[filter]} is done for now. Pick another part above.`}
+            message={`${SECTION_LABEL[section]} is done: every answer said right first time.${next ? ` Next: ${SECTION_LABEL[next]}.` : ''}`}
           />
-          {filter !== 'all' && (
+          {next && (
             <div className="g-actions">
-              <Button onClick={() => choose('all')}>All parts</Button>
+              <Button onClick={() => choose(next)}>Next: {SECTION_LABEL[next]}</Button>
             </div>
           )}
         </div>

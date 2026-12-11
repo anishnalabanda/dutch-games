@@ -11,18 +11,22 @@ import { FixDiff } from '../../../ai/FixDiff'
 import { useClaudeKey } from '../../../ai/key'
 import { claudeSpeakingReview, type SpeakingReview } from '../../../ai/speaking'
 import { ClaudeError } from '../../../ai/claude'
-import { useDrill } from '../../useDrill'
 import { useDutchSpeech } from '../../luisteren/speech'
 import { VoiceSettings } from '../../luisteren/VoiceSettings'
 import { useRecognition } from '../useRecognition'
-import { GoldenRules, MicButton, Pictures, StructureCard } from '../parts'
+import { GoldenRules, MicButton, PartTabs, Pictures, StructureCard } from '../parts'
+import { useParts } from '../useParts'
 import { STRUCTURES } from '../structures'
-import { GOLDEN_RULES, SELF_CHECK, TYPE_INFO, type QuestionType } from '../types'
+import { GOLDEN_RULES, QUESTION_TYPES, SELF_CHECK, TYPE_INFO, type QuestionType } from '../types'
 import { ANSWER_SECONDS, PREP_SECONDS, questions, type ExamQuestion } from './data'
 import '../../../ai/ai.css'
 import '../spreken.css'
 
 const STORE_KEY = 'nl.spreken.examen'
+
+const typeOf = (question: ExamQuestion) => question.type
+const PART_LABEL = Object.fromEntries(QUESTION_TYPES.map((t) => [t, TYPE_INFO[t].label])) as Record<QuestionType, string>
+const PART_ABOUT = Object.fromEntries(QUESTION_TYPES.map((t) => [t, TYPE_INFO[t].about])) as Record<QuestionType, string>
 
 type Phase = 'listen' | 'prep' | 'answer' | 'check' | 'feedback'
 
@@ -47,7 +51,8 @@ const PART_RULES: Record<QuestionType, string[]> = {
  * to pass (or marked right) the first time the question is asked.
  */
 export function ExamenOefenen() {
-  const drill = useDrill(STORE_KEY, questions)
+  const parts = useParts(STORE_KEY, questions, QUESTION_TYPES, typeOf)
+  const { drill, section, next } = parts
   const speech = useDutchSpeech()
   const mic = useRecognition()
   const key = useClaudeKey()
@@ -126,25 +131,57 @@ export function ExamenOefenen() {
     if (phase === 'check' && !edited && mic.text !== '') setTranscript(mic.text)
   }, [phase, edited, mic.text])
 
-  if (!drill.loaded) return null
+  if (!drill.loaded || section === null) return null
+
+  function choosePart(part: QuestionType) {
+    stop()
+    resetMic()
+    parts.choose(part)
+  }
+
+  const tabs = <PartTabs parts={parts} label={PART_LABEL} about={PART_ABOUT} onChoose={choosePart} />
 
   if (!current) {
     return (
       <Shell title="Examen oefenen" backTo="/spreken" progress={{ value: drill.mastered, max: drill.total }} countLabel="passed first time">
+        {tabs}
         <div className="g-done">
-          <FeedbackBox
-            correct
-            message={`Done. All ${questions.length} questions passed first time. Best streak: ${drill.state.bestStreak}. Now do a DUO oefenexamen Spreken, out loud, and practise with a person.`}
-          />
-          <div className="g-actions">
-            <Button variant="secondary" onClick={drill.restart}>
-              Practise again
-            </Button>
-          </div>
+          {drill.state.done ? (
+            <>
+              <FeedbackBox
+                correct
+                message={`Done. All ${questions.length} questions passed first time. Best streak: ${drill.state.bestStreak}. Now do a DUO oefenexamen Spreken, out loud, and practise with a person.`}
+              />
+              <div className="g-actions">
+                <Button
+                  variant="secondary"
+                  onClick={() => {
+                    drill.restart()
+                    choosePart(QUESTION_TYPES[0])
+                  }}
+                >
+                  Practise again from the start
+                </Button>
+              </div>
+            </>
+          ) : (
+            <>
+              <FeedbackBox
+                correct
+                message={`${PART_LABEL[section]} is done: every question passed first time.${next ? ` Next: ${PART_LABEL[next]}.` : ''}`}
+              />
+              {next && (
+                <div className="g-actions">
+                  <Button onClick={() => choosePart(next)}>Next: {PART_LABEL[next]}</Button>
+                </div>
+              )}
+            </>
+          )}
         </div>
       </Shell>
     )
   }
+
 
   const question = current
   const info = TYPE_INFO[question.type]
@@ -203,7 +240,7 @@ export function ExamenOefenen() {
     beginAnswer()
   }
 
-  function next() {
+  function nextQuestion() {
     stop()
     resetMic()
     drill.advance()
@@ -211,6 +248,7 @@ export function ExamenOefenen() {
 
   return (
     <Shell title="Examen oefenen" backTo="/spreken" progress={{ value: drill.mastered, max: drill.total }} countLabel="passed first time">
+      {tabs}
       <div className="g-row">
         <span className="sp-type">
           <Tag>{info.label}</Tag>
@@ -317,7 +355,7 @@ export function ExamenOefenen() {
           )}
           {judged !== null && (
             <div className="g-actions">
-              <Button onClick={next}>Next question</Button>
+              <Button onClick={nextQuestion}>Next question</Button>
               {judged === 'fail' && (
                 <Button variant="secondary" onClick={tryAgain}>
                   Try this one again

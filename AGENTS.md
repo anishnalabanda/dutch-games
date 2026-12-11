@@ -657,7 +657,7 @@ adding it to the bank: both games get it.
 Shared code in `src/games/spreken/`: `types.ts` (the four question types, rules, the no-key
 self-check list per type), `useRecognition.ts` (browser speech-to-text, nl-NL, interim results;
 `SpeechRecognition` or `webkitSpeechRecognition`; Firefox has neither, so the mic is hidden and
-the answer is typed), `parts.tsx` (`StructureCard`, `Pictures`, `GoldenRules`, `MicButton`).
+the answer is typed), `parts.tsx` (`StructureCard`, `Pictures`, `PartTabs`, `GoldenRules`, `MicButton`), `useParts.ts`.
 Speech out is the Luisteren voice (`luisteren/speech.ts`, `VoiceSettings`), imported from
 there, not moved.
 
@@ -669,10 +669,10 @@ there, not moved.
    heard, words not in the answer marked and answer words not heard listed: a warning sign,
    never a grade. **Got it** the first time masters it. **Again** records a miss and stays on the
    same question to say it again; the next Got it moves on and the question comes back later.
-   Filter chips drill one part; they pass a `pool` to `useDrill` (its optional third argument),
-   so a filter never drops the mastery of items outside it.
+   The parts come in exam order (Video, Eén plaatje, Twee plaatjes, Drie plaatjes, then
+   Noodzinnen) with no mixed "all" mode: see **One part at a time** below.
 2. `nl.spreken.examen`: **Examen oefenen**, core, the test step: the same bank, no help shown
-   until the answer is in. The question is spoken (slow by default, a toggle for normal), then
+   until the answer is in, in the exam's four parts, one at a time. The question is spoken (slow by default, a toggle for normal), then
    5 seconds to think, then an answer timer of 30 s (video, one picture) or 45 s (two, three):
    a guide that turns red and counts over time, never a cut-off. The mic starts with the answer
    timer; the transcript is editable before it is checked, because recognition makes mistakes.
@@ -686,6 +686,13 @@ there, not moved.
    answer and the type's self-check list are shown and the owner marks it. A question not
    passed can be tried again in place, but only the first attempt counts. The `ClaudePanel`
    takes speaking-specific copy here.
+
+**One part at a time** (the owner's choice, December 2026). Both games go through the exam
+in order and never mix parts: `useParts` (`spreken/useParts.ts`) opens on the first part not
+finished, and a part unlocks only when every part before it is finished; `PartTabs`
+(`spreken/parts.tsx`) shows them numbered, a locked one with a lock. Questions within a part
+are still shuffled. The queue is one part, passed to `useDrill` as its optional `pool` (third
+argument), so mastery is still saved against every item and nothing outside the part is lost.
 
 Honest limits, said in both games: the browser cannot grade pronunciation, Claude reads only a
 transcript, and the DUO oefenexamens Spreken and practice with a person are still needed.
