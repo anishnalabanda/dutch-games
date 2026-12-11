@@ -22,19 +22,21 @@ const sectionOf = (item: Pattern) => item.section
 /**
  * The learn step: an exam question, how to answer that kind of question (its
  * structure, step by step) and a model answer filling it in. Hear it, say the
- * whole answer out loud, and mark yourself. Examen oefenen then asks the same
+ * whole answer out loud into the mic. Examen oefenen then asks the same
  * questions with no help. The parts come in exam order, each opening once the
- * one before is finished. Got it the first time an item is shown masters it.
- * Again keeps the same question on screen to say once more; it can no longer
- * be mastered this time round, so it comes back later. The mic, where the
- * browser has one, shows what it heard: a hint, not a grade.
+ * one before is finished. Correct opens only when the mic has heard every word
+ * of the answer (or when the browser cannot listen); pressed the first time an
+ * item is shown, it masters it. Again keeps the same question on screen to say
+ * once more; it can no longer be mastered this time round, so it comes back
+ * later. Skip moves on with nothing recorded: the question comes back at the
+ * end of the part.
  */
 export function PatronenNazeggen() {
   const parts = useParts(STORE_KEY, patterns, SECTIONS, sectionOf)
   const { drill, section, next } = parts
   const speech = useDutchSpeech()
   const mic = useRecognition()
-  // Set by Got it; the next render advances, once the drill has seen the mark.
+  // Set by Correct; the next render advances, once the drill has seen the mark.
   const [judged, setJudged] = useState(false)
   const current = drill.current
   const currentId = current?.id
@@ -56,6 +58,11 @@ export function PatronenNazeggen() {
 
   if (!drill.loaded || section === null) return null
 
+  // The mic gates Correct; where it cannot listen, the owner judges.
+  const micUsable = mic.supported && !mic.error
+  const heardAll = mic.text !== '' && current !== null && compare(current.model, mic.text).missing.length === 0
+  const canCorrect = heardAll || !micUsable
+
   /** The question as it is asked, then the answer slowly. */
   function playBoth(question: string, answer: string) {
     play([{ text: question }, { text: answer, slow: true }])
@@ -64,11 +71,18 @@ export function PatronenNazeggen() {
   /** One sentence or one line, slowly: to repeat a part without the whole answer. */
   const say = (text: string) => play([{ text, slow: true }])
 
-  function gotIt() {
+  function correct() {
     stop()
     reset()
     drill.hit()
     setJudged(true)
+  }
+
+  /** Move on without a mark: the question comes back at the end of the part. */
+  function skip() {
+    stop()
+    reset()
+    drill.advance()
   }
 
   /** Stay on this sentence and say it again. Only the first miss is recorded. */
@@ -147,7 +161,11 @@ export function PatronenNazeggen() {
           </div>
 
           <div className="sp-say">
-            <p className="g-prompt">Now say the whole answer out loud.</p>
+            <p className="g-prompt">
+              {mic.supported
+                ? 'Now press the mic and say the whole answer out loud.'
+                : 'Now say the whole answer out loud.'}
+            </p>
             {mic.supported && (
               <>
                 <MicButton mic={mic} onStart={stop} />
@@ -159,18 +177,26 @@ export function PatronenNazeggen() {
 
           {drill.missed && (
             <p className="g-hint">
-              Say it again as often as you like. This one comes back later: only Got it on the first
-              try counts.
+              Say it again as often as you like. This one comes back later: only Correct on the
+              first try counts.
             </p>
           )}
           <div className="g-actions">
-            <Button onClick={gotIt} disabled={judged}>
-              {drill.missed ? 'Got it now: next' : 'Got it'}
+            <Button onClick={correct} disabled={judged || !canCorrect}>
+              {drill.missed ? 'Correct now: next' : 'Correct'}
             </Button>
             <Button variant="secondary" onClick={again} disabled={judged}>
               Again
             </Button>
+            <Button variant="secondary" onClick={skip} disabled={judged}>
+              Skip
+            </Button>
           </div>
+          <p className="g-hint">
+            {micUsable
+              ? 'Correct opens when the mic has heard every word of the answer. Stuck on a word? Skip: the question comes back at the end of this part.'
+              : 'The mic cannot listen here, so Correct is open: press it only when you said every word. Stuck? Skip: it comes back at the end of this part.'}
+          </p>
         </>
       ) : drill.state.done ? (
         <div className="g-done">
@@ -216,7 +242,32 @@ export function PatronenNazeggen() {
   )
 }
 
-const norm = (word: string) => word.toLowerCase().replace(/[^a-z0-9à-ÿ]/g, '')
+const NUMBERS: Record<string, string> = {
+  0: 'nul', 1: 'een', 2: 'twee', 3: 'drie', 4: 'vier', 5: 'vijf', 6: 'zes', 7: 'zeven', 8: 'acht', 9: 'negen',
+  10: 'tien', 11: 'elf', 12: 'twaalf', 13: 'dertien', 14: 'veertien', 15: 'vijftien', 16: 'zestien',
+  17: 'zeventien', 18: 'achttien', 19: 'negentien', 20: 'twintig', 30: 'dertig', 40: 'veertig',
+  50: 'vijftig', 60: 'zestig', 70: 'zeventig', 80: 'tachtig', 90: 'negentig', 100: 'honderd',
+}
+
+/**
+ * A word as the comparison sees it: lowercase, accents and punctuation off
+ * (`één` is `een`, `collega's` is `collegas`), and a number the recogniser
+ * wrote as digits (`7`) read as the word in the answer (`zeven`).
+ */
+const norm = (word: string) => {
+  const w = word.toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, '')
+  return NUMBERS[w] ?? w
+}
+
+/** The answer's words the mic did not hear, and which heard words are in the answer. */
+function compare(target: string, heard: string) {
+  const targetWords = target.split(/\s+/).map(norm).filter(Boolean)
+  const heardSet = new Set(heard.split(/\s+/).map(norm).filter(Boolean))
+  return {
+    targetSet: new Set(targetWords),
+    missing: [...new Set(targetWords.filter((w) => !heardSet.has(w)))],
+  }
+}
 
 /**
  * What the mic heard, with each word that is not in the sentence marked, and
@@ -224,11 +275,9 @@ const norm = (word: string) => word.toLowerCase().replace(/[^a-z0-9à-ÿ]/g, '')
  */
 function Heard({ target, heard, interim }: { target: string; heard: string; interim: string }) {
   if (heard === '' && interim === '') return null
-  const targetWords = target.split(/\s+/).map(norm).filter(Boolean)
   const heardWords = heard.split(/\s+/).filter((w) => norm(w) !== '')
-  const heardSet = new Set(heardWords.map(norm))
-  const targetSet = new Set(targetWords)
-  const missing = heard === '' ? [] : [...new Set(targetWords.filter((w) => !heardSet.has(w)))]
+  const { targetSet, missing: notHeard } = compare(target, heard)
+  const missing = heard === '' ? [] : notHeard
   return (
     <div className="sp-heard" aria-live="polite">
       <span className="g-label">Heard</span>

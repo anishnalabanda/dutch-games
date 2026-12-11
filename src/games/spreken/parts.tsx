@@ -21,13 +21,13 @@ const WORD = /[A-Za-zÀ-ÿ]+(?:['’-][A-Za-zÀ-ÿ]+)*/
 export function SpokenText({ text }: { text: string }) {
   const chunks = text.trim().split(/\s+/)
   return (
-    <span className="sp-say-line">
+    <span className="sp-pron-line">
       {chunks.map((chunk, i) => {
         const word = chunk.match(WORD)?.[0]
         return (
-          <span key={i} className="sp-say">
+          <span key={i} className="sp-pron-word">
             <GlossedText text={chunk} />
-            <span className="sp-say-pron" aria-hidden="true">
+            <span className="sp-pron" aria-hidden="true">
               {word ? pronounce(word) : '\u00a0'}
             </span>
           </span>
@@ -40,7 +40,7 @@ export function SpokenText({ text }: { text: string }) {
 /** How to read the grey respelling line, folded away until wanted. */
 export function PronunciationKey() {
   return (
-    <details className="sp-say-key">
+    <details className="sp-pron-key">
       <summary>How to read the grey line</summary>
       <p>Read it as English. It is a rough guide: copy the voice (&#9654; or a word's 🔊), not the spelling.</p>
       <ul>

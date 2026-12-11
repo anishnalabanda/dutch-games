@@ -386,17 +386,17 @@
 }
 
 /* An answer with a respelling under each word (SpokenText). */
-.sp-say-line {
+.sp-pron-line {
   display: flex;
   flex-wrap: wrap;
   column-gap: 0.45em;
   row-gap: var(--space-1);
 }
-.sp-say {
+.sp-pron-word {
   display: inline-flex;
   flex-direction: column;
 }
-.sp-say-pron {
+.sp-pron {
   font-family: var(--font-body);
   font-size: 0.72em;
   font-weight: 400;
@@ -404,22 +404,22 @@
   color: #6b7684;
   white-space: nowrap;
 }
-.sp-say-key {
+.sp-pron-key {
   margin-top: var(--space-2);
   font-size: var(--text-sm);
   color: #55606d;
 }
-.sp-say-key summary {
+.sp-pron-key summary {
   cursor: pointer;
 }
-.sp-say-key p {
+.sp-pron-key p {
   margin: var(--space-1) 0;
 }
-.sp-say-key ul {
+.sp-pron-key ul {
   margin: 0;
   padding-left: 1.1rem;
 }
-.sp-say-key b {
+.sp-pron-key b {
   display: inline-block;
   min-width: 2rem;
   color: var(--ink);
