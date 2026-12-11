@@ -78,7 +78,7 @@ export const questions: ExamQuestion[] = [
   v('v-buren', 'nu', 'Ken je je buren?', 'Ja, ik ken mijn buren. Ik praat ook soms met ze. Dat is gezellig.'),
   v('v-huisdier', 'nu', 'Heb je een huisdier?', 'Nee, ik heb geen huisdier. Ik wil ook geen huisdier. Dat is te veel werk.'),
   v('v-werkleuk', 'nu', 'Vind je je werk leuk?', 'Ja, ik vind mijn werk leuk. Ik vind mijn collega\'s ook aardig. Dat is fijn.'),
-  v('v-auto', 'nu', 'Heb je een auto?', 'Nee, ik heb geen auto. Ik heb ook geen rijbewijs. Dat is niet erg.'),
+  v('v-auto', 'nu', 'Heb je een auto?', 'Nee, ik heb geen auto. Ik ga ook graag met de trein. Dat is makkelijk.'),
   // What do you think?
   v('v-wijk', 'nu', 'Wat vind je van je wijk?', 'Ik vind mijn wijk mooi. Ik vind het ook rustig. Dat is fijn.'),
   v('v-moeilijk', 'nu', 'Wat vind je moeilijk aan Nederlands?', 'Ik vind luisteren moeilijk. Ik vind spreken ook moeilijk. Dat is lastig, want mensen praten snel.'),
@@ -148,7 +148,7 @@ export const questions: ExamQuestion[] = [
   v('v-contactgemeente', 'waarom', 'Hoe neemt u contact op met de gemeente? Vertel ook waarom.', 'Ik ga naar de website van de gemeente. Dat is makkelijk, want daar staat veel informatie. Ik bel ook soms.'),
   v('v-politie', 'waarom', 'Heeft u weleens de politie gebeld? Vertel ook waarom.', 'Nee, ik heb nooit de politie gebeld. Dat was niet nodig, want er is niets gebeurd. Ik weet ook het nummer.'),
   v('v-sinterklaas', 'waarom', 'Viert u Sinterklaas? Vertel ook waarom.', 'Nee, ik vier geen Sinterklaas. Dat is normaal, want het is geen feest uit mijn land. Ik vind het ook leuk om te zien.'),
-  v('v-rijbewijs', 'waarom', 'Heeft u een rijbewijs? Vertel ook waarom.', 'Nee, ik heb geen Nederlands rijbewijs. Dat is niet erg, want ik ga met de trein. Ik vind een auto ook duur.'),
+  v('v-rijbewijs', 'waarom', 'Heeft u een rijbewijs? Vertel ook waarom.', 'Ja, ik heb een rijbewijs. Dat is handig, want soms huur ik een auto. Ik ga ook vaak met de trein.'),
   v('v-pauzevaak', 'ookvraag', 'Hoe vaak neemt u pauze op uw werk? Vertel ook wat u dan doet.', 'Ik neem twee keer per dag pauze. Ik drink dan koffie met een collega. Ik loop ook even buiten.'),
   v('v-markt', 'ookvraag', 'Gaat u weleens naar de markt? Vertel ook wat u daar koopt.', 'Ja, ik ga soms naar de markt. Ik koop daar groente en fruit. Ik koop ook soms bloemen.'),
   v('v-post', 'ookvraag', 'Hoe vaak krijgt u post? Vertel ook wat voor post.', 'Ik krijg bijna elke dag post. Ik krijg vaak brieven van de bank en de gemeente. Ik krijg ook vaak pakketjes.'),
