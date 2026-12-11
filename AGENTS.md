@@ -683,7 +683,9 @@ there, not moved.
    (not a game, no bar) and shown as a **★ Bookmarked** chip after the parts, to step through with
    Previous/Next whether mastered or not, without touching mastery. **Patterns for <part>**
    (`PatternSidebar` in `parts.tsx`) lists every answer structure the part uses, **numbered**, each
-   as its one-line pattern with how many questions use it, the current question's highlighted and
+   with its steps on their own lines (Start, Middle, End), each followed by a few common words that
+   fill it (`Step.words`, Dutch, comma-separated; `npm run check:content` requires them and checks
+   they are glossed), and how many questions use it, the current question's highlighted and
    its number shown on the structure card ("Pattern 10"), so the owner learns to place a question
    by its number. From 1200px wide it is a 24rem panel pinned to the left edge, styled like the
    saved-words drawer, and `body.sp-side-open` pads the page so it never covers the game; below

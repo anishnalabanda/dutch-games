@@ -384,6 +384,8 @@ for (const [id, st] of Object.entries(sst.STRUCTURES)) {
     ok(step.short && step.short.length <= 40, `spreken structure ${id}: step "${step.role}" needs a short pattern chunk (40 characters at most)`)
     needsGloss(`spreken structure ${id}`, step.frame)
     needsGloss(`spreken structure ${id}`, step.short ?? '')
+    ok(step.words, `spreken structure ${id}: step "${step.role}" needs its common words`)
+    needsGloss(`spreken structure ${id}`, step.words ?? '')
   }
 }
 /** Does a sentence fit a short pattern? "…" and "[…]" stand for any words; " / " separates alternatives. */

@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useRef, useSyncExternalStore, type ReactNode } from 'react'
+import { useEffect, useRef, useSyncExternalStore, type ReactNode } from 'react'
 import { Button } from '../../components/Button'
 import { GlossedText } from '../../components/GlossedText'
 import { GOLDEN_RULES } from './types'
@@ -310,18 +310,23 @@ export function PatternSidebar({
             </span>
             <div className="sp-side-body">
               <span className="sp-side-kind">{info.kind}</span>
-              <span className="sp-side-line" lang="nl">
+              <ol className="sp-side-steps">
                 {info.steps.map((step, j) => (
-                  <Fragment key={step.role}>
-                    {j > 0 && (
-                      <span className="sp-pattern-arrow" aria-hidden="true">
-                        →
-                      </span>
-                    )}
-                    <GlossedText text={step.short} />
-                  </Fragment>
+                  <li key={step.role}>
+                    <span className="sp-side-place">{placeOf(j, info.steps.length)}</span>
+                    <span className="sp-side-line" lang="nl">
+                      <GlossedText text={step.short} />
+                    </span>
+                    <span className="sp-side-words" lang="nl">
+                      {step.words.split(',').map((word) => (
+                        <span key={word} className="sp-side-word">
+                          <GlossedText text={word.trim()} />
+                        </span>
+                      ))}
+                    </span>
+                  </li>
                 ))}
-              </span>
+              </ol>
               <span className="sp-side-count">
                 {count} {count === 1 ? 'question' : 'questions'}
                 {on && <b> · this question</b>}

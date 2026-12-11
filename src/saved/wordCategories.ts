@@ -391,6 +391,7 @@ const WORDS: Record<TopicId, Partial<Record<WordTypeId, string>>> = {
   },
   daily: {
     nouns: `
+      stamppot
       biryani popcorn sjaal kou
       tennisclub broodje club
       films aanpassing achterkant achternaam apparatuur balie beeld behoeften benadering beslissingen

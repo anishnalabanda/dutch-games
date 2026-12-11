@@ -1981,6 +1981,7 @@ export const glossary: Record<string, GlossEntry> = {
   wast: { gloss: 'wash(es)', verb: true },
   knippen: { gloss: 'to cut (hair)', verb: true },
   goedendag: { gloss: 'good day, hello (any time of day)' },
+  stamppot: { gloss: 'stamppot, mashed potato with vegetables' },
 }
 
 /** The glossary key for a word as it appears in a text: lowercase, outer punctuation off. */
