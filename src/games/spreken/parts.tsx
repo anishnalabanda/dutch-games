@@ -73,17 +73,23 @@ export function StructureCard({
   structure,
   model,
   onSay,
+  number,
 }: {
   structure: StructureId
   model?: string
   onSay?: (text: string) => void
+  /** Its number in the part's pattern list, when one is shown. */
+  number?: number
 }) {
   const info = STRUCTURES[structure]
   const sentences = model ? sentencesOf(model) : []
   const aligned = sentences.length === info.steps.length
   return (
     <div className="g-worksheet sp-structure">
-      <h4>How to answer: {info.kind}</h4>
+      <h4>
+        {number !== undefined && <span className="sp-structure-n">Pattern {number}</span>}
+        How to answer: {info.kind}
+      </h4>
       <p className="sp-structure-tip">{info.tip}</p>
       <ol className="sp-pattern" aria-label="The pattern">
         {info.steps.map((step, i) => (
@@ -257,9 +263,11 @@ function useWide(): boolean {
 }
 
 /**
- * Every answer pattern ("formula") used in one part, with the current
- * question's highlighted: the part's whole toolkit at a glance. Beside the
- * game column on a wide window; folded above it on a narrow one.
+ * Every answer pattern ("formula") used in one part, numbered, with the
+ * current question's highlighted: the part's whole toolkit at a glance. On a
+ * wide window it is a panel pinned to the left edge, like the saved-words
+ * drawer on the right, and the page moves over to make room; on a narrow one
+ * it folds above the board.
  */
 export function PatternSidebar({
   structures,
@@ -273,7 +281,14 @@ export function PatternSidebar({
   const wide = useWide()
   const asideRef = useRef<HTMLElement>(null)
 
-  // Keep the highlighted pattern in view inside the sidebar's own scroll.
+  // Make room for the pinned panel, so it never covers the game column.
+  useEffect(() => {
+    if (!wide) return
+    document.body.classList.add('sp-side-open')
+    return () => document.body.classList.remove('sp-side-open')
+  }, [wide])
+
+  // Keep the highlighted pattern in view inside the panel's own scroll.
   useEffect(() => {
     const aside = asideRef.current
     const on = aside?.querySelector<HTMLElement>('.sp-side-on')
@@ -285,28 +300,33 @@ export function PatternSidebar({
 
   const list = (
     <ol className="sp-side-list">
-      {structures.map(({ id, count }) => {
+      {structures.map(({ id, count }, i) => {
         const info = STRUCTURES[id]
         const on = id === current
         return (
           <li key={id} className={`sp-side-item ${on ? 'sp-side-on' : ''}`} aria-current={on ? 'true' : undefined}>
-            <span className="sp-side-kind">{info.kind}</span>
-            <span className="sp-side-line" lang="nl">
-              {info.steps.map((step, i) => (
-                <Fragment key={step.role}>
-                  {i > 0 && (
-                    <span className="sp-pattern-arrow" aria-hidden="true">
-                      →
-                    </span>
-                  )}
-                  <GlossedText text={step.short} />
-                </Fragment>
-              ))}
+            <span className="sp-side-n" aria-hidden="true">
+              {i + 1}
             </span>
-            <span className="sp-side-count">
-              {count} {count === 1 ? 'question' : 'questions'}
-              {on && <b> · this question</b>}
-            </span>
+            <div className="sp-side-body">
+              <span className="sp-side-kind">{info.kind}</span>
+              <span className="sp-side-line" lang="nl">
+                {info.steps.map((step, j) => (
+                  <Fragment key={step.role}>
+                    {j > 0 && (
+                      <span className="sp-pattern-arrow" aria-hidden="true">
+                        →
+                      </span>
+                    )}
+                    <GlossedText text={step.short} />
+                  </Fragment>
+                ))}
+              </span>
+              <span className="sp-side-count">
+                {count} {count === 1 ? 'question' : 'questions'}
+                {on && <b> · this question</b>}
+              </span>
+            </div>
           </li>
         )
       })}
@@ -315,7 +335,12 @@ export function PatternSidebar({
   if (wide) {
     return (
       <aside className="sp-side" ref={asideRef} aria-label={`Patterns for ${title}`}>
-        <h3 className="sp-side-title">Patterns for {title}</h3>
+        <div className="sp-side-head">
+          <h2>Patterns</h2>
+          <span className="sp-side-total">{structures.length}</span>
+          <span className="sp-side-for">for {title}</span>
+        </div>
+        <p className="sp-side-hint">Learn these {structures.length}. Read a question, then find its number.</p>
         {list}
       </aside>
     )

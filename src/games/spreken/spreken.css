@@ -438,24 +438,49 @@
   font-size: var(--text-sm);
 }
 
-/* Every answer pattern of the part (PatternSidebar). Beside the 640px game
-   column when the window is wide enough, folded above the board otherwise. */
+/* Every answer pattern of the part (PatternSidebar). From 1200px wide a
+   panel pinned to the left edge, styled like the saved-words drawer on the
+   right; the page shifts over while it is open. Folded above the board below. */
+body.sp-side-open {
+  padding-left: 24rem;
+}
 .sp-side {
   position: fixed;
-  top: var(--space-4);
-  left: max(var(--space-3), calc(50vw - 320px - 17rem - var(--space-4)));
-  width: 17rem;
-  max-height: calc(100vh - 2 * var(--space-4));
+  top: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 10;
+  width: 24rem;
   overflow-y: auto;
-  padding-right: var(--space-1);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  background: var(--board);
+  border-right: 1px solid var(--line);
 }
-.sp-side-title {
-  margin: 0 0 var(--space-2);
+.sp-side-head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+.sp-side-head h2 {
+  font-size: var(--text-lg);
+}
+.sp-side-total {
+  color: var(--amber);
   font-family: var(--font-heading);
-  font-size: var(--text-md);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-size: var(--text-lg);
+}
+.sp-side-for {
+  margin-left: auto;
   color: var(--muted);
+  font-size: var(--text-sm);
+}
+.sp-side-hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--text-sm);
 }
 .sp-side-list {
   list-style: none;
@@ -466,16 +491,39 @@
 }
 .sp-side-item {
   display: grid;
-  gap: var(--space-1);
+  grid-template-columns: auto 1fr;
+  gap: var(--space-2);
+  align-items: start;
   padding: var(--space-2) var(--space-3);
   background: var(--panel);
   border: 1px solid var(--line);
-  border-left: 3px solid var(--line);
   border-radius: var(--radius);
 }
 .sp-side-on {
   border-color: var(--amber);
+  box-shadow: inset 3px 0 0 var(--amber);
+}
+.sp-side-n {
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
   background: var(--board);
+  border: 1px solid var(--line);
+  color: var(--paper);
+  font-family: var(--font-heading);
+  font-size: var(--text-md);
+}
+.sp-side-on .sp-side-n {
+  background: var(--amber);
+  border-color: var(--amber);
+  color: var(--ink);
+}
+.sp-side-body {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
 }
 .sp-side-kind {
   font-family: var(--font-heading);
@@ -489,7 +537,7 @@
 }
 .sp-side-line {
   font-family: var(--font-reading);
-  font-size: var(--text-sm);
+  font-size: var(--text-base);
   line-height: 1.5;
   color: var(--paper);
 }
@@ -505,6 +553,14 @@
 .sp-side-on .sp-side-count b {
   color: var(--amber);
   font-weight: 600;
+}
+.sp-structure-n {
+  display: inline-block;
+  margin-right: var(--space-2);
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--amber);
+  color: var(--ink);
 }
 .sp-side-fold {
   border: 1px solid var(--line);

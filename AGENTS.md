@@ -680,9 +680,12 @@ there, not moved.
    question; the bookmarks, in the order they were added, are saved under `nl.spreken.bookmarks`
    (not a game, no bar) and shown as a **★ Bookmarked** chip after the parts, to step through with
    Previous/Next whether mastered or not, without touching mastery. **Patterns for <part>**
-   (`PatternSidebar` in `parts.tsx`) lists every answer structure the part uses, each as its one-line
-   pattern with how many questions use it, the current question's highlighted: fixed beside the
-   640px game column from 1200px wide, folded above the board below that.
+   (`PatternSidebar` in `parts.tsx`) lists every answer structure the part uses, **numbered**, each
+   as its one-line pattern with how many questions use it, the current question's highlighted and
+   its number shown on the structure card ("Pattern 10"), so the owner learns to place a question
+   by its number. From 1200px wide it is a 24rem panel pinned to the left edge, styled like the
+   saved-words drawer, and `body.sp-side-open` pads the page so it never covers the game; below
+   that it folds above the board.
    The parts come in exam order (Video, Eén plaatje, Twee plaatjes, Drie plaatjes, then
    Noodzinnen) with no mixed "all" mode: see **One part at a time** below.
 2. `nl.spreken.examen`: **Examen oefenen**, core, the test step: the same bank, no help shown

@@ -196,7 +196,12 @@ export function PatronenNazeggen() {
                 <GlossedText text={current.question} />
               </p>
             </div>
-            <StructureCard structure={current.structure} model={current.model} onSay={speech.supported ? say : undefined} />
+            <StructureCard
+              structure={current.structure}
+              model={current.model}
+              onSay={speech.supported ? say : undefined}
+              number={partPatterns.findIndex((entry) => entry.id === current.structure) + 1}
+            />
             {speech.supported && (
               <>
                 <div className="g-actions">
