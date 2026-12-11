@@ -9,6 +9,7 @@ import type { TopicId, WordCategory, WordTypeId } from './categories'
 const WORDS: Record<TopicId, Partial<Record<WordTypeId, string>>> = {
   health: {
     nouns: `
+      paracetamol
       abortus aids allergie ambulance apotheek apotheker arts artsen basisverzekering begeleiding
       behandeling belastinginkomsten beperking besnijdenis beterschap bevalling bevallingen
       bevallingsverlof bijsluiter bloed bloeddruk bloedonderzoek bloedtest borstvoeding botox bril
@@ -153,6 +154,7 @@ const WORDS: Record<TopicId, Partial<Record<WordTypeId, string>>> = {
       toelatingseisen toets trainingen universiteit vak vakken vervolgonderwijs vmbo
       voltijdopleiding voorbereiding vwo wiskunde woordenboek zakgeld`,
     verbs: `
+      leerde
       behaalt bijleren doornemen gehaald geleerd gelezen gepest geslaagd gespijbeld gestudeerd
       gevolgd gezakt inleveren inschrijven leer leert lees leest leren lesgeven lezen oefen oefenen
       oefent oppassen overblijven spellen spijbelt studeer studeert studeren toegelaten verzuimt
@@ -211,6 +213,7 @@ const WORDS: Record<TopicId, Partial<Record<WordTypeId, string>>> = {
   },
   talk: {
     nouns: `
+      brieven
       berichten
       aanhef advies adviezen afsluiting alfabet antwoord app bedankje bedoeling begroeting bericht
       brief briefje contact contactgegevens e-mail e-mailadres engels envelop excuses gegevens
@@ -266,6 +269,7 @@ const WORDS: Record<TopicId, Partial<Record<WordTypeId, string>>> = {
   },
   travel: {
     nouns: `
+      grachten
       poortje
       verhuiswagen fietsenmaker afslag afstand auto auto's autogordel automaat autorijden band bankjes benzine bocht bordje
       brug bruggen bus busbedrijf bushalte busje camping centrum chauffeur conducteur damesfiets
@@ -281,6 +285,7 @@ const WORDS: Record<TopicId, Partial<Record<WordTypeId, string>>> = {
       vliegveld vrachtwagen wa-verzekering waterweg waterwegen weg wegen wegenbelasting westen
       zebrapad zicht zone zuiden`,
     verbs: `
+      gevlogen
       aangekomen aankomen afslaan binnenkomen doorlopen fietsen fietst gebouwd gefietst gereden
       gereisd inchecken ingecheckt ingestapt instappen keuren langsgaan meegaat meerijden omkeren
       overstappen oversteken parkeer parkeren reisde reist reserveren rijd rijden rijdt sla slaan
@@ -298,6 +303,7 @@ const WORDS: Record<TopicId, Partial<Record<WordTypeId, string>>> = {
   },
   time: {
     nouns: `
+      sinterklaas vuurwerk vrijmarkt werkdag
       kerst diwali
       sneeuw aanvang afspraak afspraken agenda april augustus avond dag dagen datum december dinsdag
       dinsdagavond dinsdagochtend donderdag eeuw eind einddatum einde februari geboortedatum haast
@@ -309,6 +315,7 @@ const WORDS: Record<TopicId, Partial<Record<WordTypeId, string>>> = {
       woensdagmiddag zaterdag zaterdagavond zaterdagmiddag zaterdagochtend zomer zondag zondagavond
       zondagochtend`,
     verbs: `
+      geduurd
       afgezegd afspreken afwachten afzeggen begin beginnen begint begonnen duren duurde duurt
       eindigt verplaatst verslapen verzetten wacht wachten`,
     adjectives: `
@@ -382,6 +389,7 @@ const WORDS: Record<TopicId, Partial<Record<WordTypeId, string>>> = {
   },
   daily: {
     nouns: `
+      biryani popcorn sjaal kou
       tennisclub broodje club
       films aanpassing achterkant achternaam apparatuur balie beeld behoeften benadering beslissingen
       beurt bibliotheekpasje boek boeken bord broek broeken bronnen capuchon combinatie computer
@@ -398,6 +406,7 @@ const WORDS: Record<TopicId, Partial<Record<WordTypeId, string>>> = {
       videoband vlam voorbeeld voornaam voorwerpen vorm vormen vuur waarde wensen winterjas zaal
       zalen zekerheid`,
     verbs: `
+      tennissen lachen aantrekt let scheidt scheid zag
       gooi knipt wandelt
       aanpakken aanpassen accepteren achterlaten afmaken bedenk bedenken begon bekeken bekijken
       belemmerd ben bent beoordeelt bepalen beperken bereiken beschadigd beschadigen beschermen
@@ -423,6 +432,7 @@ const WORDS: Record<TopicId, Partial<Record<WordTypeId, string>>> = {
       voeren vond voorkomt vul vullen vult waren was weet weten wijzigen wil wilde willen wilt
       wisselen word worden wordt zal zat zet zetten zijn zoek zoeken zoekt zullen`,
     adjectives: `
+      leukst fijnst leuker dikke
       pittig handig
       saai sterk fijner aangepaste aanvullende aanwezig afhankelijk afwezig algemeen algemene apart aparte automatisch
       basis belangrijk belangrijke belangrijker belangrijkste bepaalde beschikbare best beter
@@ -447,6 +457,7 @@ const WORDS: Record<TopicId, Partial<Record<WordTypeId, string>>> = {
   },
   history: {
     nouns: `
+      musea rijksmuseum
       achterhuis afsluitdijk amerika armoede australië beelden beeldenstorm belgië bergen bevolking
       bevrijdingsdag bezetting bloemen boerderij bombardement bomen boom bos buitenland
       buitenlanders buurlanden christendom christenen compagnie concentratiekamp concentratiekampen

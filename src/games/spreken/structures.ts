@@ -14,6 +14,7 @@ export type StructureId =
   | 'waarom'
   | 'vertel'
   | 'ookvraag'
+  | 'ookwaarom'
   | 'beschrijf'
   | 'zeggen'
   | 'reageren'
@@ -114,6 +115,15 @@ export const STRUCTURES: Record<StructureId, AnswerStructure> = {
       { role: 'Answer the first question', frame: 'Ik … op zaterdag. / Ik … elke week. / Ja, ik …', short: 'Ik … op zaterdag.' },
       { role: 'Answer the Vertel ook part', frame: 'Ik … met … / De … / Ik koop …', short: 'Ik … met …' },
       { role: 'Add a reason with want', frame: 'Dat is makkelijk, want … / Dat vind ik fijn, want …', short: 'Dat is …, want …' },
+    ],
+  },
+  ookwaarom: {
+    kind: '"… Vertel ook waarom." questions',
+    tip: 'Vertel ook waarom asks for a reason: answer first, then give the reason in the second sentence, with want.',
+    steps: [
+      { role: 'Answer the question', frame: 'Ik koop … bij … / Ik vind … het leukst. / Ik … liever …', short: 'Ik … liever …' },
+      { role: 'Say why, with want', frame: 'Dat vind ik fijn, want … / Dat is makkelijk, want …', short: 'Dat is …, want …' },
+      { role: 'Add one more thing', frame: 'Het is ook … / Ik … ook …', short: 'Het is ook …' },
     ],
   },
   beschrijf: {

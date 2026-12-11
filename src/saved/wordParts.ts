@@ -761,6 +761,10 @@ navragen: na = after + vragen = ask
 verhuiswagen: verhuis = move house + wagen = van
 fietsenmaker: fietsen = bicycles + maker = maker
 tennisclub: tennis = tennis + club = club
+rijksmuseum: rijks = national + museum = museum
+vrijmarkt: vrij = free + markt = market
+vuurwerk: vuur = fire + werk = work
+werkdag: werk = work + dag = day
 `
 
 export type WordParts = readonly (readonly [nl: string, en: string])[]
