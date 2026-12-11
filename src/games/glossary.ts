@@ -1976,6 +1976,9 @@ export const glossary: Record<string, GlossEntry> = {
   vuurwerk: { gloss: 'fireworks' },
   geduurd: { gloss: 'lasted (duren)', verb: true },
   werkdag: { gloss: 'working day' },
+  bak: { gloss: 'fry, bake (ik)', verb: true },
+  pan: { gloss: 'pan' },
+  wast: { gloss: 'wash(es)', verb: true },
 }
 
 /** The glossary key for a word as it appears in a text: lowercase, outer punctuation off. */

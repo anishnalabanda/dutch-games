@@ -110,11 +110,11 @@ export const STRUCTURES: Record<StructureId, AnswerStructure> = {
   },
   ookvraag: {
     kind: '"… Vertel ook …" questions (two parts)',
-    tip: 'Vertel ook is a second question. Answer the first part, then the Vertel ook part, then give a reason.',
+    tip: 'Vertel ook is a second question. Sentence 1 answers the first part, sentence 2 exactly what Vertel ook asks (wat, wanneer, met wie, hoe). Those two pass; sentence 3 adds one more detail about the same thing.',
     steps: [
       { role: 'Answer the first question', frame: 'Ik … op zaterdag. / Ik … elke week. / Ja, ik …', short: 'Ik … op zaterdag.' },
-      { role: 'Answer the Vertel ook part', frame: 'Ik … met … / De … / Ik koop …', short: 'Ik … met …' },
-      { role: 'Add a reason with want', frame: 'Dat is makkelijk, want … / Dat vind ik fijn, want …', short: 'Dat is …, want …' },
+      { role: 'Answer exactly what Vertel ook asks', frame: 'Ik koop … / Ik … met … / Ik … om … uur.', short: 'Ik koop / Ik … met …' },
+      { role: 'One more detail on the same point', frame: 'Ik … ook … / Soms … ik … / Daarna … ik …', short: 'Ik … ook …' },
     ],
   },
   ookwaarom: {

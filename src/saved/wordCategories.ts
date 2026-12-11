@@ -46,6 +46,7 @@ const WORDS: Record<TopicId, Partial<Record<WordTypeId, string>>> = {
   },
   home: {
     nouns: `
+      pan
       aansluiting achterstandswijken adres afval afvalcontainer afvalkalender afvalstoffenheffing
       afvoer ammonia apparaat apparaten appartement bad badkamer balkon bed benedenwoning berging
       bewoner bewoners bezichtiging bod boomhut bovenburen brandstoffen brandveiligheid
@@ -406,6 +407,7 @@ const WORDS: Record<TopicId, Partial<Record<WordTypeId, string>>> = {
       videoband vlam voorbeeld voornaam voorwerpen vorm vormen vuur waarde wensen winterjas zaal
       zalen zekerheid`,
     verbs: `
+      bak wast
       tennissen lachen aantrekt let scheidt scheid zag
       gooi knipt wandelt
       aanpakken aanpassen accepteren achterlaten afmaken bedenk bedenken begon bekeken bekijken
