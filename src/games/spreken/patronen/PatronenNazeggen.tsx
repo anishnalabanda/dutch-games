@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Shell } from '../../../components/Shell'
 import { Button } from '../../../components/Button'
 import { FeedbackBox } from '../../../components/FeedbackBox'
@@ -59,6 +59,19 @@ export function PatronenNazeggen() {
   const player = usePlayer(speech)
   const { play, stop } = player
   const { reset } = mic
+  // Hide the answer, leaving the pattern: chosen with the card's button, and
+  // also while the mic listens. Stopping the mic puts back the choice.
+  const [answerHidden, setAnswerHidden] = useState(false)
+  const hiddenBeforeMic = useRef(false)
+  useEffect(() => {
+    if (mic.listening) {
+      hiddenBeforeMic.current = answerHidden
+      setAnswerHidden(true)
+    } else {
+      setAnswerHidden(hiddenBeforeMic.current)
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [mic.listening])
 
   // A new question starts silent: nothing plays until a play button is pressed
   // (the owner's choice). Whatever was playing stops.
@@ -201,6 +214,11 @@ export function PatronenNazeggen() {
               model={current.model}
               onSay={speech.supported ? say : undefined}
               number={partPatterns.findIndex((entry) => entry.id === current.structure) + 1}
+              collapsed={answerHidden}
+              onToggle={() => {
+                hiddenBeforeMic.current = !answerHidden
+                setAnswerHidden(!answerHidden)
+              }}
             />
             {speech.supported && (
               <>
@@ -240,7 +258,7 @@ export function PatronenNazeggen() {
             {mic.supported && (
               <>
                 <MicButton mic={mic} onStart={stop} />
-                <Heard target={current.model} heard={mic.text} interim={mic.interim} />
+                <Heard target={current.model} heard={mic.text} interim={mic.interim} hideMissing={answerHidden && mic.listening} />
                 {mic.error && <p className="sp-error">{mic.error}</p>}
               </>
             )}
@@ -358,11 +376,22 @@ function compare(target: string, heard: string) {
  * What the mic heard, with each word that is not in the sentence marked, and
  * the sentence's words it did not hear listed under it.
  */
-function Heard({ target, heard, interim }: { target: string; heard: string; interim: string }) {
+function Heard({
+  target,
+  heard,
+  interim,
+  hideMissing,
+}: {
+  target: string
+  heard: string
+  interim: string
+  /** While the answer is hidden and the mic listens, the missing words would give it away. */
+  hideMissing: boolean
+}) {
   if (heard === '' && interim === '') return null
   const heardWords = heard.split(/\s+/).filter((w) => norm(w) !== '')
   const { targetSet, missing: notHeard } = compare(target, heard)
-  const missing = heard === '' ? [] : notHeard
+  const missing = heard === '' || hideMissing ? [] : notHeard
   return (
     <div className="sp-heard" aria-live="polite">
       <span className="g-label">Heard</span>
@@ -382,7 +411,7 @@ function Heard({ target, heard, interim }: { target: string; heard: string; inte
           </span>
         </p>
       )}
-      {heard !== '' && missing.length === 0 && heardWords.every((w) => targetSet.has(norm(w))) && (
+      {heard !== '' && !hideMissing && missing.length === 0 && heardWords.every((w) => targetSet.has(norm(w))) && (
         <p className="sp-heard-ok">Every word was heard.</p>
       )}
     </div>

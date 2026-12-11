@@ -671,7 +671,7 @@ there, not moved.
    filled in step by step. Nothing plays on arrival or reload (the owner's choice, December 2026); play the
    whole answer slow or normal, the question, both, or one sentence, and **Pause / Resume /
    Stop** it (`spreken/usePlayer.ts`; `pauseDutch` and `resumeDutch` in `luisteren/speech.ts`,
-   which also resumes a paused engine before anything new is said). Say the whole answer out loud; the optional mic shows what it
+   which also resumes a paused engine before anything new is said). **Hide the answer** on the card leaves only the pattern (Start, Middle, End), to say it from memory; the choice stays for the next questions, and the card also hides itself while the mic listens (its live "not heard" list too) and comes back when it stops. Say the whole answer out loud; the optional mic shows what it
    heard, words not in the answer marked and answer words not heard listed: a warning sign,
    never a grade. **Got it** the first time masters the question, whatever the mic heard (the
    owner's choice, December 2026: gating it on the mic was tried and dropped, as recognition

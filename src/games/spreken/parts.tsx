@@ -74,23 +74,34 @@ export function StructureCard({
   model,
   onSay,
   number,
+  collapsed = false,
+  onToggle,
 }: {
   structure: StructureId
   model?: string
   onSay?: (text: string) => void
   /** Its number in the part's pattern list, when one is shown. */
   number?: number
+  /** Show only the pattern, so the answer is said from memory. */
+  collapsed?: boolean
+  /** Given, the card has a button to hide or show the answer. */
+  onToggle?: () => void
 }) {
   const info = STRUCTURES[structure]
   const sentences = model ? sentencesOf(model) : []
   const aligned = sentences.length === info.steps.length
+  const toggle = onToggle && (
+    <button type="button" className="sp-card-toggle" aria-expanded={!collapsed} onClick={onToggle}>
+      {collapsed ? 'Show the answer' : 'Hide the answer'}
+    </button>
+  )
   return (
-    <div className="g-worksheet sp-structure">
+    <div className={`g-worksheet sp-structure${collapsed ? ' sp-structure-collapsed' : ''}`}>
       <h4>
         {number !== undefined && <span className="sp-structure-n">Pattern {number}</span>}
         How to answer: {info.kind}
       </h4>
-      <p className="sp-structure-tip">{info.tip}</p>
+      {!collapsed && <p className="sp-structure-tip">{info.tip}</p>}
       <ol className="sp-pattern" aria-label="The pattern">
         {info.steps.map((step, i) => (
           <li key={step.role}>
@@ -106,6 +117,9 @@ export function StructureCard({
           </li>
         ))}
       </ol>
+      {toggle}
+      {collapsed ? null : (
+        <>
       <ol className="sp-steps">
         {info.steps.map((step, i) => (
           <li key={step.role} className="sp-step">
@@ -145,6 +159,8 @@ export function StructureCard({
         </p>
       )}
       {model && <PronunciationKey />}
+        </>
+      )}
     </div>
   )
 }

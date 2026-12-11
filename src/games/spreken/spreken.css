@@ -604,3 +604,26 @@ body.sp-side-open {
 .sp-side-fold[open] summary {
   margin-bottom: var(--space-2);
 }
+
+/* Hide or show the answer on the structure card, leaving the pattern. */
+.sp-card-toggle {
+  display: block;
+  margin: 0 0 var(--space-3) auto;
+  padding: 0.35rem 0.8rem;
+  font: 600 var(--text-sm) / 1.2 var(--font-body);
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid #b9b4a6;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.sp-card-toggle:hover {
+  border-color: var(--ink);
+}
+.sp-card-toggle:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+}
+.sp-structure-collapsed .sp-card-toggle {
+  margin-bottom: 0;
+}
