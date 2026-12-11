@@ -1915,6 +1915,8 @@ export const glossary: Record<string, GlossEntry> = {
   fietscursus: { gloss: 'cycling course' },
   // Spreken: the answer patterns and exam questions
   software: { gloss: 'software' },
+  mba: { gloss: 'MBA (business degree)' },
+  management: { gloss: 'management' },
   developer: { gloss: 'developer' },
   pasta: { gloss: 'pasta' },
   saai: { gloss: 'boring' },

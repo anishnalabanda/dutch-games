@@ -166,7 +166,7 @@ export const questions: ExamQuestion[] = [
   v('v-bezoek', 'ookvraag', 'Krijgt u vaak bezoek? Vertel ook wat u dan doet.', 'Ja, ik krijg soms bezoek van vrienden. Ik kook dan iets lekkers voor ze. Ik praat ook veel met ze.'),
   v('v-contact', 'ookvraag', 'Hoe houdt u contact met uw familie? Vertel ook hoe vaak.', 'Ik bel mijn familie met mijn telefoon. Ik bel ze elke week. Ik stuur ook berichten.'),
   v('v-vriendennl', 'ookvraag', 'Heeft u vrienden in Nederland? Vertel ook wat u samen doet.', 'Ja, ik heb een paar vrienden in Nederland. Ik speel tennis met ze. Ik eet ook soms met ze.'),
-  v('v-cursus', 'ookvraag', 'Volgt u een cursus? Vertel ook wat u leert.', 'Nee, ik volg geen cursus. Ik leer Nederlands met een app. Ik oefen ook elke dag.'),
+  v('v-cursus', 'ookvraag', 'Volgt u een cursus? Vertel ook wat u leert.', 'Ja, ik volg een MBA aan de universiteit. Ik leer over bedrijven en management. Ik leer ook Nederlands met een app.'),
   v('v-school', 'ookvraag', 'Hoe was school in uw land? Vertel ook wat u leerde.', 'Ik vond school in India leuk. Ik heb daar wiskunde en Engels geleerd. Ik had ook veel vrienden.'),
   v('v-eerstebaan', 'ookvraag', 'Wat was uw eerste baan? Vertel ook wat u deed.', 'Ik had mijn eerste baan in India. Ik heb websites gemaakt voor een bedrijf. Ik heb ook veel geleerd.'),
   v('v-klaar', 'ookvraag', 'Hoe laat bent u klaar met werken? Vertel ook wat u daarna doet.', 'Ik ben om zes uur klaar met werken. Ik kook dan eten. Ik speel ook soms tennis.'),

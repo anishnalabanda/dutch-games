@@ -31,6 +31,8 @@ const OVERRIDES: Record<string, string> = {
   en: 'en',
   'e-mail': 'ee-mayl',
   software: 'soft-wair',
+  mba: 'em-bee-ay',
+  management: 'men-edj-ment',
   engineer: 'en-dji-neer',
   developer: 'dee-ve-lo-pur',
   websites: 'web-saits',

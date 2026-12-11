@@ -92,7 +92,7 @@ const WORDS: Record<TopicId, Partial<Record<WordTypeId, string>>> = {
   work: {
     nouns: `
       team
-      software developer engineer websites apps aanmaning aansprakelijkheidsverzekering acceptgiro administratie advertentie afdeling
+      software developer engineer websites apps mba management aanmaning aansprakelijkheidsverzekering acceptgiro administratie advertentie afdeling
       aftrekpost aow aow-uitgaven aow-uitkering arbeidsconflict arbeidsmarkt
       arbeidsongeschiktheidsverzekering arbeidsovereenkomst arbeidsvoorwaarden arbeidswensen
       arbo-formulier arbodienst arbowet assistente avonddienst baan baas banen bank banken bankpas
