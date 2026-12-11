@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { Button } from '../../components/Button'
 import { GlossedText } from '../../components/GlossedText'
 import { GOLDEN_RULES } from './types'
@@ -207,11 +208,17 @@ export function PartTabs<S extends string>({
   label,
   about,
   onChoose,
+  active = true,
+  children,
 }: {
   parts: Parts<{ id: string }, S>
   label: Record<S, string>
   about: Record<S, string>
   onChoose: (section: S) => void
+  /** False while another view (the bookmarks) is shown: no part looks selected. */
+  active?: boolean
+  /** More chips after the parts, such as the bookmarks. */
+  children?: ReactNode
 }) {
   return (
     <div className="g-chips" role="group" aria-label="Exam part">
@@ -223,8 +230,8 @@ export function PartTabs<S extends string>({
             type="button"
             lang="nl"
             title={open ? about[part] : `Finish ${label[parts.sections[i - 1]]} first`}
-            className={`g-chip ${parts.section === part ? 'g-chip-selected' : ''}`}
-            aria-pressed={parts.section === part}
+            className={`g-chip ${active && parts.section === part ? 'g-chip-selected' : ''}`}
+            aria-pressed={active && parts.section === part}
             disabled={!open}
             onClick={() => onChoose(part)}
           >
@@ -233,6 +240,7 @@ export function PartTabs<S extends string>({
           </button>
         )
       })}
+      {children}
     </div>
   )
 }

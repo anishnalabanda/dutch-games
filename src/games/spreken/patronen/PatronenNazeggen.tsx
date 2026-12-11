@@ -12,33 +12,48 @@ import { GoldenRules, MicButton, PartTabs, Pictures, StructureCard } from '../pa
 import { usePlayer } from '../usePlayer'
 import { WordToolsContext } from '../../../components/wordTools'
 import { useParts } from '../useParts'
+import { useGameProgress } from '../../useGameProgress'
 import { SECTION_ABOUT, SECTION_LABEL, SECTIONS, patterns, type Pattern, type Section } from './data'
 import '../spreken.css'
 
 const STORE_KEY = 'nl.spreken.patronen'
+/** Questions the owner marked to come back to, kept apart from mastery. */
+const BOOKMARKS_KEY = 'nl.spreken.bookmarks'
+
+interface Bookmarks {
+  done: boolean
+  ids: string[]
+}
 
 const sectionOf = (item: Pattern) => item.section
 
 /**
  * The learn step: an exam question, how to answer that kind of question (its
  * structure, step by step) and a model answer filling it in. Hear it, say the
- * whole answer out loud into the mic. Examen oefenen then asks the same
+ * whole answer out loud, and mark yourself. Examen oefenen then asks the same
  * questions with no help. The parts come in exam order, each opening once the
- * one before is finished. Correct opens only when the mic has heard every word
- * of the answer (or when the browser cannot listen); pressed the first time an
- * item is shown, it masters it. Again keeps the same question on screen to say
- * once more; it can no longer be mastered this time round, so it comes back
- * later. Skip moves on with nothing recorded: the question comes back at the
- * end of the part.
+ * one before is finished. Got it the first time an item is shown masters it;
+ * the mic only shows what it heard, since recognition misses words. Again
+ * keeps the same question on screen to say once more; it can no longer be
+ * mastered this time round, so it comes back later. Skip moves on with
+ * nothing recorded: the question comes back at the end of the part. Any
+ * question can be bookmarked, and the bookmarks are a group of their own to
+ * go back through, whether mastered or not.
  */
 export function PatronenNazeggen() {
   const parts = useParts(STORE_KEY, patterns, SECTIONS, sectionOf)
   const { drill, section, next } = parts
+  const marks = useGameProgress<Bookmarks>(BOOKMARKS_KEY, { done: false, ids: [] })
   const speech = useDutchSpeech()
   const mic = useRecognition()
-  // Set by Correct; the next render advances, once the drill has seen the mark.
+  // Set by Got it; the next render advances, once the drill has seen the mark.
   const [judged, setJudged] = useState(false)
-  const current = drill.current
+  // Going through the bookmarks instead of the part: the index shown.
+  const [reviewing, setReviewing] = useState<number | null>(null)
+  // In the order they were bookmarked; an id no longer in the bank is dropped.
+  const bookmarked = marks.state.ids.flatMap((id) => patterns.filter((item) => item.id === id))
+  const review = reviewing === null ? null : (bookmarked[Math.min(reviewing, bookmarked.length - 1)] ?? null)
+  const current = reviewing === null ? drill.current : review
   const currentId = current?.id
   const player = usePlayer(speech)
   const { play, stop } = player
@@ -56,12 +71,12 @@ export function PatronenNazeggen() {
     drill.advance()
   }, [judged, drill])
 
-  if (!drill.loaded || section === null) return null
+  // The last bookmark removed while going through them: back to the part.
+  useEffect(() => {
+    if (reviewing !== null && bookmarked.length === 0) setReviewing(null)
+  }, [reviewing, bookmarked.length])
 
-  // The mic gates Correct; where it cannot listen, the owner judges.
-  const micUsable = mic.supported && !mic.error
-  const heardAll = mic.text !== '' && current !== null && compare(current.model, mic.text).missing.length === 0
-  const canCorrect = heardAll || !micUsable
+  if (!drill.loaded || !marks.loaded || section === null) return null
 
   /** The question as it is asked, then the answer slowly. */
   function playBoth(question: string, answer: string) {
@@ -71,18 +86,11 @@ export function PatronenNazeggen() {
   /** One sentence or one line, slowly: to repeat a part without the whole answer. */
   const say = (text: string) => play([{ text, slow: true }])
 
-  function correct() {
+  function gotIt() {
     stop()
     reset()
     drill.hit()
     setJudged(true)
-  }
-
-  /** Move on without a mark: the question comes back at the end of the part. */
-  function skip() {
-    stop()
-    reset()
-    drill.advance()
   }
 
   /** Stay on this sentence and say it again. Only the first miss is recorded. */
@@ -92,11 +100,34 @@ export function PatronenNazeggen() {
     if (current) say(current.model)
   }
 
+  /** Move on without a mark: the question comes back at the end of the part. */
+  function skip() {
+    stop()
+    reset()
+    drill.advance()
+  }
+
   function choose(part: Section) {
     stop()
     reset()
+    setReviewing(null)
     parts.choose(part)
   }
+
+  function toggleMark(id: string) {
+    const ids = marks.state.ids.includes(id) ? marks.state.ids.filter((x) => x !== id) : [...marks.state.ids, id]
+    marks.save({ done: false, ids })
+  }
+
+  function step(by: number) {
+    stop()
+    if (reviewing === null || bookmarked.length === 0) return
+    setReviewing((reviewing + by + bookmarked.length) % bookmarked.length)
+  }
+
+  const partItems = patterns.filter((item) => item.section === section)
+  const doneInPart = partItems.filter((item) => drill.state.mastered.includes(item.id)).length
+  const isMarked = current ? marks.state.ids.includes(current.id) : false
 
   return (
     <WordToolsContext.Provider value>
@@ -106,16 +137,45 @@ export function PatronenNazeggen() {
       progress={{ value: drill.mastered, max: drill.total }}
       countLabel="said right first time"
     >
-      <PartTabs parts={parts} label={SECTION_LABEL} about={SECTION_ABOUT} onChoose={choose} />
+      <PartTabs parts={parts} label={SECTION_LABEL} about={SECTION_ABOUT} onChoose={choose} active={reviewing === null}>
+        {bookmarked.length > 0 && (
+          <button
+            type="button"
+            className={`g-chip ${reviewing !== null ? 'g-chip-selected' : ''}`}
+            aria-pressed={reviewing !== null}
+            title="Go back through the questions you bookmarked"
+            onClick={() => {
+              stop()
+              setReviewing(0)
+            }}
+          >
+            ★ Bookmarked <span className="sp-chip-count">{bookmarked.length}</span>
+          </button>
+        )}
+      </PartTabs>
 
       {current ? (
         <>
           <div className="g-row">
             <span className="sp-type">
               <Tag>{SECTION_LABEL[current.section]}</Tag>
-              <span className="g-hint">{SECTION_ABOUT[current.section]}</span>
+              <span className="sp-position">
+                {reviewing !== null
+                  ? `Bookmark ${bookmarked.indexOf(current) + 1} of ${bookmarked.length}`
+                  : `Question ${Math.min(doneInPart + 1, partItems.length)} of ${partItems.length}`}
+              </span>
             </span>
-            <StreakBadge label="Streak" value={drill.state.streak} />
+            <span className="sp-type">
+              <button
+                type="button"
+                className={`g-chip sp-mark ${isMarked ? 'g-chip-selected' : ''}`}
+                aria-pressed={isMarked}
+                onClick={() => toggleMark(current.id)}
+              >
+                {isMarked ? '★ Bookmarked' : '☆ Bookmark'}
+              </button>
+              {reviewing === null && <StreakBadge label="Streak" value={drill.state.streak} />}
+            </span>
           </div>
 
           <div className="sp-board">
@@ -161,11 +221,7 @@ export function PatronenNazeggen() {
           </div>
 
           <div className="sp-say">
-            <p className="g-prompt">
-              {mic.supported
-                ? 'Now press the mic and say the whole answer out loud.'
-                : 'Now say the whole answer out loud.'}
-            </p>
+            <p className="g-prompt">Now say the whole answer out loud.</p>
             {mic.supported && (
               <>
                 <MicButton mic={mic} onStart={stop} />
@@ -175,28 +231,41 @@ export function PatronenNazeggen() {
             )}
           </div>
 
-          {drill.missed && (
-            <p className="g-hint">
-              Say it again as often as you like. This one comes back later: only Correct on the
-              first try counts.
-            </p>
+          {reviewing !== null ? (
+            <div className="g-actions">
+              <Button variant="secondary" onClick={() => step(-1)} disabled={bookmarked.length < 2}>
+                ← Previous
+              </Button>
+              <Button variant="secondary" onClick={() => step(1)} disabled={bookmarked.length < 2}>
+                Next →
+              </Button>
+              <Button onClick={() => choose(section)}>Back to {SECTION_LABEL[section]}</Button>
+            </div>
+          ) : (
+            <>
+              {drill.missed && (
+                <p className="g-hint">
+                  Say it again as often as you like. This one comes back later: only Got it on the
+                  first try counts.
+                </p>
+              )}
+              <div className="g-actions">
+                <Button onClick={gotIt} disabled={judged}>
+                  {drill.missed ? 'Got it now: next' : 'Got it'}
+                </Button>
+                <Button variant="secondary" onClick={again} disabled={judged}>
+                  Again
+                </Button>
+                <Button variant="secondary" onClick={skip} disabled={judged}>
+                  Skip
+                </Button>
+              </div>
+              <p className="g-hint">
+                Got it marks this question done. Skip: it comes back at the end of this part.
+                Bookmark it to find it again under ★ Bookmarked.
+              </p>
+            </>
           )}
-          <div className="g-actions">
-            <Button onClick={correct} disabled={judged || !canCorrect}>
-              {drill.missed ? 'Correct now: next' : 'Correct'}
-            </Button>
-            <Button variant="secondary" onClick={again} disabled={judged}>
-              Again
-            </Button>
-            <Button variant="secondary" onClick={skip} disabled={judged}>
-              Skip
-            </Button>
-          </div>
-          <p className="g-hint">
-            {micUsable
-              ? 'Correct opens when the mic has heard every word of the answer. Stuck on a word? Skip: the question comes back at the end of this part.'
-              : 'The mic cannot listen here, so Correct is open: press it only when you said every word. Stuck? Skip: it comes back at the end of this part.'}
-          </p>
         </>
       ) : drill.state.done ? (
         <div className="g-done">
@@ -231,8 +300,9 @@ export function PatronenNazeggen() {
       )}
 
       <p className="g-hint sp-honest">
-        The browser cannot grade pronunciation. If it hears a different word, that is a warning
-        sign, not a verdict. Practise with a person and the DUO oefenexamens too.
+        The browser cannot grade pronunciation, and it often misses words. If it hears a different
+        word, that is a warning sign, not a verdict. Practise with a person and the DUO
+        oefenexamens too.
       </p>
 
       <GoldenRules />

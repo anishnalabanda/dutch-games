@@ -671,12 +671,15 @@ there, not moved.
    Stop** it (`spreken/usePlayer.ts`; `pauseDutch` and `resumeDutch` in `luisteren/speech.ts`,
    which also resumes a paused engine before anything new is said). Say the whole answer out loud; the optional mic shows what it
    heard, words not in the answer marked and answer words not heard listed: a warning sign,
-   never a grade. **Correct** opens only when the mic has heard every word of the answer (case,
-   accents and punctuation ignored, digits read as number words), or when the browser cannot
-   listen; pressed the first time it masters the question (the owner's choice, December 2026).
-   **Again** records a miss and stays on the same question to say it again; the next Correct moves
-   on and the question comes back later. **Skip** moves on with nothing recorded, and the question
-   comes back at the end of the part.
+   never a grade. **Got it** the first time masters the question, whatever the mic heard (the
+   owner's choice, December 2026: gating it on the mic was tried and dropped, as recognition
+   misses words too often). **Again** records a miss and stays on the same question to say it
+   again; the next Got it moves on and the question comes back later. **Skip** moves on with
+   nothing recorded, and the question comes back at the end of the part. The header says which
+   question of the part this is (mastered + 1 of the part's total). **Bookmark** (☆/★) marks any
+   question; the bookmarks, in the order they were added, are saved under `nl.spreken.bookmarks`
+   (not a game, no bar) and shown as a **★ Bookmarked** chip after the parts, to step through with
+   Previous/Next whether mastered or not, without touching mastery.
    The parts come in exam order (Video, Eén plaatje, Twee plaatjes, Drie plaatjes, then
    Noodzinnen) with no mixed "all" mode: see **One part at a time** below.
 2. `nl.spreken.examen`: **Examen oefenen**, core, the test step: the same bank, no help shown

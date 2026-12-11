@@ -424,3 +424,16 @@
   min-width: 2rem;
   color: var(--ink);
 }
+
+/* Which question of the part, and the bookmark toggle (Patronen nazeggen). */
+.sp-position {
+  font-family: var(--font-heading);
+  font-size: var(--text-md);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--paper);
+}
+.sp-mark {
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--text-sm);
+}
