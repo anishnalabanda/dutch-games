@@ -13,6 +13,7 @@ export type StructureId =
   | 'mening'
   | 'waarom'
   | 'vertel'
+  | 'ookvraag'
   | 'beschrijf'
   | 'zeggen'
   | 'reageren'
@@ -104,6 +105,15 @@ export const STRUCTURES: Record<StructureId, AnswerStructure> = {
       { role: 'Who or what', frame: 'Ik heb … / Ik woon in … / Ik werk als …', short: 'Ik heb / Ik woon / Ik werk …' },
       { role: 'One detail', frame: 'Ze wonen … / Het is … / Ik werk …', short: 'Het is … / Ze …' },
       { role: 'What you do or think', frame: 'Ik … elke week. / Ik vind het …', short: 'Ik vind het …' },
+    ],
+  },
+  ookvraag: {
+    kind: '"… Vertel ook …" questions (two parts)',
+    tip: 'Vertel ook is a second question. Answer the first part, then the Vertel ook part, then give a reason.',
+    steps: [
+      { role: 'Answer the first question', frame: 'Ik … op zaterdag. / Ik … elke week. / Ja, ik …', short: 'Ik … op zaterdag.' },
+      { role: 'Answer the Vertel ook part', frame: 'Ik … met … / De … / Ik koop …', short: 'Ik … met …' },
+      { role: 'Add a reason with want', frame: 'Dat is makkelijk, want … / Dat vind ik fijn, want …', short: 'Dat is …, want …' },
     ],
   },
   beschrijf: {

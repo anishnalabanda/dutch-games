@@ -72,6 +72,7 @@ const WORDS: Record<TopicId, Partial<Record<WordTypeId, string>>> = {
       woningbouwvereniging woningcorporatie woningen woningmarkt woningnood woningzoekende woongroep
       woonkamer woonkosten woonplaats woz-waarde zaakbelasting zolder zonnepanelen`,
     verbs: `
+      stofzuig
       aangelegd afgesloten beheert binnenlaten bouwen bouwt dekken dichtdoen dichtdraaien
       doorgeslagen gerenoveerd gerepareerd geverfd gewoond hangen hangt hergebruiken huren huurt
       ingebroken inschakelen inwonen inzamelen kraken kweken lekt logeren onderhouden opgewekt
@@ -88,6 +89,7 @@ const WORDS: Record<TopicId, Partial<Record<WordTypeId, string>>> = {
   },
   work: {
     nouns: `
+      team
       software developer engineer websites apps aanmaning aansprakelijkheidsverzekering acceptgiro administratie advertentie afdeling
       aftrekpost aow aow-uitgaven aow-uitkering arbeidsconflict arbeidsmarkt
       arbeidsongeschiktheidsverzekering arbeidsovereenkomst arbeidsvoorwaarden arbeidswensen
@@ -209,6 +211,7 @@ const WORDS: Record<TopicId, Partial<Record<WordTypeId, string>>> = {
   },
   talk: {
     nouns: `
+      berichten
       aanhef advies adviezen afsluiting alfabet antwoord app bedankje bedoeling begroeting bericht
       brief briefje contact contactgegevens e-mail e-mailadres engels envelop excuses gegevens
       geheimen geluidsopname gesprek gesprekje groet groeten groetjes hindi idee informatie
@@ -239,6 +242,7 @@ const WORDS: Record<TopicId, Partial<Record<WordTypeId, string>>> = {
   },
   shopping: {
     nouns: `
+      pakketjes
       pasta cadeaus aanbieding aankoop aardbeien abonnement abonnementen alcohol appel appels appeltaart avondeten
       bakker bakkerij beschuit bestelling bon bonen boodschappen boterham braderie brie brood buffet
       caissière cent cheddar chinees curry ei eieren eierkoeken etenswaren etiket euro fles flessen
@@ -262,6 +266,7 @@ const WORDS: Record<TopicId, Partial<Record<WordTypeId, string>>> = {
   },
   travel: {
     nouns: `
+      poortje
       verhuiswagen fietsenmaker afslag afstand auto auto's autogordel automaat autorijden band bankjes benzine bocht bordje
       brug bruggen bus busbedrijf bushalte busje camping centrum chauffeur conducteur damesfiets
       dienstregeling dorp drukte familiekamer fiets fietspad fietspaden file garage gebouw gracht
@@ -293,6 +298,7 @@ const WORDS: Record<TopicId, Partial<Record<WordTypeId, string>>> = {
   },
   time: {
     nouns: `
+      kerst diwali
       sneeuw aanvang afspraak afspraken agenda april augustus avond dag dagen datum december dinsdag
       dinsdagavond dinsdagochtend donderdag eeuw eind einddatum einde februari geboortedatum haast
       herfst jaar januari jaren juli juni keer keren kwartaal kwartier leeftijd lente
@@ -309,6 +315,7 @@ const WORDS: Record<TopicId, Partial<Record<WordTypeId, string>>> = {
       afgelopen jaarlijkse jarig komende laatste langdurig late maandelijkse omgaande onbepaalde
       spoedig tijdelijk verhinderd volgend volgende vorig vorige vrije vroeg vroege vroegere`,
     adverbs: `
+      weleens laatst
       altijd alvast avonds binnenkort daarna dagelijks doordeweeks doorgaans eerder eergisteren
       eerst erna geleden gisteravond gisteren langzaam later meestal meteen middags morgen
       morgenavond morgenmiddag morgenochtend nachts nadat nooit nu ochtends ooit opnieuw overdag
@@ -346,6 +353,7 @@ const WORDS: Record<TopicId, Partial<Record<WordTypeId, string>>> = {
       uitgaan uitgenodigd uitnodigen vechten verzorgen verzorgt vieren viert voetballen wandel
       wandelen zorgt zwem zwemmen`,
     adjectives: `
+      indiaas
       aangenaam aardig aardige actief alleenstaand alleenstaande bang bekend bekende beleefd bezorgd
       blij blije boos creatieve dappere dommer eenzaam eenzame eerlijk favoriete fijn gelukkig
       gepaste gezellig geïnteresseerd harte hartelijk homoseksueel huwelijkse impulsief jammer jonge
@@ -359,6 +367,7 @@ const WORDS: Record<TopicId, Partial<Record<WordTypeId, string>>> = {
   },
   body: {
     nouns: `
+      tanden
       arm been benen bewegen buik gebit geluid gewicht hand handen honger hoofd huid keel kies knie
       kop maag ogen oren rug slaap slaapje slapengaan spier tukje voet wang`,
     verbs: `
@@ -373,6 +382,7 @@ const WORDS: Record<TopicId, Partial<Record<WordTypeId, string>>> = {
   },
   daily: {
     nouns: `
+      tennisclub broodje club
       films aanpassing achterkant achternaam apparatuur balie beeld behoeften benadering beslissingen
       beurt bibliotheekpasje boek boeken bord broek broeken bronnen capuchon combinatie computer
       computers criticus dagboek deel digitalisering dingen doel doelen effect ervaringen extract
@@ -388,6 +398,7 @@ const WORDS: Record<TopicId, Partial<Record<WordTypeId, string>>> = {
       videoband vlam voorbeeld voornaam voorwerpen vorm vormen vuur waarde wensen winterjas zaal
       zalen zekerheid`,
     verbs: `
+      gooi knipt wandelt
       aanpakken aanpassen accepteren achterlaten afmaken bedenk bedenken begon bekeken bekijken
       belemmerd ben bent beoordeelt bepalen beperken bereiken beschadigd beschadigen beschermen
       beslissen besloten bestaat bevorderen bewaar bewaren bezoekt bied biedt binnenkrijgen blaft
@@ -412,6 +423,7 @@ const WORDS: Record<TopicId, Partial<Record<WordTypeId, string>>> = {
       voeren vond voorkomt vul vullen vult waren was weet weten wijzigen wil wilde willen wilt
       wisselen word worden wordt zal zat zet zetten zijn zoek zoeken zoekt zullen`,
     adjectives: `
+      pittig handig
       saai sterk fijner aangepaste aanvullende aanwezig afhankelijk afwezig algemeen algemene apart aparte automatisch
       basis belangrijk belangrijke belangrijker belangrijkste bepaalde beschikbare best beter
       betrokken bewust bijtende bijzondere blauw blauwe bruin bruine chemisch dicht donker donkerder

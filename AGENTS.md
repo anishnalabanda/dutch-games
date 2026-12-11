@@ -644,10 +644,10 @@ all three in order. Content never goes beyond A2: `npm run check:content` reject
 than 3 sentences, or a sentence over 14 words in either game's data.
 
 **Learn, then test, on one question bank.** `spreken/questions.ts` holds every exam-style
-question (65: 33 video, 14 one picture, 10 two pictures, 8 three pictures), each with its emoji
+question (107: 75 video, 14 one picture, 10 two pictures, 8 three pictures; 25 of the video ones are a scene, a question and a second part, **Vertel ook …**, as the exam asks them), each with its emoji
 pictures and Dutch captions, an **answer structure** and a model answer. `spreken/structures.ts`
 defines the structures, one per kind of question (`doen`, `verleden`, `toekomst`, `hoe`,
-`janee`, `mening`, `waarom`, `vertel`, `beschrijf`, `zeggen`, `reageren`, `kiezen`, `verhaal`,
+`janee`, `mening`, `waarom`, `vertel`, `ookvraag`, `beschrijf`, `zeggen`, `reageren`, `kiezen`, `verhaal`,
 `nood`): an English name, one tip, and 2 or 3 steps, each an English role and a Dutch frame.
 Questions of the same kind share one, so the owner learns the shape of the answer, not one
 answer. Each step also has a `short` form, and `StructureCard` (`spreken/parts.tsx`) shows these first
@@ -677,7 +677,7 @@ there, not moved.
    Noodzinnen) with no mixed "all" mode: see **One part at a time** below.
 2. `nl.spreken.examen`: **Examen oefenen**, core, the test step: the same bank, no help shown
    until the answer is in, in the exam's four parts, one at a time. The question is spoken (slow by default, a toggle for normal), then
-   5 seconds to think, then an answer timer of 30 s (video, one picture) or 45 s (two, three):
+   5 seconds to think, then an answer timer of 45 s (video, two, three) or 30 s (one picture):
    a guide that turns red and counts over time, never a cut-off. The mic starts with the answer
    timer; the transcript is editable before it is checked, because recognition makes mistakes.
    **With a Claude key**, `claudeSpeakingReview` (`src/ai/speaking.ts`, on `askJson`) gets the

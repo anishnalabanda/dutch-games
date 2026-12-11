@@ -86,6 +86,24 @@ const OVERRIDES: Record<string, string> = {
   paraplu: 'paa-raa-plew',
   fietsenmaker: 'feet-suh-maa-kur',
   kapot: 'ka-pot',
+  afspraak: 'af-spraak',
+  bibliotheek: 'bee-blee-yoh-tayk',
+  broodje: 'broh-chuh',
+  container: 'kon-tay-nur',
+  gisteravond: 'khis-tur-aa-vont',
+  huisarts: 'hows-arts',
+  indiaas: 'in-dee-yaas',
+  indiase: 'in-dee-yaa-suh',
+  manager: 'men-uh-djur',
+  nederlandse: 'nay-dur-lant-suh',
+  online: 'on-lain',
+  spijkerbroek: 'spai-kur-brook',
+  team: 'teem',
+  telefoon: 'tay-luh-fohn',
+  tennisclub: 'ten-nis-klup',
+  wasmachine: 'was-maa-shee-nuh',
+  alles: 'al-lus',
+  adres: 'aa-dres',
   beter: 'bay-tur',
   geleden: 'khuh-lay-duh',
   begrijp: 'buh-khraip',
@@ -192,7 +210,7 @@ function respell(word: string): string {
         ((isLast && vowelAt.length > 1 && /^(|n|ns|r|rs|l|ls|m|nd|nde)$/.test(tail)) ||
           (isFirst && weakPrefix) ||
           (word.endsWith('lijk') && tokens[i + 1]?.g === 'l' && tokens[i + 2]?.g === 'ij' && i + 2 === lastV))
-      if (weak) cur += /^[rlm]$/.test(tokens[i + 1]?.g ?? '') ? 'u' : 'uh'
+      if (weak) cur += isLast && /^[rlm]$/.test(tokens[i + 1]?.g ?? '') ? 'u' : 'uh'
       else if (t.g === 'ij' && isLast && vowelAt.length > 1 && word.endsWith('lijk')) cur += 'u'
       else if (t.g === 'i' && isLast && vowelAt.length > 1 && tail === 'g') cur += 'u'
       else if (LONG[t.g]) cur += LONG[t.g]
