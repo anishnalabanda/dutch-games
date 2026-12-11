@@ -252,7 +252,7 @@ const WORDS: Record<TopicId, Partial<Record<WordTypeId, string>>> = {
       terras thee tomaten totaal trui uitverkoop verkoop verkoper verpakking vlees voeding
       voedselbank water webwinkel wijn wijnflessen wikkel winkel winkelketens`,
     verbs: `
-      aanbieden aanbiedt aangeboden afhalen afrekenen besteld bezorgen bezorgt drink drinken drinkt
+      bestellen aanbieden aanbiedt aangeboden afhalen afrekenen besteld bezorgen bezorgt drink drinken drinkt
       eet eten gedronken gegeten gekocht gekookt gesneden koken kook kookt koop koopt kopen kost
       kosten levert proeven ruil ruilt smaakt snijden terugbrengen terugbrengt teruggeeft teruggeven
       terugkrijgen verkocht verkoopt verkopen winkelen`,
@@ -262,7 +262,7 @@ const WORDS: Record<TopicId, Partial<Record<WordTypeId, string>>> = {
   },
   travel: {
     nouns: `
-      afslag afstand auto auto's autogordel automaat autorijden band bankjes benzine bocht bordje
+      verhuiswagen fietsenmaker afslag afstand auto auto's autogordel automaat autorijden band bankjes benzine bocht bordje
       brug bruggen bus busbedrijf bushalte busje camping centrum chauffeur conducteur damesfiets
       dienstregeling dorp drukte familiekamer fiets fietspad fietspaden file garage gebouw gracht
       halte haven hoek hotel hotelkamer ingang inwoners kaart kaartautomaten kaartje kaartjes kant

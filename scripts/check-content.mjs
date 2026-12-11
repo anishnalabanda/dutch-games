@@ -390,6 +390,34 @@ for (const it of sp.patterns) {
 for (const section of sp.SECTIONS) ok(sp.patterns.some(it => it.section === section), `spreken patronen: no items in ${section}`)
 console.log(`spreken patronen: ${sp.patterns.length} sentences in ${sp.SECTIONS.length} sections`)
 
+// Spreken, Examen oefenen: unique ids, at least 6 per part, the right number
+// of pictures per part, and a model answer that follows the golden rules.
+const se = await import(`${base}/spreken/examen/data.ts`)
+const seIds = new Set()
+for (const it of se.questions) {
+  const where = `spreken examen ${it.id}`
+  ok(!seIds.has(it.id), `${where}: id appears twice`)
+  seIds.add(it.id)
+  ok(it.question.trim().length > 0, `${where}: no question`)
+  ok(typeof it.model === 'string' && it.model.trim().length > 0, `${where}: no model answer`)
+  ok(it.pictures.length === se.PICTURE_COUNT[it.type], `${where}: ${it.pictures.length} pictures, a ${it.type} question needs exactly ${se.PICTURE_COUNT[it.type]}`)
+  for (const pic of it.pictures) ok(pic.emoji && pic.caption, `${where}: a picture without emoji or caption`)
+  const sentences = it.model.split(/(?<=[.?!])\s+/)
+  ok(sentences.length >= 2 && sentences.length <= 3, `${where}: model answer has ${sentences.length} sentences, aim for 2 or 3`)
+  for (const sentence of sentences) ok(sentence.split(/\s+/).length <= 14, `${where}: "${sentence}" is too long for a safe A2 answer`)
+  ok(!/\bomdat\b/i.test(it.model), `${where}: model uses omdat; the golden rule is want`)
+  if (it.type === 'twee') ok(it.model.startsWith('Ik kies'), `${where}: a two-picture answer must start with "Ik kies"`)
+  if (it.type === 'drie') ok(/^Eerst .*\bDan .*\bDaarna /.test(it.model), `${where}: a three-picture answer must go Eerst, Dan, Daarna`)
+  needsGloss(where, it.question)
+  needsGloss(where, it.model)
+  for (const pic of it.pictures) needsGloss(where, pic.caption)
+}
+for (const type of Object.keys(se.PICTURE_COUNT)) {
+  const n = se.questions.filter(it => it.type === type).length
+  ok(n >= 6, `spreken examen: only ${n} ${type} questions (need 6+)`)
+}
+console.log(`spreken examen: ${se.questions.length} questions`)
+
 for (const [word, where] of unglossed) ok(false, `${where}: "${word}" has no glossary entry`)
 console.log(`glossary: bouwstenen, the four exam-task games, Luisteren, KNM and Spreken checked for missing words`)
 

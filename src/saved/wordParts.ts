@@ -758,6 +758,8 @@ overnachten: over = over + nachten = nights
 bijwerken: bij = up + werken = work
 bijleren: bij = more + leren = learn
 navragen: na = after + vragen = ask
+verhuiswagen: verhuis = move house + wagen = van
+fietsenmaker: fietsen = bicycles + maker = maker
 `
 
 export type WordParts = readonly (readonly [nl: string, en: string])[]

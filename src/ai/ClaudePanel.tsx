@@ -4,11 +4,22 @@ import { testKey } from './claude'
 import { clearClaudeKey, isRemembered, setClaudeKey, useClaudeKey } from './key'
 import './ai.css'
 
+/** What the panel says Claude does, per game family: the default is the writing games'. */
+export interface ClaudePanelCopy {
+  on: string
+  off: string
+}
+
+const WRITING_COPY: ClaudePanelCopy = {
+  on: 'Hint and Submit now ask Claude, which reads your Dutch for meaning, word order and spelling, not just for keywords. Each check costs a few cents on your own Anthropic account.',
+  off: 'Without a key, hints come from pattern checks that look for words, not meaning. With your own Anthropic API key, Claude reads what you wrote and marks it the way a DUO examiner would.',
+}
+
 /**
  * Where the owner adds or removes their Anthropic API key. Collapsed by
  * default; the summary line says whether Claude feedback is on.
  */
-export function ClaudePanel() {
+export function ClaudePanel({ copy = WRITING_COPY }: { copy?: ClaudePanelCopy }) {
   const key = useClaudeKey()
   const [draft, setDraft] = useState('')
   const [remember, setRemember] = useState(true)
@@ -39,10 +50,7 @@ export function ClaudePanel() {
       </summary>
       {key ? (
         <div className="ai-panel-body">
-          <p>
-            Hint and Submit now ask Claude, which reads your Dutch for meaning, word order and spelling,
-            not just for keywords. Each check costs a few cents on your own Anthropic account.
-          </p>
+          <p>{copy.on}</p>
           <p className="ai-small">
             Key {isRemembered() ? 'remembered on this device' : 'kept until this tab closes'}, ending in{' '}
             <code>{key.slice(-4)}</code>.
@@ -55,10 +63,7 @@ export function ClaudePanel() {
         </div>
       ) : (
         <form className="ai-panel-body" onSubmit={save}>
-          <p>
-            Without a key, hints come from pattern checks that look for words, not meaning. With your own
-            Anthropic API key, Claude reads what you wrote and marks it the way a DUO examiner would.
-          </p>
+          <p>{copy.off}</p>
           <label className="ai-field">
             <span className="g-label">Anthropic API key</span>
             <input

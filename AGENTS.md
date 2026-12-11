@@ -45,7 +45,9 @@ baseline. Learning happens through **playing games**, not reading lessons.
   the book's answer key is wrong, `answer` is corrected and `bookAnswer` plus an English
   `note` say so. Their words' glosses are in `knm/gloss/<theme>.ts`, read by
   `lookupWord` with the main glossary. A theme with no questions yet gets no card.
-- Spreken: not started, no date
+- Spreken: in progress, exam on **Friday 18 December 2026**. Two core games (section 14):
+  `nl.spreken.patronen` (**Patronen nazeggen**) and `nl.spreken.examen` (**Examen oefenen**).
+  The aim is to pass, not to ace: short, safe A2 answers that follow the golden rules.
 - ONA: portfolio + interview, not a knowledge test (a task checklist, not games)
 
 ---
@@ -624,3 +626,52 @@ accuracy but nothing in the exam depends on it alone: keep that distinction visi
 the per-exam counter so "ready" stays honest. Note also that a drill counts as done only
 when every item has been answered correctly *first time* (section 8), so the counter
 reflects mastery rather than exposure; the four exam-task games count tasks finished.
+
+---
+
+## 14. Spreken: games
+
+**Exam shape.** 16 questions in 4 parts, 4 per part: **1. Video**, a person asks about your own
+life (2 or 3 short sentences); **2. Eén plaatje**, describe a scene or say what you would say or
+do; **3. Twee plaatjes**, choose one and give a reason; **4. Drie plaatjes**, tell all three in
+order as a short story.
+
+**Golden rules** (`spreken/types.ts`, `GOLDEN_RULES`, shown folded under both games and sent to
+Claude): answer in the first sentence; 2 or 3 short sentences, one idea each; start with Ik, Hij,
+Ze or De man/vrouw; a reason with `want`, never `omdat`; after Eerst, Dan, Daarna, Tot slot or a
+fronted time the verb comes before the subject; two pictures, say `Ik kies …`; three pictures,
+all three in order. Content never goes beyond A2: `npm run check:content` rejects `omdat`, more
+than 3 sentences, or a sentence over 14 words in either game's data.
+
+Shared code in `src/games/spreken/`: `types.ts` (the four question types, rules, the no-key
+self-check list per type), `useRecognition.ts` (browser speech-to-text, nl-NL, interim results;
+`SpeechRecognition` or `webkitSpeechRecognition`; Firefox has neither, so the mic is hidden and
+the answer is typed), `parts.tsx` (`GoldenRules`, `MicButton`). Speech out is the Luisteren
+voice (`luisteren/speech.ts`, `VoiceSettings`), imported from there, not moved.
+
+1. `nl.spreken.patronen`: **Patronen nazeggen**, core. 33 model sentences in five sections (the
+   four parts plus **Noodzinnen**, what to say when stuck), each with its reusable frame (`…`
+   for the part you swap) and an English note. The sentence plays slowly on arrival; replay slow
+   or normal. Say it out loud; the optional mic shows what it heard, words not in the sentence
+   marked and sentence words not heard listed: a warning sign, never a grade. **Got it** the
+   first time masters it, **Again** requeues it. Filter chips drill one section; they pass a
+   `pool` to `useDrill` (its optional third argument), so a filter never drops the mastery of
+   items outside it.
+2. `nl.spreken.examen`: **Examen oefenen**, core. 30 questions, at least 6 per part, each with
+   emoji pictures and Dutch captions (two side by side, three numbered in order) and a stored
+   model answer. The question is spoken (slow by default, a toggle for normal), then 5 seconds
+   to think, then an answer timer of 30 s (video, one picture) or 45 s (two, three): a guide
+   that turns red and counts over time, never a cut-off. The mic starts with the answer timer;
+   the transcript is editable before it is checked, because recognition makes mistakes. **With
+   a Claude key**, `claudeSpeakingReview` (`src/ai/speaking.ts`, on `askJson`) returns a verdict
+   (`likely_pass`, `borderline`, `not_yet`), a short English summary, whether the question was
+   answered, up to 4 corrections (`FixDiff`, each flagged **Possibly misheard** when it is
+   likely the recogniser; missing punctuation and capitals are never marked) and a safe 2 or 3
+   sentence model answer. Only `likely_pass` on the first attempt masters a question. **Without
+   a key** (or when Claude fails) the stored model answer and the type's self-check list are
+   shown and the owner marks it. A question not passed can be tried again in place, but only
+   the first attempt counts. The `ClaudePanel` takes speaking-specific copy here.
+
+Honest limits, said in both games: the browser cannot grade pronunciation, Claude reads only a
+transcript, and the DUO oefenexamens Spreken and practice with a person are still needed.
+

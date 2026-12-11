@@ -4,7 +4,7 @@ import type { Review, SuggestedAnswer, Verdict } from './feedback'
 import { FixDiff } from './FixDiff'
 import './ai.css'
 
-const VERDICT: Record<Verdict, { label: string; tone: string }> = {
+export const VERDICT: Record<Verdict, { label: string; tone: string }> = {
   likely_pass: { label: 'Likely to pass', tone: 'ai-verdict-ok' },
   borderline: { label: 'Borderline', tone: 'ai-verdict-mid' },
   not_yet: { label: 'Not yet', tone: 'ai-verdict-alert' },

@@ -122,6 +122,8 @@
 }
 .sp-picture {
   position: relative;
+  margin: 0;
+  min-width: 0;
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -136,6 +138,8 @@
 }
 .sp-picture-caption {
   margin: 0;
+  overflow-wrap: break-word;
+  hyphens: auto;
   color: var(--paper);
   font-size: var(--text-sm);
 }
@@ -239,4 +243,21 @@
   margin: 0;
   color: var(--alert);
   font-size: var(--text-sm);
+}
+
+/* Two pictures side by side, three in one row in order, even on a phone. */
+.sp-pictures-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+.sp-pictures-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+.sp-pictures-3 .sp-picture {
+  padding: var(--space-4) var(--space-1) var(--space-2);
+}
+.sp-pictures-3 .sp-picture-emoji {
+  font-size: 2rem;
+}
+.sp-pictures-3 .sp-picture-caption {
+  font-size: var(--text-xs);
 }

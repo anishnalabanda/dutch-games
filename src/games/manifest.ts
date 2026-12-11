@@ -20,6 +20,7 @@ import { WoordenLuisteren } from './luisteren/woorden/WoordenLuisteren'
 import { RouteVolgen } from './luisteren/route/RouteVolgen'
 import { KnmQuiz } from './knm/KnmQuiz'
 import { PatronenNazeggen } from './spreken/patronen/PatronenNazeggen'
+import { ExamenOefenen } from './spreken/examen/ExamenOefenen'
 
 // Item counts come from the games' own data, so the hub and the exam page can
 // never quote a total the game does not actually have.
@@ -43,6 +44,7 @@ import { STORE_PREFIX, THEMES, wordsByTheme } from './luisteren/woorden/data'
 import { routes } from './luisteren/route/data'
 import { KNM_THEMES, STORE_PREFIX as KNM_PREFIX } from './knm/data'
 import { patterns as sprekenPatronen } from './spreken/patronen/data'
+import { questions as sprekenExamen } from './spreken/examen/data'
 
 export interface RegisteredGame extends GameMeta {
   component: ComponentType
@@ -240,6 +242,15 @@ export const games: RegisteredGame[] = [
     core: true,
     total: sprekenPatronen.length,
     component: PatronenNazeggen,
+  },
+  {
+    id: 'nl.spreken.examen',
+    exam: 'spreken',
+    title: 'Examen oefenen',
+    subtitle: 'Exam-style questions with a timer and feedback on what you said',
+    core: true,
+    total: sprekenExamen.length,
+    component: ExamenOefenen,
   },
 ]
 

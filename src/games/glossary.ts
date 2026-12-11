@@ -1918,6 +1918,9 @@ export const glossary: Record<string, GlossEntry> = {
   developer: { gloss: 'developer' },
   pasta: { gloss: 'pasta' },
   saai: { gloss: 'boring' },
+  bestellen: { gloss: 'to order', verb: true },
+  verhuiswagen: { gloss: 'removal van' },
+  fietsenmaker: { gloss: 'bike repair shop, bike mechanic' },
 }
 
 /** The glossary key for a word as it appears in a text: lowercase, outer punctuation off. */
