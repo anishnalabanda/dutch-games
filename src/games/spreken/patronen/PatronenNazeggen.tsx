@@ -60,9 +60,11 @@ export function PatronenNazeggen() {
   const { play, stop } = player
   const { reset } = mic
 
+  // A new question starts silent: nothing plays until a play button is pressed
+  // (the owner's choice). Whatever was playing stops.
   useEffect(() => {
     reset()
-    if (current) playBoth(current.question, current.model)
+    stop()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentId, drill.round])
 

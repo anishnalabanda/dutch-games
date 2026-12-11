@@ -666,7 +666,7 @@ there, not moved.
 1. `nl.spreken.patronen`: **Patronen nazeggen**, core, the learn step. Every bank question plus
    4 **Noodzinnen** (a question that is hard to answer, and a way out that still scores). Each
    shows the pictures, the question, then how to answer that kind of question with the example
-   filled in step by step. The question and then the answer (slowly) play on arrival; replay the
+   filled in step by step. Nothing plays on arrival or reload (the owner's choice, December 2026); play the
    whole answer slow or normal, the question, both, or one sentence, and **Pause / Resume /
    Stop** it (`spreken/usePlayer.ts`; `pauseDutch` and `resumeDutch` in `luisteren/speech.ts`,
    which also resumes a paused engine before anything new is said). Say the whole answer out loud; the optional mic shows what it
