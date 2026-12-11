@@ -73,7 +73,7 @@ export const questions: ExamQuestion[] = [
   v('v-boodschappen', 'hoe', 'Waar doe je boodschappen?', 'Ik doe boodschappen bij de supermarkt. Dat is dichtbij.'),
   v('v-leren', 'hoe', 'Hoe leer je Nederlands?', 'Ik leer Nederlands met een app. Ik oefen elke dag.'),
   v('v-lang', 'hoe', 'Hoe lang woon je al in Nederland?', 'Ik woon al een paar jaar in Nederland. Ik vind het hier fijn.'),
-  v('v-sporten', 'hoe', 'Hoe vaak sport je?', 'Ik sport twee keer per week. Dan ga ik naar de sportschool.'),
+  v('v-sporten', 'hoe', 'Hoe vaak sport je?', 'Ik speel twee keer per week tennis. Dan speel ik met vrienden.'),
   // Yes or no
   v('v-buren', 'janee', 'Ken je je buren?', 'Ja, ik ken mijn buren. Ze zijn aardig.'),
   v('v-huisdier', 'janee', 'Heb je een huisdier?', 'Nee, ik heb geen huisdier. Ik vind katten wel leuk.'),
