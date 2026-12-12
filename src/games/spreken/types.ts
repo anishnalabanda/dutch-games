@@ -50,7 +50,7 @@ export const SELF_CHECK: Record<QuestionType, string[]> = {
   ],
   drie: [
     'I said something about all three pictures, in order.',
-    'After Eerst, Dan and Daarna the verb came before hij/ze.',
+    'After Eerst, Daarna and Tot slot the verb came before hij/ze.',
     'One short sentence per picture.',
   ],
 }

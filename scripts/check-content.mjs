@@ -418,7 +418,7 @@ function checkAnswer(where, it, kind) {
   }
   ok(!/\bomdat\b/i.test(it.model), `${where}: model uses omdat; the golden rule is want`)
   if (kind === 'twee') ok(it.model.startsWith('Ik kies'), `${where}: a two-picture answer must start with "Ik kies"`)
-  if (kind === 'drie') ok(/^Eerst .*\bDan .*\bDaarna /.test(it.model), `${where}: a three-picture answer must go Eerst, Dan, Daarna`)
+  if (kind === 'drie') ok(/^Eerst .*\bDaarna .*\bTot slot /.test(it.model), `${where}: a three-picture answer must go Eerst, Daarna, Tot slot`)
   for (const pic of it.pictures) ok(pic.emoji && pic.caption, `${where}: a picture without emoji or caption`)
   needsGloss(where, it.question)
   needsGloss(where, it.model)

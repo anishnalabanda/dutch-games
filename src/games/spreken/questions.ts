@@ -361,45 +361,211 @@ export const questions: ExamQuestion[] = [
   q('t-lopend', 'twee', 'kiezenook', 'Hoe gaat u liever naar de supermarkt? Vertel ook hoe vaak.', 'Ik kies lopen. Ik ga een keer per week. Dat is fijn, want het is dichtbij.', [pic('🚶', 'Lopen'), pic('🚲', 'Met de fiets')]),
   q('t-pauzewaar', 'twee', 'kiezenook', 'Wat doet u liever in de pauze? Vertel ook waar.', 'Ik kies de wandeling. Ik loop rond het kantoor. Dat is gezond, want ik zit veel.', [pic('🚶', 'Een wandeling'), pic('💻', 'Doorwerken')]),
 
-  // Part 4: three pictures, tell them in order
-  q('d-ochtend', 'drie', 'verhaal', 'Vertel wat de man doet.', 'Eerst staat de man op. Dan ontbijt hij. Daarna fietst hij naar zijn werk.', [
-    pic('⏰🛏️', 'De man staat op'),
+  // Part 4: three pictures, tell them in order. Every practice site asks it the
+  // same way: a scene line, then Vertel wat ... doet. Vertel iets over alle plaatjes.
+  q('d-ochtend', 'drie', 'verhaal', 'Sam begint zijn dag. Vertel wat Sam doet. Vertel iets over alle plaatjes.', 'Eerst staat Sam op. Daarna ontbijt hij. Tot slot fietst hij naar zijn werk.', [
+    pic('⏰🛏️', 'Sam staat op'),
     pic('🍞☕', 'Hij ontbijt'),
     pic('🚲🏢', 'Hij fietst naar zijn werk'),
   ]),
-  q('d-boodschappen', 'drie', 'verhaal', 'Vertel wat de vrouw doet.', 'Eerst gaat de vrouw naar de supermarkt. Dan koopt ze groente. Daarna betaalt ze bij de kassa.', [
-    pic('🛒', 'De vrouw gaat naar de supermarkt'),
+  q('d-boodschappen', 'drie', 'verhaal', 'Eva doet boodschappen. Vertel wat Eva doet. Vertel iets over alle plaatjes.', 'Eerst gaat Eva naar de supermarkt. Daarna pakt ze groente. Tot slot betaalt ze bij de kassa.', [
+    pic('🛒', 'Eva gaat naar de supermarkt'),
     pic('🥦🥕', 'Ze pakt groente'),
     pic('💳', 'Ze betaalt bij de kassa'),
   ]),
-  q('d-ziek', 'drie', 'verhaal', 'Vertel wat er gebeurt.', 'Eerst is het kind ziek. Dan gaan ze naar de dokter. Daarna krijgt het kind medicijnen.', [
-    pic('🤒🧒', 'Het kind is ziek'),
+  q('d-ziek', 'drie', 'verhaal', 'Lina is ziek. Vertel wat Lina doet. Vertel iets over alle plaatjes.', 'Eerst is Lina ziek. Daarna gaat ze naar de dokter. Tot slot krijgt ze medicijnen.', [
+    pic('🤒', 'Lina is ziek'),
     pic('🩺', 'Bij de dokter'),
-    pic('💊', 'Het kind krijgt medicijnen'),
+    pic('💊', 'Ze krijgt medicijnen'),
   ]),
-  q('d-koken', 'drie', 'verhaal', 'Vertel wat de man doet.', 'Eerst koopt de man eten. Dan kookt hij. Daarna eet hij met zijn vriendin.', [
-    pic('🛍️', 'De man koopt eten'),
+  q('d-koken', 'drie', 'verhaal', 'Mark kookt voor zijn vriendin. Vertel wat Mark doet. Vertel iets over alle plaatjes.', 'Eerst koopt Mark eten. Daarna kookt hij. Tot slot eten ze samen.', [
+    pic('🛍️', 'Mark koopt eten'),
     pic('🍳', 'Hij kookt'),
-    pic('🍽️❤️', 'Hij eet met zijn vriendin'),
+    pic('🍽️❤️', 'Ze eten samen'),
   ]),
-  q('d-verhuizen', 'drie', 'verhaal', 'Vertel wat er gebeurt.', 'Eerst pakt de man dozen in. Dan komt de verhuiswagen. Daarna woont hij in een nieuw huis.', [
-    pic('📦', 'De man pakt dozen in'),
+  q('d-verhuizen', 'drie', 'verhaal', 'Peter gaat verhuizen. Vertel wat Peter doet. Vertel iets over alle plaatjes.', 'Eerst pakt Peter dozen in. Daarna komt de verhuiswagen. Tot slot woont hij in een nieuw huis.', [
+    pic('📦', 'Peter pakt dozen in'),
     pic('🚚', 'De verhuiswagen komt'),
     pic('🏠', 'Het nieuwe huis'),
   ]),
-  q('d-fiets', 'drie', 'verhaal', 'Vertel wat er gebeurt.', 'Eerst is de fiets kapot. Dan gaat de man naar de fietsenmaker. Daarna is de fiets weer goed.', [
+  q('d-fiets', 'drie', 'verhaal', 'De fiets van Tim is kapot. Vertel wat Tim doet. Vertel iets over alle plaatjes.', 'Eerst is de fiets van Tim kapot. Daarna gaat hij naar de fietsenmaker. Tot slot is de fiets weer goed.', [
     pic('🚲💥', 'De fiets is kapot'),
     pic('🔧', 'Bij de fietsenmaker'),
     pic('🚲🙂', 'De fiets is weer goed'),
   ]),
-  q('d-regen', 'drie', 'verhaal', 'Vertel wat de vrouw doet.', 'Eerst gaat de vrouw wandelen. Dan gaat het regenen. Daarna drinkt ze thuis thee.', [
-    pic('☀️🚶‍♀️', 'De vrouw gaat wandelen'),
+  q('d-regen', 'drie', 'verhaal', 'Sara gaat wandelen. Vertel wat Sara doet. Vertel iets over alle plaatjes.', 'Eerst wandelt Sara in de zon. Daarna gaat het regenen. Tot slot drinkt ze thuis thee.', [
+    pic('☀️🚶‍♀️', 'Sara wandelt in de zon'),
     pic('🌧️', 'Het gaat regenen'),
     pic('🏠☕', 'Ze drinkt thuis thee'),
   ]),
-  q('d-trein', 'drie', 'verhaal', 'Vertel wat de vrouw doet.', 'Eerst koopt de vrouw een kaartje. Dan stapt ze in de trein. Daarna is ze in de stad.', [
-    pic('🎫', 'De vrouw koopt een kaartje'),
+  q('d-trein', 'drie', 'verhaal', 'Fatima gaat naar de stad. Vertel wat Fatima doet. Vertel iets over alle plaatjes.', 'Eerst koopt Fatima een kaartje. Daarna stapt ze in de trein. Tot slot is ze in de stad.', [
+    pic('🎫', 'Fatima koopt een kaartje'),
     pic('🚆', 'Ze stapt in de trein'),
     pic('🏙️', 'Ze is in de stad'),
+  ]),
+  q('d-taart', 'drie', 'verhaal', 'Anna bakt een taart. Vertel wat Anna doet. Vertel iets over alle plaatjes.', 'Eerst koopt Anna eieren. Daarna bakt ze een taart. Tot slot eet ze de taart.', [
+    pic('🥚🛒', 'Anna koopt eieren'),
+    pic('🎂', 'Ze bakt een taart'),
+    pic('🍰😋', 'Ze eet de taart'),
+  ]),
+  q('d-kamer', 'drie', 'verhaal', 'Sam ruimt zijn kamer op. Vertel wat Sam doet. Vertel iets over alle plaatjes.', 'Eerst ruimt Sam zijn kleren op. Daarna stofzuigt hij. Tot slot is de kamer schoon.', [
+    pic('👕', 'Sam ruimt zijn kleren op'),
+    pic('🧹', 'Hij stofzuigt'),
+    pic('✨', 'De kamer is schoon'),
+  ]),
+  q('d-dokter', 'drie', 'verhaal', 'Lotte gaat naar de dokter. Vertel wat Lotte doet. Vertel iets over alle plaatjes.', 'Eerst belt Lotte de dokter. Daarna gaat ze naar de dokter. Tot slot haalt ze medicijnen.', [
+    pic('📞', 'Lotte belt de dokter'),
+    pic('🩺', 'Bij de dokter'),
+    pic('💊', 'Ze haalt medicijnen'),
+  ]),
+  q('d-strand', 'drie', 'verhaal', 'Daan gaat een dag naar het strand. Vertel wat Daan doet. Vertel iets over alle plaatjes.', 'Eerst pakt Daan zijn tas. Daarna zwemt hij in de zee. Tot slot eet hij een ijsje.', [
+    pic('🎒', 'Daan pakt zijn tas'),
+    pic('🌊', 'Hij zwemt in de zee'),
+    pic('🍦', 'Hij eet een ijsje'),
+  ]),
+  q('d-bakker', 'drie', 'verhaal', 'Ilse gaat naar de bakker. Vertel wat Ilse doet. Vertel iets over alle plaatjes.', 'Eerst loopt Ilse naar de bakker. Daarna koopt ze brood. Tot slot ontbijt ze thuis.', [
+    pic('🚶‍♀️', 'Ilse loopt naar de bakker'),
+    pic('🥖', 'Ze koopt brood'),
+    pic('🏠🍞', 'Ze ontbijt thuis'),
+  ]),
+  q('d-markt', 'drie', 'verhaal', 'Ahmed gaat naar de markt. Vertel wat Ahmed doet. Vertel iets over alle plaatjes.', 'Eerst gaat Ahmed naar de markt. Daarna koopt hij fruit. Tot slot gaat hij naar huis.', [
+    pic('🏪', 'Ahmed gaat naar de markt'),
+    pic('🍎🍌', 'Hij koopt fruit'),
+    pic('🏠', 'Hij gaat naar huis'),
+  ]),
+  q('d-bus', 'drie', 'verhaal', 'Emma gaat met de bus naar school. Vertel wat Emma doet. Vertel iets over alle plaatjes.', 'Eerst wacht Emma bij de bushalte. Daarna stapt ze in de bus. Tot slot is ze op school.', [
+    pic('🚏', 'Emma wacht bij de bushalte'),
+    pic('🚌', 'Ze stapt in de bus'),
+    pic('🏫', 'Ze is op school'),
+  ]),
+  q('d-gemeente', 'drie', 'verhaal', 'Pieter heeft een nieuw paspoort nodig. Vertel wat Pieter doet. Vertel iets over alle plaatjes.', 'Eerst maakt Pieter een afspraak. Daarna gaat hij naar de gemeente. Tot slot krijgt hij een nieuw paspoort.', [
+    pic('📞', 'Pieter maakt een afspraak'),
+    pic('🏛️', 'Bij de gemeente'),
+    pic('🛂', 'Het nieuwe paspoort'),
+  ]),
+  q('d-school', 'drie', 'verhaal', 'Fatma brengt haar zoon naar school. Vertel wat Fatma doet. Vertel iets over alle plaatjes.', 'Eerst ontbijt Fatma met haar zoon. Daarna fietsen ze naar school. Tot slot gaat ze naar haar werk.', [
+    pic('🥣', 'Fatma ontbijt met haar zoon'),
+    pic('🚲🏫', 'Ze fietsen naar school'),
+    pic('🏢', 'Ze gaat naar haar werk'),
+  ]),
+  q('d-werk', 'drie', 'verhaal', 'Ruben werkt op kantoor. Vertel wat Ruben doet. Vertel iets over alle plaatjes.', 'Eerst komt Ruben op kantoor. Daarna werkt hij op de computer. Tot slot drinkt hij koffie met collega\'s.', [
+    pic('🏢', 'Ruben komt op kantoor'),
+    pic('💻', 'Hij werkt op de computer'),
+    pic('☕👥', 'Koffie met collega\'s'),
+  ]),
+  q('d-buren', 'drie', 'verhaal', 'Kees krijgt nieuwe buren. Vertel wat Kees doet. Vertel iets over alle plaatjes.', 'Eerst ziet Kees de nieuwe buren. Daarna zegt hij hallo. Tot slot drinken ze samen koffie.', [
+    pic('🚚', 'De nieuwe buren komen'),
+    pic('👋', 'Kees zegt hallo'),
+    pic('☕☕', 'Ze drinken samen koffie'),
+  ]),
+  q('d-lamp', 'drie', 'verhaal', 'De lamp van Sandra is kapot. Vertel wat Sandra doet. Vertel iets over alle plaatjes.', 'Eerst is de lamp van Sandra kapot. Daarna koopt ze een nieuwe lamp. Tot slot is de lamp weer goed.', [
+    pic('💡💥', 'De lamp is kapot'),
+    pic('🛒', 'Ze koopt een nieuwe lamp'),
+    pic('💡🙂', 'De lamp doet het weer'),
+  ]),
+  q('d-restaurant', 'drie', 'verhaal', 'Milan gaat uit eten. Vertel wat Milan doet. Vertel iets over alle plaatjes.', 'Eerst kiest Milan een tafel. Daarna bestelt hij eten. Tot slot betaalt hij de rekening.', [
+    pic('🪑', 'Milan kiest een tafel'),
+    pic('🍝', 'Hij bestelt eten'),
+    pic('💳', 'Hij betaalt'),
+  ]),
+  q('d-cafe', 'drie', 'verhaal', 'Lisa gaat naar een café. Vertel wat Lisa doet. Vertel iets over alle plaatjes.', 'Eerst gaat Lisa naar een café. Daarna drinkt ze koffie met een vriendin. Tot slot gaat ze naar huis.', [
+    pic('☕', 'Lisa gaat naar een café'),
+    pic('👭', 'Koffie met een vriendin'),
+    pic('🏠', 'Ze gaat naar huis'),
+  ]),
+  q('d-post', 'drie', 'verhaal', 'Joris stuurt een pakket. Vertel wat Joris doet. Vertel iets over alle plaatjes.', 'Eerst pakt Joris een doos in. Daarna gaat hij naar het postpunt. Tot slot betaalt hij.', [
+    pic('📦', 'Joris pakt een doos in'),
+    pic('🏤', 'Bij het postpunt'),
+    pic('💶', 'Hij betaalt'),
+  ]),
+  q('d-bank', 'drie', 'verhaal', 'Tom haalt geld. Vertel wat Tom doet. Vertel iets over alle plaatjes.', 'Eerst gaat Tom naar de geldautomaat. Daarna pint hij geld. Tot slot doet hij boodschappen.', [
+    pic('🏧', 'Tom gaat naar de geldautomaat'),
+    pic('💶', 'Hij pint geld'),
+    pic('🛒', 'Hij doet boodschappen'),
+  ]),
+  q('d-bibliotheek', 'drie', 'verhaal', 'Yasmina gaat naar de bibliotheek. Vertel wat Yasmina doet. Vertel iets over alle plaatjes.', 'Eerst zoekt Yasmina een boek. Daarna leent ze het boek. Tot slot leest ze thuis.', [
+    pic('📚', 'Yasmina zoekt een boek'),
+    pic('📖', 'Ze leent het boek'),
+    pic('🛋️', 'Ze leest thuis'),
+  ]),
+  q('d-tennis', 'drie', 'verhaal', 'Sem gaat tennissen. Vertel wat Sem doet. Vertel iets over alle plaatjes.', 'Eerst pakt Sem zijn tas. Daarna speelt hij tennis. Tot slot drinkt hij water.', [
+    pic('🎒', 'Sem pakt zijn tas'),
+    pic('🎾', 'Hij speelt tennis'),
+    pic('🥤', 'Hij drinkt water'),
+  ]),
+  q('d-park', 'drie', 'verhaal', 'Sanne gaat naar het park. Vertel wat Sanne doet. Vertel iets over alle plaatjes.', 'Eerst loopt Sanne naar het park. Daarna speelt ze met de hond. Tot slot zit ze op een bank.', [
+    pic('🚶‍♀️🐕', 'Sanne loopt naar het park'),
+    pic('🎾🐕', 'Ze speelt met de hond'),
+    pic('🪑', 'Ze zit op een bank'),
+  ]),
+  q('d-sneeuw', 'drie', 'verhaal', 'Het sneeuwt bij Noor. Vertel wat Noor doet. Vertel iets over alle plaatjes.', 'Eerst ziet Noor sneeuw. Daarna pakt ze haar jas. Tot slot gaat ze naar buiten.', [
+    pic('❄️🪟', 'Noor ziet sneeuw'),
+    pic('🧥', 'Ze pakt haar jas'),
+    pic('⛄', 'Ze gaat naar buiten'),
+  ]),
+  q('d-feest', 'drie', 'verhaal', 'Linde geeft een feest. Vertel wat Linde doet. Vertel iets over alle plaatjes.', 'Eerst koopt Linde een taart. Daarna komen haar vrienden. Tot slot eten ze samen taart.', [
+    pic('🎂', 'Linde koopt een taart'),
+    pic('🚪👥', 'Haar vrienden komen'),
+    pic('🎉', 'Ze eten samen taart'),
+  ]),
+  q('d-bellen', 'drie', 'verhaal', 'Jan belt de huisarts. Vertel wat Jan doet. Vertel iets over alle plaatjes.', 'Eerst belt Jan de huisarts. Daarna maakt hij een afspraak. Tot slot gaat hij naar de huisarts.', [
+    pic('📞', 'Jan belt de huisarts'),
+    pic('📅', 'Hij maakt een afspraak'),
+    pic('🩺', 'Bij de huisarts'),
+  ]),
+  q('d-was', 'drie', 'verhaal', 'Lina doet de was. Vertel wat Lina doet. Vertel iets over alle plaatjes.', 'Eerst doet Lina de was. Daarna hangt ze de was op. Tot slot legt ze de kleren in de kast.', [
+    pic('🧺', 'Lina doet de was'),
+    pic('👕', 'Ze hangt de was op'),
+    pic('🗄️', 'De kleren in de kast'),
+  ]),
+  q('d-apotheek', 'drie', 'verhaal', 'Peter haalt medicijnen. Vertel wat Peter doet. Vertel iets over alle plaatjes.', 'Eerst krijgt Peter een recept. Daarna gaat hij naar de apotheek. Tot slot neemt hij een pil.', [
+    pic('📄', 'Peter krijgt een recept'),
+    pic('🏥', 'Bij de apotheek'),
+    pic('💊', 'Hij neemt een pil'),
+  ]),
+  q('d-afwas', 'drie', 'verhaal', 'Tim eet thuis. Vertel wat Tim doet. Vertel iets over alle plaatjes.', 'Eerst kookt Tim. Daarna eet hij. Tot slot doet hij de afwas.', [
+    pic('🍳', 'Tim kookt'),
+    pic('🍽️', 'Hij eet'),
+    pic('🧽', 'Hij doet de afwas'),
+  ]),
+  q('d-sport', 'drie', 'verhaal', 'Lotte gaat sporten. Vertel wat Lotte doet. Vertel iets over alle plaatjes.', 'Eerst fietst Lotte naar de sportschool. Daarna sport ze een uur. Tot slot neemt ze een douche.', [
+    pic('🚲', 'Lotte fietst naar de sportschool'),
+    pic('🏋️‍♀️', 'Ze sport een uur'),
+    pic('🚿', 'Ze neemt een douche'),
+  ]),
+  q('d-jas', 'drie', 'verhaal', 'Ilse koopt een jas. Vertel wat Ilse doet. Vertel iets over alle plaatjes.', 'Eerst past Ilse een jas. Daarna betaalt ze. Tot slot gaat ze blij naar huis.', [
+    pic('🧥', 'Ilse past een jas'),
+    pic('💳', 'Ze betaalt'),
+    pic('🙂', 'Ze is blij'),
+  ]),
+  q('d-taxi', 'drie', 'verhaal', 'Ruben mist de bus. Vertel wat Ruben doet. Vertel iets over alle plaatjes.', 'Eerst loopt Ruben naar de bus. Daarna is de bus weg. Tot slot neemt hij een taxi.', [
+    pic('🏃', 'Ruben loopt naar de bus'),
+    pic('🚌💨', 'De bus is weg'),
+    pic('🚕', 'Hij neemt een taxi'),
+  ]),
+  q('d-tuin', 'drie', 'verhaal', 'Kees werkt in de tuin. Vertel wat Kees doet. Vertel iets over alle plaatjes.', 'Eerst werkt Kees in de tuin. Daarna plant hij bloemen. Tot slot drinkt hij thee.', [
+    pic('🌱', 'Kees werkt in de tuin'),
+    pic('🌷', 'Hij plant bloemen'),
+    pic('☕', 'Hij drinkt thee'),
+  ]),
+  q('d-jarig', 'drie', 'verhaal', 'Sanne is jarig. Vertel wat Sanne doet. Vertel iets over alle plaatjes.', 'Eerst krijgt Sanne een cadeau. Daarna eten ze taart. Tot slot zingen ze samen.', [
+    pic('🎁', 'Sanne krijgt een cadeau'),
+    pic('🎂', 'Ze eten taart'),
+    pic('🎶', 'Ze zingen samen'),
+  ]),
+  q('d-schoon', 'drie', 'verhaal', 'Milan maakt het huis schoon. Vertel wat Milan doet. Vertel iets over alle plaatjes.', 'Eerst maakt Milan de keuken schoon. Daarna stofzuigt hij. Tot slot zet hij bloemen op tafel.', [
+    pic('🍳🧽', 'Milan maakt de keuken schoon'),
+    pic('🧹', 'Hij stofzuigt'),
+    pic('💐', 'Bloemen op tafel'),
+  ]),
+  q('d-les', 'drie', 'verhaal', 'Fatima leert Nederlands. Vertel wat Fatima doet. Vertel iets over alle plaatjes.', 'Eerst gaat Fatima naar de les. Daarna maakt ze huiswerk. Tot slot praat ze met de buren.', [
+    pic('🏫', 'Fatima gaat naar de les'),
+    pic('📝', 'Ze maakt huiswerk'),
+    pic('🗣️', 'Ze praat met de buren'),
+  ]),
+  q('d-kapper', 'drie', 'verhaal', 'Tom gaat naar de kapper. Vertel wat Tom doet. Vertel iets over alle plaatjes.', 'Eerst maakt Tom een afspraak. Daarna gaat hij naar de kapper. Tot slot is zijn haar kort.', [
+    pic('📞', 'Tom maakt een afspraak'),
+    pic('💈', 'Bij de kapper'),
+    pic('🙂', 'Zijn haar is kort'),
   ]),
 ]

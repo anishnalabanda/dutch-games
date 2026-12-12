@@ -2042,6 +2042,16 @@ export const glossary: Record<string, GlossEntry> = {
   regenjas: { gloss: 'raincoat' },
   wandeling: { gloss: 'walk' },
   doorwerken: { gloss: 'to work through (the break)', verb: true },
+  // Spreken part 4: three pictures
+  bakt: { gloss: 'bake(s)', verb: true },
+  ruimt: { gloss: 'tidy(ies), clear(s) (ruimt op: tidies up)', verb: true },
+  zwemt: { gloss: 'swim(s)', verb: true },
+  bestelt: { gloss: 'order(s)', verb: true },
+  pint: { gloss: 'pay(s) by card; take(s) out cash', verb: true },
+  sneeuwt: { gloss: 'it snows', verb: true },
+  afwas: { gloss: 'the dishes (de afwas doen: wash up)' },
+  plant: { gloss: 'plant; plant(s) (verb)' },
+  zingen: { gloss: 'to sing', verb: true },
 }
 
 /** The glossary key for a word as it appears in a text: lowercase, outer punctuation off. */

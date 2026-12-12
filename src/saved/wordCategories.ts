@@ -46,7 +46,7 @@ const WORDS: Record<TopicId, Partial<Record<WordTypeId, string>>> = {
   },
   home: {
     nouns: `
-      mand handdoek kast doos doosje spons vloer keukentafel
+      afwas plant mand handdoek kast doos doosje spons vloer keukentafel
       pan
       aansluiting achterstandswijken adres afval afvalcontainer afvalkalender afvalstoffenheffing
       afvoer ammonia apparaat apparaten appartement bad badkamer balkon bed benedenwoning berging
@@ -76,7 +76,7 @@ const WORDS: Record<TopicId, Partial<Record<WordTypeId, string>>> = {
       woonkamer woonkosten woonplaats woz-waarde zaakbelasting zolder zonnepanelen`,
     verbs: `
       stofzuigt draai
-      stofzuig
+      bakt ruimt stofzuig
       aangelegd afgesloten beheert binnenlaten bouwen bouwt dekken dichtdoen dichtdraaien
       doorgeslagen gerenoveerd gerepareerd geverfd gewoond hangen hangt hergebruiken huren huurt
       ingebroken inschakelen inwonen inzamelen kraken kweken lekt logeren onderhouden opgewekt
@@ -269,7 +269,7 @@ const WORDS: Record<TopicId, Partial<Record<WordTypeId, string>>> = {
       voedselbank water webwinkel wijn wijnflessen wikkel winkel winkelketens`,
     verbs: `
       scant
-      bestellen aanbieden aanbiedt aangeboden afhalen afrekenen besteld bezorgen bezorgt drink drinken drinkt
+      bestellen bestelt pint aanbieden aanbiedt aangeboden afhalen afrekenen besteld bezorgen bezorgt drink drinken drinkt
       eet eten gedronken gegeten gekocht gekookt gesneden koken kook kookt koop koopt kopen kost
       kosten levert proeven ruil ruilt smaakt snijden terugbrengen terugbrengt teruggeeft teruggeven
       terugkrijgen verkocht verkoopt verkopen winkelen`,
@@ -372,7 +372,7 @@ const WORDS: Record<TopicId, Partial<Record<WordTypeId, string>>> = {
       leiden leidt meedoen negeert negeren nodigen omgaan omgegaan ontmoet ontmoeten overnachten
       respecteren speel speelden speelt spelen sporten trakteert trakteren trouwde trouwen trouwt
       uitgaan uitgenodigd uitnodigen vechten verzorgen verzorgt vieren viert voetballen wandel
-      wandelen zorgt zwem zwemmen`,
+      wandelen zorgt zwem zwemmen zwemt zingen`,
     adjectives: `
       persoonlijk nette
       slim
@@ -503,7 +503,7 @@ const WORDS: Record<TopicId, Partial<Record<WordTypeId, string>>> = {
       zeeheld zeeniveau zeevaarder zilvervloot zon zonlicht zuid-holland zuiderzee zwijger`,
     verbs: `
       bedekt belijden bevrijd emigreren gebombardeerd gegraven gelooft gestorven herdacht
-      onderduiken opgericht regenen regent sneeuwen vernietigde veroverde vochten waait`,
+      onderduiken opgericht regenen regent sneeuwt sneeuwen vernietigde veroverde vochten waait`,
     adjectives: `
       beroemde bewolkt christelijk dichtbevolkt duitse europees europese gouden hindoestaanse
       indiase internationaal katholieke koninklijk koud koude levensbeschouwelijke nationale

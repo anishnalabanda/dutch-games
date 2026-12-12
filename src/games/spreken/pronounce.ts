@@ -187,6 +187,11 @@ const OVERRIDES: Record<string, string> = {
   dinsdagavond: 'dins-dakh-aa-vont',
   tegen: 'tay-khuh',
   zeggen: 'zekh-uh',
+  // Spreken part 4
+  bestelt: 'buh-stelt',
+  douche: 'doosh',
+  yasmina: 'yas-mee-naa',
+  eieren: 'ai-uh-ruh',
 }
 
 const VOWELS = ['eeuw', 'ieuw', 'aai', 'ooi', 'oei', 'aa', 'ee', 'oo', 'uu', 'ie', 'oe', 'eu', 'ui', 'ij', 'ei', 'ou', 'au', 'a', 'e', 'i', 'o', 'u', 'y', 'é', 'è', 'ë', 'ï']

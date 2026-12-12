@@ -163,12 +163,12 @@ export const STRUCTURES: Record<StructureId, AnswerStructure> = {
     ],
   },
   verhaal: {
-    kind: 'Three pictures: tell the story',
-    tip: 'One sentence per picture, in order. After Eerst, Dan and Daarna: the verb first, then the person.',
+    kind: '"Vertel wat … doet" (three pictures)',
+    tip: 'Spot it: three pictures and "Vertel iets over alle plaatjes". One short sentence per picture, in order. After Eerst, Daarna and Tot slot the verb comes first, then the person.',
     steps: [
-      { role: 'Picture 1', frame: 'Eerst staat de man op. / Eerst gaat de vrouw …', short: 'Eerst …', words: 'eerst, staat op, gaat' },
-      { role: 'Picture 2', frame: 'Dan ontbijt hij. / Dan koopt ze …', short: 'Dan …', words: 'dan, koopt, eet' },
-      { role: 'Picture 3', frame: 'Daarna gaat hij … / Daarna betaalt ze …', short: 'Daarna …', words: 'daarna, betaalt, gaat naar huis' },
+      { role: 'Picture 1', frame: 'Eerst staat Sam op. / Eerst koopt Anna eieren.', short: 'Eerst …', words: 'eerst, gaat, koopt, staat op' },
+      { role: 'Picture 2', frame: 'Daarna ontbijt hij. / Daarna bakt ze een taart.', short: 'Daarna …', words: 'daarna, pakt, eet, kookt' },
+      { role: 'Picture 3', frame: 'Tot slot gaat hij naar huis. / Tot slot eet ze de taart.', short: 'Tot slot …', words: 'tot slot, betaalt, gaat naar huis' },
     ],
   },
   nood: {

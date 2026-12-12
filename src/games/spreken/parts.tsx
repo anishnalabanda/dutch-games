@@ -369,7 +369,7 @@ export function PatternSidebar({
   return (
     <details className="sp-side-fold">
       <summary>
-        All {structures.length} patterns for {title}
+        {structures.length === 1 ? 'The pattern' : `All ${structures.length} patterns`} for {title}
       </summary>
       {list}
     </details>
