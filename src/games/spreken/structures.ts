@@ -11,6 +11,9 @@ export type StructureId =
   | 'ookvraag'
   | 'waarom'
   | 'beschrijf'
+  | 'fotowaarom'
+  | 'fotodaarna'
+  | 'fotoik'
   | 'zeggen'
   | 'reageren'
   | 'kiezen'
@@ -82,30 +85,60 @@ export const STRUCTURES: Record<StructureId, AnswerStructure> = {
       { role: 'Add one thing, with ook', frame: 'Ik vind het ook goedkoop. / Ik heb ook een fiets.', short: 'Ik … ook …', words: 'ook, vind, gezond, lekker' },
     ],
   },
+  // Part 2, one picture. The first four describe the picture and share their
+  // first two steps (Ik zie … / Hij …); the "Vertel ook" part picks the third.
   beschrijf: {
-    kind: '"What do you see?" (one picture)',
-    tip: 'Say who you see and where, then what they do, then one more thing about the picture.',
+    kind: '"Wat ziet u?" or "Noem twee dingen" (one picture)',
+    tip: 'Spot it: Wat ziet u, or Noem … dingen. Who and where, what they do, then name the things with Ik zie ook.',
     steps: [
-      { role: 'Who and where', frame: 'Ik zie een man in de winkel. / Ik zie een station.', short: 'Ik zie …', words: 'een man, een vrouw, in de winkel, in het park' },
-      { role: 'What happens', frame: 'Hij koopt brood. / Ze eten samen. / Er zijn veel mensen.', short: 'Hij … / Ze … / Er …', words: 'koopt, loopt, eet, er zijn' },
-      { role: 'One more thing', frame: 'Het is druk. / Het is mooi weer.', short: 'Het is …', words: 'druk, rustig, mooi weer' },
+      { role: 'Who and where', frame: 'Ik zie een man in de winkel. / Ik zie een markt.', short: 'Ik zie …', words: 'een man, een vrouw, in de winkel, op straat, thuis' },
+      { role: 'What happens', frame: 'Hij koopt brood. / Ze doet de was. / Er zijn veel mensen.', short: 'Hij … / Ze … / De … / Het … / Er …', words: 'koopt, wacht, werkt, eet, er zijn, er is' },
+      { role: 'Name the things you see', frame: 'Ik zie ook een tafel en een stoel.', short: 'Ik zie ook …', words: 'ook, een tafel, een tas, een boom, en' },
+    ],
+  },
+  fotowaarom: {
+    kind: '"Vertel ook waarom" or "hoe voelt …" (one picture)',
+    tip: 'Spot it: Vertel ook waarom, or how someone feels. Ik zie …, what they do, then the reason with want.',
+    steps: [
+      { role: 'Who and where', frame: 'Ik zie een man bij de huisarts.', short: 'Ik zie …', words: 'een man, een vrouw, bij de dokter, op straat' },
+      { role: 'What happens', frame: 'Hij praat met de dokter. / Ze wacht op de trein.', short: 'Hij … / Ze … / De … / Het … / Er …', words: 'praat, wacht, loopt, draagt, rent' },
+      { role: 'The reason or the feeling, with want', frame: 'Hij heeft een paraplu, want het regent. / Ze is blij, want het is feest.', short: '…, want …', words: 'want, blij, moe, bang, ziek, het regent' },
+    ],
+  },
+  fotodaarna: {
+    kind: '"Wat kan … doen?" or "daarna" (one picture)',
+    tip: 'Spot it: kan doen, nu doen or daarna. Ik zie …, what happens, then what comes next with kan or Daarna.',
+    steps: [
+      { role: 'Who and where', frame: 'Ik zie een man bij de fietsenmaker.', short: 'Ik zie …', words: 'een man, een vrouw, op het station, thuis' },
+      { role: 'What happens', frame: 'De fiets is kapot. / Het regent hard.', short: 'Hij … / Ze … / De … / Het … / Er …', words: 'is kapot, werkt niet, wacht, zoekt' },
+      { role: 'What comes next', frame: 'Hij kan de bus nemen. / Daarna gaat ze naar huis.', short: 'Hij kan … / Ze kan … / Daarna …', words: 'kan, daarna, bellen, wachten, gaan, nemen' },
+    ],
+  },
+  fotoik: {
+    kind: '"Wat vindt u …?" or "Wanneer doet u dat?" (one picture, about you)',
+    tip: 'Spot it: the Vertel ook part asks about u (wat vindt u, hoe vaak, waar, wanneer). Two sentences about the picture, then one about yourself with Ik.',
+    steps: [
+      { role: 'Who and where', frame: 'Ik zie een vrouw in de keuken.', short: 'Ik zie …', words: 'een man, een vrouw, in de keuken, in het park' },
+      { role: 'What happens', frame: 'Ze kookt groente in een pan.', short: 'Hij … / Ze … / De … / Het … / Er …', words: 'kookt, leest, werkt, fietst, belt' },
+      { role: 'Answer the Vertel ook part about you', frame: 'Ik vind koken leuk, want vers eten is lekker. / Ik maak op zaterdag schoon.', short: 'Ik … [Vertel ook]', words: 'vind, handig, leuk, op zaterdag, elke week' },
     ],
   },
   zeggen: {
-    kind: '"What do you say?" (one picture)',
-    tip: 'Talk to the person in the picture, not about them, and say u. Goedendag fits any time of day.',
+    kind: '"Wat zegt u?" or "Wat vraagt u?" (one picture)',
+    tip: 'Spot it: Wat zegt u, Wat vraagt u. Talk to the person, not about them, and say u. Greet, say what you want, end with a polite question.',
     steps: [
       { role: 'Start politely', frame: 'Goedendag. / Pardon. / Sorry.', short: 'Goedendag / Pardon / Sorry.', words: 'goedendag, pardon, sorry' },
-      { role: 'Say what you want or what happened', frame: 'Ik wil graag een brood. / Ik zoek het station. / Ik ben te laat.', short: 'Ik …', words: 'wil graag, zoek, ben te laat' },
-      { role: 'Ask, or add one thing', frame: 'Kunt u mij helpen? / Hoeveel kost dat? / Ik had vertraging.', short: 'Kunt u …? / Hoeveel …? / Ik …', words: 'kunt u, hoeveel kost, helpen' },
+      { role: 'Say what you want or what happened', frame: 'Ik wil graag een brood. / Ik zoek het station. / Ik ben te laat, want …', short: 'Ik …', words: 'wil graag, zoek, heb, ben te laat, bel over' },
+      { role: 'Ask a polite question', frame: 'Kunt u mij helpen? / Mag ik met de pin betalen? / Hoeveel kost dat?', short: 'Kunt u …? / Mag ik …? / Hoeveel …?', words: 'kunt u, mag ik, hoeveel kost, helpen, betalen' },
     ],
   },
   reageren: {
-    kind: '"What do you do?" (one picture)',
-    tip: 'Say what you do, with Ik, then what happens next.',
+    kind: '"Wat doet u?" (one picture)',
+    tip: 'Spot it: Wat doet u, or Wat gaat u doen. What you do with Ik, why with want, then Daarna with the verb straight after it.',
     steps: [
-      { role: 'What you do', frame: 'Ik blijf thuis. / Ik bel de huisbaas.', short: 'Ik …', words: 'blijf thuis, bel, ga' },
-      { role: 'What comes next', frame: 'Ik kijk een film. / Hij heeft een sleutel.', short: 'Ik … / Hij …', words: 'kijk, heeft, komt' },
+      { role: 'What you do', frame: 'Ik bel de huisbaas. / Ik neem een paraplu mee.', short: 'Ik …', words: 'bel, neem, breng, help, blijf' },
+      { role: 'Why, with want', frame: 'Dat is handig, want hij heeft een sleutel.', short: '…, want …', words: 'want, handig, slim, belangrijk, aardig' },
+      { role: 'What you do next', frame: 'Daarna wacht ik bij de deur. / Daarna ga ik naar huis.', short: 'Daarna …', words: 'daarna, wacht ik, ga ik, bel ik' },
     ],
   },
   kiezen: {

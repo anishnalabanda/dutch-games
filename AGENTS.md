@@ -644,13 +644,24 @@ all three in order. Content never goes beyond A2: `npm run check:content` reject
 than 3 sentences, or a sentence over 14 words in either game's data.
 
 **Learn, then test, on one question bank.** `spreken/questions.ts` holds every exam-style
-question (179: 147 video, 14 one picture, 10 two pictures, 8 three pictures). 97 of the video ones have a second part, **Vertel ook …**, as nearly every exam question does (46 of 48 tasks in the three DUO oefenexamens ask for two things, per a published analysis); 25 of them open with a scene the speaker sets, each with its emoji
+question (251: 147 video, 86 one picture, 10 two pictures, 8 three pictures). 97 of the video ones have a second part, **Vertel ook …**, as nearly every exam question does (46 of 48 tasks in the three DUO oefenexamens ask for two things, per a published analysis); 25 of them open with a scene the speaker sets, each with its emoji
 pictures and Dutch captions, an **answer structure** and a model answer. `spreken/structures.ts`
 defines the structures. The video part has only **five**, each told apart by the question itself
 (the owner's choice, December 2026: fourteen were too many to keep apart): `nu` (one question about
 now), `verleden` (the past), `toekomst` (the future), `ookvraag` (a question with Vertel ook wat /
-wanneer / waar / met wie / hoe) and `waarom` (waarom, or Vertel ook waarom). The picture parts have
-`beschrijf`, `zeggen`, `reageren`, `kiezen`, `verhaal`, and Noodzinnen `nood`. Each has an English name, one tip, and 2 or 3 steps, each an English role and a Dutch frame.
+wanneer / waar / met wie / hoe) and `waarom` (waarom, or Vertel ook waarom). **Part 2 (one
+picture)** has six, also told apart by the question (December 2026). Its questions follow the
+practice sites' shape (inburgering.org, inburgeringprep.com, inburgeringscursus.nl; unofficial, as
+DUO publishes only the interactive oefenexamens): a scene line (`Dit is Noor. Ze doet de was.`),
+then what you see or what happens, then a **Vertel ook** part. Four describe the picture and share
+their first two steps, `Ik zie …` then `Hij / Ze / De / Het / Er …`; the Vertel ook part picks the
+third: `beschrijf` (Wat ziet u, Noem twee dingen: `Ik zie ook …`), `fotowaarom` (waarom, or how
+someone feels: `…, want …`), `fotodaarna` (wat kan … doen, daarna: `Hij kan … / Ze kan … /
+Daarna …`) and `fotoik` (about you: wat vindt u, hoe vaak, wanneer: `Ik … [Vertel ook]`). Two are
+role play: `zeggen` (Wat zegt u, Wat vraagt u: Goedendag / Pardon / Sorry, `Ik …`, then a polite
+`Kunt u …? / Mag ik …? / Hoeveel …?`) and `reageren` (Wat doet u: `Ik …`, `…, want …`,
+`Daarna …`); only one practice site mentions these two, so they weigh less. The other picture
+parts have `kiezen`, `verhaal`, and Noodzinnen `nood`. Each has an English name, one tip, and 2 or 3 steps, each an English role and a Dutch frame.
 Questions of the same kind share one, so the owner learns the shape of the answer, not one
 answer. Each step also has a `short` form, and `StructureCard` (`spreken/parts.tsx`) shows these first
 as one line, the whole answer's pattern (Start, Middle, End), then the numbered steps. Every

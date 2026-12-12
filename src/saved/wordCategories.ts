@@ -46,6 +46,7 @@ const WORDS: Record<TopicId, Partial<Record<WordTypeId, string>>> = {
   },
   home: {
     nouns: `
+      mand handdoek kast doos doosje spons vloer keukentafel
       pan
       aansluiting achterstandswijken adres afval afvalcontainer afvalkalender afvalstoffenheffing
       afvoer ammonia apparaat apparaten appartement bad badkamer balkon bed benedenwoning berging
@@ -74,6 +75,7 @@ const WORDS: Record<TopicId, Partial<Record<WordTypeId, string>>> = {
       woningbouwvereniging woningcorporatie woningen woningmarkt woningnood woningzoekende woongroep
       woonkamer woonkosten woonplaats woz-waarde zaakbelasting zolder zonnepanelen`,
     verbs: `
+      stofzuigt draai
       stofzuig
       aangelegd afgesloten beheert binnenlaten bouwen bouwt dekken dichtdoen dichtdraaien
       doorgeslagen gerenoveerd gerepareerd geverfd gewoond hangen hangt hergebruiken huren huurt
@@ -247,6 +249,7 @@ const WORDS: Record<TopicId, Partial<Record<WordTypeId, string>>> = {
   },
   shopping: {
     nouns: `
+      winkelwagen bananen ober kaars soep mes zelfscan zelfscannen maaltijd cola tassen pin ijs
       pakketjes
       pasta cadeaus aanbieding aankoop aardbeien abonnement abonnementen alcohol appel appels appeltaart avondeten
       bakker bakkerij beschuit bestelling bon bonen boodschappen boterham braderie brie brood buffet
@@ -261,6 +264,7 @@ const WORDS: Record<TopicId, Partial<Record<WordTypeId, string>>> = {
       terras thee tomaten totaal trui uitverkoop verkoop verkoper verpakking vlees voeding
       voedselbank water webwinkel wijn wijnflessen wikkel winkel winkelketens`,
     verbs: `
+      scant
       bestellen aanbieden aanbiedt aangeboden afhalen afrekenen besteld bezorgen bezorgt drink drinken drinkt
       eet eten gedronken gegeten gekocht gekookt gesneden koken kook kookt koop koopt kopen kost
       kosten levert proeven ruil ruilt smaakt snijden terugbrengen terugbrengt teruggeeft teruggeven
@@ -271,6 +275,7 @@ const WORDS: Record<TopicId, Partial<Record<WordTypeId, string>>> = {
   },
   travel: {
     nouns: `
+      tramhalte pad
       grachten
       poortje
       verhuiswagen fietsenmaker afslag afstand auto auto's autogordel automaat autorijden band bankjes benzine bocht bordje
@@ -337,6 +342,7 @@ const WORDS: Record<TopicId, Partial<Record<WordTypeId, string>>> = {
   },
   people: {
     nouns: `
+      loopband gewichten tennisbaan voetbalveld
       aanwezigen afkomst anderen baby baby's bal betrouwbaarheid bezoek bezoekers bijeenkomst
       bijnaam bioscoop broer broers bruiloft buurtfeest cadeau cadeautje café confrontaties
       contributie creativiteit cricket deelneming dierentuin directheid dochter dochters eenzaamheid
@@ -362,6 +368,7 @@ const WORDS: Record<TopicId, Partial<Record<WordTypeId, string>>> = {
       uitgaan uitgenodigd uitnodigen vechten verzorgen verzorgt vieren viert voetballen wandel
       wandelen zorgt zwem zwemmen`,
     adjectives: `
+      slim
       indiaas
       aangenaam aardig aardige actief alleenstaand alleenstaande bang bekend bekende beleefd bezorgd
       blij blije boos creatieve dappere dommer eenzaam eenzame eerlijk favoriete fijn gelukkig
@@ -391,6 +398,7 @@ const WORDS: Record<TopicId, Partial<Record<WordTypeId, string>>> = {
   },
   daily: {
     nouns: `
+      klok ballonnen gras postpunt postbode eigenaar
       stamppot
       biryani popcorn sjaal kou
       tennisclub broodje club
@@ -409,6 +417,7 @@ const WORDS: Record<TopicId, Partial<Record<WordTypeId, string>>> = {
       videoband vlam voorbeeld voornaam voorwerpen vorm vormen vuur waarde wensen winterjas zaal
       zalen zekerheid`,
     verbs: `
+      afgeven wijzen nodigt rent
       knippen
       bak wast
       tennissen lachen aantrekt let scheidt scheid zag

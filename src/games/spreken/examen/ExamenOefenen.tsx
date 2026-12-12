@@ -39,7 +39,10 @@ const PANEL_COPY: ClaudePanelCopy = {
 /** The golden rules that apply to this part, for Claude: the general ones plus its own. */
 const PART_RULES: Record<QuestionType, string[]> = {
   video: ['Answer about your own life, in the first sentence.'],
-  een: ['Describe the picture, or say what you would say or do in it. Use u to a stranger, shop assistant, official or boss.'],
+  een: [
+    'Describe the picture, or say what you would say or do in it. Use u to a stranger, shop assistant, official or boss.',
+    'Most questions ask two things: what you see, then a "Vertel ook" part (why, what comes next, or about yourself). Both must be answered.',
+  ],
   twee: [GOLDEN_RULES[5], 'Give a reason, with want or in a second short sentence.'],
   drie: [GOLDEN_RULES[6], GOLDEN_RULES[4]],
 }

@@ -15,7 +15,7 @@ export const QUESTION_TYPES: QuestionType[] = ['video', 'een', 'twee', 'drie']
 
 export const TYPE_INFO: Record<QuestionType, TypeInfo> = {
   video: { label: 'Video', about: 'Part 1: someone asks about your own life. Answer in 2 or 3 short sentences.' },
-  een: { label: 'Eén plaatje', about: 'Part 2: one picture. Describe it, or say what you would say or do.' },
+  een: { label: 'Eén plaatje', about: 'Part 2: one picture. Say what you see and answer the Vertel ook part, or say what you would say or do.' },
   twee: { label: 'Twee plaatjes', about: 'Part 3: two pictures. Choose one and give a reason.' },
   drie: { label: 'Drie plaatjes', about: 'Part 4: three pictures. Tell them in order as a short story.' },
 }
@@ -39,9 +39,9 @@ export const SELF_CHECK: Record<QuestionType, string[]> = {
     'Past question: I used heb/ben + the participle at the end.',
   ],
   een: [
-    'I said what I see, or what I would say or do, in the first sentence.',
-    'To a stranger or shop assistant I said u, not je.',
-    'I used 2 or 3 short sentences.',
+    'I said what I see (Ik zie …), or what I would say or do, in the first sentence.',
+    'I answered the Vertel ook part too: the reason with want, what comes next, or about me.',
+    'Talking to someone in the picture, I said u and ended with a polite question.',
   ],
   twee: [
     'I clearly chose one: "Ik kies …".',

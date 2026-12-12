@@ -385,6 +385,18 @@ zwembad: zwem = swim + bad = bath
 zwemles: zwem = swimming + les = lesson
 zwemvereniging: zwem = swimming + vereniging = club
 voetbal: voet = foot + bal = ball
+winkelwagen: winkel = shop + wagen = cart
+handdoek: hand = hand + doek = cloth
+postpunt: post = post + punt = point
+loopband: loop = walk + band = belt
+tennisbaan: tennis = tennis + baan = court
+tramhalte: tram = tram + halte = stop
+zelfscan: zelf = self + scan = scan
+zelfscannen: zelf = self + scannen = scan
+postbode: post = post + bode = messenger
+voetbalveld: voetbal = football + veld = field
+maaltijd: maal = meal + tijd = time
+keukentafel: keuken = kitchen + tafel = table
 voetballen: voet = foot + ballen = play ball
 voetbalvereniging: voetbal = football + vereniging = club
 tennisvereniging: tennis = tennis + vereniging = club
