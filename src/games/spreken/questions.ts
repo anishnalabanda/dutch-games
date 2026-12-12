@@ -124,7 +124,7 @@ export const questions: ExamQuestion[] = [
   v('v-reisliefst', 'waarom', 'Hoe reist u het liefst? Vertel ook waarom.', 'Ik reis het liefst met de trein. Dat is fijn, want ik kan dan lezen. Ik vind de trein ook snel.'),
   v('v-seizoen', 'waarom', 'Welk seizoen vindt u het leukst? Vertel ook waarom.', 'Ik vind de zomer het leukst. Dat is fijn, want het is dan warm. Ik speel dan ook buiten tennis.'),
   v('v-eigeneten', 'waarom', 'Kookt u vaak eten uit uw eigen land? Vertel ook waarom.', 'Ja, ik kook vaak Indiaas eten. Dat is lekker, want het is pittig. Ik kook ook graag pasta.'),
-  v('v-marktofsuper', 'waarom', 'Doet u boodschappen op de markt of in de supermarkt? Vertel ook waarom.', 'Ik doe boodschappen in de supermarkt. Dat is makkelijk, want hij is elke dag open. Ik ga ook soms naar de markt.'),
+  v('v-marktofsuper', 'waarom', 'Doet u boodschappen op de markt of in de supermarkt? Vertel ook waarom.', 'Ik doe boodschappen in de supermarkt. Dat is makkelijk, want hij is elke dag open. Ik koop ook groente en fruit op de markt.'),
   v('v-lievelingseten', 'waarom', 'Wat is uw lievelingseten? Vertel ook waarom.', 'Ik eet het liefst biryani. Dat is lekker, want het is pittig. Ik kook het ook zelf.'),
   v('v-nlleuk', 'waarom', 'Wat vindt u leuk aan Nederland? Vertel ook waarom.', 'Ik vind fietsen in Nederland leuk. Dat is fijn, want alles is dichtbij. Ik vind het ook gezond.'),
   v('v-nlmoeilijk', 'waarom', 'Wat vindt u moeilijk in Nederland? Vertel ook waarom.', 'Ik vind het weer moeilijk. Dat is lastig, want het regent vaak. Ik vind het ook vaak koud.'),
