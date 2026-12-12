@@ -222,8 +222,8 @@ export function MicButton({ mic, onStart, label = 'Say it' }: { mic: SpeechInput
 }
 
 /**
- * The exam's parts as numbered tabs, in order. A part still locked says which
- * one to finish first. Used by both Spreken games with `useParts`.
+ * The exam's parts as numbered tabs, in order. A part still locked says how
+ * many of the part before it to do first. Used by both Spreken games with `useParts`.
  */
 export function PartTabs<S extends string>({
   parts,
@@ -251,7 +251,7 @@ export function PartTabs<S extends string>({
             key={part}
             type="button"
             lang="nl"
-            title={open ? about[part] : `Finish ${label[parts.sections[i - 1]]} first`}
+            title={open ? about[part] : `Do ${parts.needed(parts.sections[i - 1])} of ${label[parts.sections[i - 1]]} first`}
             className={`g-chip ${active && parts.section === part ? 'g-chip-selected' : ''}`}
             aria-pressed={active && parts.section === part}
             disabled={!open}

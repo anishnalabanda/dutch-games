@@ -4,9 +4,12 @@ import { useDrill, type Drill } from '../useDrill'
 /**
  * Both Spreken games go through the exam one part at a time, in order: Video,
  * then one picture, two pictures, three pictures. A part opens once every part
- * before it is finished, and the game opens on the first part not finished.
- * The drill still saves mastery against every item; only the queue is one part.
+ * before it has UNLOCK_AFTER questions done (or all of them, if it has fewer),
+ * and the game opens on the first part not finished. The drill still saves
+ * mastery against every item; only the queue is one part.
  */
+export const UNLOCK_AFTER = 50
+
 export interface Parts<T, S extends string> {
   drill: Drill<T>
   /** The part being practised; null until the save has loaded. */
@@ -17,6 +20,8 @@ export interface Parts<T, S extends string> {
   open: (section: S) => boolean
   /** "3/33": mastered of the part's items. */
   count: (section: S) => string
+  /** How many of this part must be done to open the next one. */
+  needed: (section: S) => number
   /** The part after the current one, if any. */
   next: S | undefined
 }
@@ -40,9 +45,11 @@ export function useParts<T extends { id: string }, S extends string>(
 
   const mastered = new Set(drill.state.mastered)
   const partOf = (s: S) => bySection.get(s) ?? []
-  const finished = (s: S) => partOf(s).every((item) => mastered.has(item.id))
-  const open = (s: S) => sections.slice(0, sections.indexOf(s)).every(finished)
-  const count = (s: S) => `${partOf(s).filter((item) => mastered.has(item.id)).length}/${partOf(s).length}`
+  const done = (s: S) => partOf(s).filter((item) => mastered.has(item.id)).length
+  const finished = (s: S) => done(s) === partOf(s).length
+  const needed = (s: S) => Math.min(UNLOCK_AFTER, partOf(s).length)
+  const open = (s: S) => sections.slice(0, sections.indexOf(s)).every((before) => done(before) >= needed(before))
+  const count = (s: S) => `${done(s)}/${partOf(s).length}`
   const firstOpen = sections.find((s) => !finished(s)) ?? sections[0]
 
   useEffect(() => {
@@ -57,6 +64,7 @@ export function useParts<T extends { id: string }, S extends string>(
     finished,
     open,
     count,
+    needed,
     next: section ? sections[sections.indexOf(section) + 1] : undefined,
   }
 }

@@ -721,7 +721,9 @@ there, not moved.
 
 **One part at a time** (the owner's choice, December 2026). Both games go through the exam
 in order and never mix parts: `useParts` (`spreken/useParts.ts`) opens on the first part not
-finished, and a part unlocks only when every part before it is finished; `PartTabs`
+finished, and a part unlocks once every part before it has 50 questions done, or all of them
+when it has fewer (`UNLOCK_AFTER`; the owner's choice, December 2026, so part 2 opens long
+before all 147 video questions are done); `PartTabs`
 (`spreken/parts.tsx`) shows them numbered, a locked one with a lock. Questions within a part
 are still shuffled. The queue is one part, passed to `useDrill` as its optional `pool` (third
 argument), so mastery is still saved against every item and nothing outside the part is lost.
