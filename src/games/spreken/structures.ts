@@ -101,9 +101,9 @@ export const STRUCTURES: Record<StructureId, AnswerStructure> = {
     kind: '"Vertel ook waarom" or "hoe voelt …" (one picture)',
     tip: 'Spot it: Vertel ook waarom, or how someone feels. Ik zie …, what they do, then the reason with want.',
     steps: [
-      { role: 'Who and where', frame: 'Ik zie een man bij de huisarts.', short: 'Ik zie …', words: 'een man, een vrouw, bij de dokter, op straat' },
-      { role: 'What happens', frame: 'Hij praat met de dokter. / Ze wacht op de trein.', short: 'Hij … / Ze … / De … / Het … / Er …', words: 'praat, wacht, loopt, draagt, rent' },
-      { role: 'The reason or the feeling, with want', frame: 'Hij heeft een paraplu, want het regent. / Ze is blij, want het is feest.', short: '…, want …', words: 'want, blij, moe, bang, ziek, het regent' },
+      { role: 'Who and where', frame: 'Ik zie een man bij de dokter.', short: 'Ik zie …', words: 'een man, een vrouw, bij de dokter, op straat' },
+      { role: 'What happens', frame: 'Hij praat met de dokter. / Ze wacht.', short: 'Hij … / Ze … / De … / Het … / Er …', words: 'praat, wacht, loopt, draagt, rent' },
+      { role: 'The reason or the feeling, with want', frame: 'Hij is daar, want hij is ziek. / Ze is blij, want het is feest.', short: '…, want …', words: 'want, blij, moe, bang, ziek, het regent' },
     ],
   },
   fotodaarna: {
@@ -121,7 +121,7 @@ export const STRUCTURES: Record<StructureId, AnswerStructure> = {
     steps: [
       { role: 'Who and where', frame: 'Ik zie een vrouw in de keuken.', short: 'Ik zie …', words: 'een man, een vrouw, in de keuken, in het park' },
       { role: 'What happens', frame: 'Ze kookt groente in een pan.', short: 'Hij … / Ze … / De … / Het … / Er …', words: 'kookt, leest, werkt, fietst, belt' },
-      { role: 'Answer the Vertel ook part about you', frame: 'Ik vind koken leuk, want vers eten is lekker. / Ik maak op zaterdag schoon.', short: 'Ik … [Vertel ook]', words: 'vind, handig, leuk, op zaterdag, elke week' },
+      { role: 'Answer the Vertel ook part about you', frame: 'Ik vind koken leuk. / Ik maak op zaterdag schoon.', short: 'Ik … [Vertel ook]', words: 'vind, handig, leuk, op zaterdag, elke week' },
     ],
   },
   zeggen: {
@@ -129,17 +129,17 @@ export const STRUCTURES: Record<StructureId, AnswerStructure> = {
     tip: 'Spot it: Wat zegt u, Wat vraagt u. Talk to the person, not about them, and say u. Greet, say what you want, end with a polite question.',
     steps: [
       { role: 'Start politely', frame: 'Goedendag. / Pardon. / Sorry.', short: 'Goedendag / Pardon / Sorry.', words: 'goedendag, pardon, sorry' },
-      { role: 'Say what you want or what happened', frame: 'Ik wil graag een brood. / Ik zoek het station. / Ik ben te laat, want …', short: 'Ik …', words: 'wil graag, zoek, heb, ben te laat, bel over' },
-      { role: 'Ask a polite question', frame: 'Kunt u mij helpen? / Mag ik met de pin betalen? / Hoeveel kost dat?', short: 'Kunt u …? / Mag ik …? / Hoeveel …?', words: 'kunt u, mag ik, hoeveel kost, helpen, betalen' },
+      { role: 'Say what you want or what happened', frame: 'Ik wil graag een brood. / Ik zoek het station. / Ik ben te laat.', short: 'Ik …', words: 'wil graag, zoek, heb, ben te laat, bel over' },
+      { role: 'Ask a polite question', frame: 'Kunt u mij helpen? / Mag ik pinnen? / Hoeveel kost dat?', short: 'Kunt u …? / Mag ik …? / Hoeveel …?', words: 'kunt u, mag ik, hoeveel kost, helpen, betalen' },
     ],
   },
   reageren: {
     kind: '"Wat doet u?" (one picture)',
     tip: 'Spot it: Wat doet u, or Wat gaat u doen. What you do with Ik, why with want, then Daarna with the verb straight after it.',
     steps: [
-      { role: 'What you do', frame: 'Ik bel de huisbaas. / Ik neem een paraplu mee.', short: 'Ik …', words: 'bel, neem, breng, help, blijf' },
+      { role: 'What you do', frame: 'Ik bel de huisbaas. / Ik help het kind.', short: 'Ik …', words: 'bel, neem, breng, help, blijf' },
       { role: 'Why, with want', frame: 'Dat is handig, want hij heeft een sleutel.', short: '…, want …', words: 'want, handig, slim, belangrijk, aardig' },
-      { role: 'What you do next', frame: 'Daarna wacht ik bij de deur. / Daarna ga ik naar huis.', short: 'Daarna …', words: 'daarna, wacht ik, ga ik, bel ik' },
+      { role: 'What you do next', frame: 'Daarna wacht ik. / Daarna ga ik naar huis.', short: 'Daarna …', words: 'daarna, wacht ik, ga ik, bel ik' },
     ],
   },
   // Part 3, two pictures: always a choice. Both start with Ik kies …; the
@@ -149,8 +149,8 @@ export const STRUCTURES: Record<StructureId, AnswerStructure> = {
     tip: 'Spot it: two pictures, liever, fijner or Welke … kiest u, and Vertel ook waarom. Choose one, only one, in sentence 1. Then the reason with want. End with one more thing, or why not the other.',
     steps: [
       { role: 'Choose one', frame: 'Ik kies de trein. / Ik kies het boek.', short: 'Ik kies …', words: 'kies, de trein, het boek, thuis' },
-      { role: 'The reason, with want', frame: 'Dat is makkelijk, want het is dichtbij. / Dat is gezond, want ik beweeg dan.', short: 'Dat is …, want …', words: 'want, makkelijk, fijn, gezond, goedkoop, snel' },
-      { role: 'One more thing, or why not the other', frame: 'Ik lees ook graag in de trein. / De auto is te duur.', short: 'Ik … ook … / … is te …', words: 'ook, te duur, te druk, te koud, te saai' },
+      { role: 'The reason, with want', frame: 'Dat is fijn, want het is snel. / Dat is gezond, want ik beweeg veel.', short: 'Dat is …, want …', words: 'want, makkelijk, fijn, gezond, goedkoop, snel' },
+      { role: 'One more thing, or why not the other', frame: 'Ik lees ook in de trein. / Een dorp is te rustig.', short: 'Ik … ook … / … is te …', words: 'ook, te duur, te druk, te koud, te saai' },
     ],
   },
   kiezenook: {
