@@ -85,6 +85,7 @@ const WORDS: Record<TopicId, Partial<Record<WordTypeId, string>>> = {
       verbruikt verhuis verhuisd verhuist verhuizen verhuurt verwarmt verwerken vestigen weggooien
       wonen woon woonde woonden woont`,
     adjectives: `
+      comfortabel
       aangrenzend anti-kraak begane bovenste duurzaam duurzame elektrische energiezuinig fossiele
       glazen huishoudelijk huishoudelijke kale knus lawaaierig onroerende ruim schoon vies
       vrijstaand`,
@@ -127,6 +128,7 @@ const WORDS: Record<TopicId, Partial<Record<WordTypeId, string>>> = {
       werkoverleg werktijden werkvloer werkzaamheden werkzoekenden wia winst winstverwachting ww
       ww-uitkering zaken zelfstandigen zuinigheid zzp'er`,
     verbs: `
+      doorwerken
       aannemen aansturen aflossen afsluit besparen besteedt betaal betaald betaalt betalen bijwerken
       blokkeren gefinancierd geleend gespaard gewerkt ingehouden innen invallen leent ontslaan
       ontslagen oplevert overnemen overwerken overwerkt pinnen presteren rondkomt solliciteert
@@ -228,6 +230,7 @@ const WORDS: Record<TopicId, Partial<Record<WordTypeId, string>>> = {
       toetsen uitleg verhaal verzoek voicemail voorstel vraag waarheid wachtwoord website werkwoord
       werkwoorden wijkkrant woord woorden zin zinnen`,
     verbs: `
+      bedanken
       aandragen aangeeft adviseert antwoorden antwoordt beantwoord bedank bedoel bedoelt begrijp
       begrijpen begrijpt bekritiseren bel bellen belt beschreven beschrijf beschrijft bespreken
       besproken betekenen betekent bevestig bevestigen communiceren doorgegeven doorgeven
@@ -249,6 +252,7 @@ const WORDS: Record<TopicId, Partial<Record<WordTypeId, string>>> = {
   },
   shopping: {
     nouns: `
+      yoghurt chocolade sportschoenen regenjas
       winkelwagen bananen ober kaars soep mes zelfscan zelfscannen maaltijd cola tassen pin ijs
       pakketjes
       pasta cadeaus aanbieding aankoop aardbeien abonnement abonnementen alcohol appel appels appeltaart avondeten
@@ -342,6 +346,7 @@ const WORDS: Record<TopicId, Partial<Record<WordTypeId, string>>> = {
   },
   people: {
     nouns: `
+      wandeling
       loopband gewichten tennisbaan voetbalveld
       aanwezigen afkomst anderen baby baby's bal betrouwbaarheid bezoek bezoekers bijeenkomst
       bijnaam bioscoop broer broers bruiloft buurtfeest cadeau cadeautje café confrontaties
@@ -360,6 +365,7 @@ const WORDS: Record<TopicId, Partial<Record<WordTypeId, string>>> = {
       vriendin vrijwilligers vrouw vrouwen zelfredzaamheid zelfreflectie zoenen zoon zus zwembad
       zwemles zwemvereniging`,
     verbs: `
+      hou
       bezoeken aangemoedigd begroeten bemoeit beoefenen bevalt bezocht condoleren dansen deelnemen feliciteer
       feliciteren geboren geholpen gespeeld gewaardeerd gezongen gezwommen hardlopen help helpen
       helpt hopen houd houden houdt huilt ken kende kennen kennismaken kent langskomen langskomt
@@ -368,6 +374,7 @@ const WORDS: Record<TopicId, Partial<Record<WordTypeId, string>>> = {
       uitgaan uitgenodigd uitnodigen vechten verzorgen verzorgt vieren viert voetballen wandel
       wandelen zorgt zwem zwemmen`,
     adjectives: `
+      persoonlijk nette
       slim
       indiaas
       aangenaam aardig aardige actief alleenstaand alleenstaande bang bekend bekende beleefd bezorgd
@@ -387,6 +394,7 @@ const WORDS: Record<TopicId, Partial<Record<WordTypeId, string>>> = {
       arm been benen bewegen buik gebit geluid gewicht hand handen honger hoofd huid keel kies knie
       kop maag ogen oren rug slaap slaapje slapengaan spier tukje voet wang`,
     verbs: `
+      beweeg
       aankijken breekt breken duwen gegroeid gehoord gelegen gelopen geslapen gestaan gewogen
       gezeten gezien groeit hoor hoort horen kijk kijken kijkt liggen ligt loop loopt lopen luistert
       opgestaan opsta opstaan raakt ruikt slaapt slapen sliep sta staan staat vallen voel voelen
@@ -398,6 +406,7 @@ const WORDS: Record<TopicId, Partial<Record<WordTypeId, string>>> = {
   },
   daily: {
     nouns: `
+      koptelefoon concert
       klok ballonnen gras postpunt postbode eigenaar
       stamppot
       biryani popcorn sjaal kou
@@ -446,6 +455,7 @@ const WORDS: Record<TopicId, Partial<Record<WordTypeId, string>>> = {
       voeren vond voorkomt vul vullen vult waren was weet weten wijzigen wil wilde willen wilt
       wisselen word worden wordt zal zat zet zetten zijn zoek zoeken zoekt zullen`,
     adjectives: `
+      warme
       leukst fijnst leuker dikke
       pittig handig
       saai sterk fijner aangepaste aanvullende aanwezig afhankelijk afwezig algemeen algemene apart aparte automatisch

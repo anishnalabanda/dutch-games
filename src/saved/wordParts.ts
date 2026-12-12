@@ -397,6 +397,10 @@ postbode: post = post + bode = messenger
 voetbalveld: voetbal = football + veld = field
 maaltijd: maal = meal + tijd = time
 keukentafel: keuken = kitchen + tafel = table
+sportschoenen: sport = sport + schoenen = shoes
+koptelefoon: kop = head + telefoon = phone
+regenjas: regen = rain + jas = coat
+doorwerken: door = through + werken = work
 voetballen: voet = foot + ballen = play ball
 voetbalvereniging: voetbal = football + vereniging = club
 tennisvereniging: tennis = tennis + vereniging = club

@@ -644,7 +644,7 @@ all three in order. Content never goes beyond A2: `npm run check:content` reject
 than 3 sentences, or a sentence over 14 words in either game's data.
 
 **Learn, then test, on one question bank.** `spreken/questions.ts` holds every exam-style
-question (251: 147 video, 86 one picture, 10 two pictures, 8 three pictures). 97 of the video ones have a second part, **Vertel ook …**, as nearly every exam question does (46 of 48 tasks in the three DUO oefenexamens ask for two things, per a published analysis); 25 of them open with a scene the speaker sets, each with its emoji
+question (291: 147 video, 86 one picture, 50 two pictures, 8 three pictures). 97 of the video ones have a second part, **Vertel ook …**, as nearly every exam question does (46 of 48 tasks in the three DUO oefenexamens ask for two things, per a published analysis); 25 of them open with a scene the speaker sets, each with its emoji
 pictures and Dutch captions, an **answer structure** and a model answer. `spreken/structures.ts`
 defines the structures. The video part has only **five**, each told apart by the question itself
 (the owner's choice, December 2026: fourteen were too many to keep apart): `nu` (one question about
@@ -660,8 +660,12 @@ someone feels: `…, want …`), `fotodaarna` (wat kan … doen, daarna: `Hij ka
 Daarna …`) and `fotoik` (about you: wat vindt u, hoe vaak, wanneer: `Ik … [Vertel ook]`). Two are
 role play: `zeggen` (Wat zegt u, Wat vraagt u: Goedendag / Pardon / Sorry, `Ik …`, then a polite
 `Kunt u …? / Mag ik …? / Hoeveel …?`) and `reageren` (Wat doet u: `Ik …`, `…, want …`,
-`Daarna …`); only one practice site mentions these two, so they weigh less. The other picture
-parts have `kiezen`, `verhaal`, and Noodzinnen `nood`. Each has an English name, one tip, and 2 or 3 steps, each an English role and a Dutch frame.
+`Daarna …`); only one practice site mentions these two, so they weigh less. **Part 3 (two
+pictures)** is always a choice on every source read (the same sites; no compare-the-pictures task
+found), so it has two patterns, both starting `Ik kies …`: `kiezen` (liever, fijner, Welke … kiest
+u, with Vertel ook waarom: `Dat is …, want …`, then `Ik … ook …` or `… is te …` about the other
+picture) and `kiezenook` (Vertel ook wanneer / waar / met wie / hoe vaak: `Ik … [Vertel ook]`,
+then still a reason, `Dat is …, want …`). Part 4 has `verhaal`, and Noodzinnen `nood`. Each has an English name, one tip, and 2 or 3 steps, each an English role and a Dutch frame.
 Questions of the same kind share one, so the owner learns the shape of the answer, not one
 answer. Each step also has a `short` form, and `StructureCard` (`spreken/parts.tsx`) shows these first
 as one line, the whole answer's pattern (Start, Middle, End), then the numbered steps. Every

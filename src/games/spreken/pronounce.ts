@@ -174,6 +174,17 @@ const OVERRIDES: Record<string, string> = {
   eigenaar: 'ai-khuh-naar',
   tramhalte: 'trem-hal-tuh',
   ophalen: 'op-haa-luh',
+  // Spreken part 3: two pictures
+  anderen: 'an-duh-ruh',
+  chocolade: 'shoh-koh-laa-duh',
+  hardlopen: 'hart-loh-puh',
+  hotel: 'hoh-tel',
+  interessant: 'in-tuh-res-sant',
+  koptelefoon: 'kop-tay-luh-fohn',
+  meteen: 'muh-tayn',
+  wandeling: 'wan-duh-ling',
+  winterjas: 'win-tur-yas',
+  dinsdagavond: 'dins-dakh-aa-vont',
 }
 
 const VOWELS = ['eeuw', 'ieuw', 'aai', 'ooi', 'oei', 'aa', 'ee', 'oo', 'uu', 'ie', 'oe', 'eu', 'ui', 'ij', 'ei', 'ou', 'au', 'a', 'e', 'i', 'o', 'u', 'y', 'é', 'è', 'ë', 'ï']

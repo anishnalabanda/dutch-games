@@ -2026,6 +2026,22 @@ export const glossary: Record<string, GlossEntry> = {
   nodigt: { gloss: 'invite(s) (uitnodigen: nodigt … uit)', verb: true },
   eigenaar: { gloss: 'owner' },
   draai: { gloss: 'turn (ik)', verb: true },
+  // Spreken part 3: two pictures
+  beweeg: { gloss: 'move, exercise (ik)', verb: true },
+  bedanken: { gloss: 'to thank', verb: true },
+  persoonlijk: { gloss: 'personal' },
+  hou: { gloss: 'love, like (ik hou van …)', verb: true },
+  yoghurt: { gloss: 'yoghurt' },
+  sportschoenen: { gloss: 'trainers, sports shoes' },
+  nette: { gloss: 'smart, neat' },
+  chocolade: { gloss: 'chocolate' },
+  koptelefoon: { gloss: 'headphones' },
+  concert: { gloss: 'concert' },
+  comfortabel: { gloss: 'comfortable' },
+  warme: { gloss: 'warm' },
+  regenjas: { gloss: 'raincoat' },
+  wandeling: { gloss: 'walk' },
+  doorwerken: { gloss: 'to work through (the break)', verb: true },
 }
 
 /** The glossary key for a word as it appears in a text: lowercase, outer punctuation off. */

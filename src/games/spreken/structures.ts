@@ -17,6 +17,7 @@ export type StructureId =
   | 'zeggen'
   | 'reageren'
   | 'kiezen'
+  | 'kiezenook'
   | 'verhaal'
   | 'nood'
 
@@ -141,12 +142,24 @@ export const STRUCTURES: Record<StructureId, AnswerStructure> = {
       { role: 'What you do next', frame: 'Daarna wacht ik bij de deur. / Daarna ga ik naar huis.', short: 'Daarna …', words: 'daarna, wacht ik, ga ik, bel ik' },
     ],
   },
+  // Part 3, two pictures: always a choice. Both start with Ik kies …; the
+  // Vertel ook part decides the rest.
   kiezen: {
-    kind: 'Two pictures: choose one',
-    tip: 'Choose one, and only one, in the first sentence. Give the reason with want.',
+    kind: '"Wat doet u liever?" + waarom (two pictures)',
+    tip: 'Spot it: two pictures, liever, fijner or Welke … kiest u, and Vertel ook waarom. Choose one, only one, in sentence 1. Then the reason with want. End with one more thing, or why not the other.',
     steps: [
-      { role: 'Choose, with a reason', frame: 'Ik kies de trein, want dat is makkelijk.', short: 'Ik kies …, want …', words: 'kies, want, makkelijk, gezond, goedkoop' },
-      { role: 'One more reason, or why not the other', frame: 'Het is ook snel. / Tv kijken is te saai.', short: 'Het is ook … / … is te …', words: 'ook, te duur, te koud, saai' },
+      { role: 'Choose one', frame: 'Ik kies de trein. / Ik kies het boek.', short: 'Ik kies …', words: 'kies, de trein, het boek, thuis' },
+      { role: 'The reason, with want', frame: 'Dat is makkelijk, want het is dichtbij. / Dat is gezond, want ik beweeg dan.', short: 'Dat is …, want …', words: 'want, makkelijk, fijn, gezond, goedkoop, snel' },
+      { role: 'One more thing, or why not the other', frame: 'Ik lees ook graag in de trein. / De auto is te duur.', short: 'Ik … ook … / … is te …', words: 'ook, te duur, te druk, te koud, te saai' },
+    ],
+  },
+  kiezenook: {
+    kind: '"Welke kiest u?" + wanneer, waar, met wie or hoe vaak (two pictures)',
+    tip: 'Spot it: two pictures and Vertel ook, but not waarom. Choose in sentence 1, answer the Vertel ook part in sentence 2, then still give a reason with want.',
+    steps: [
+      { role: 'Choose one', frame: 'Ik kies tennis. / Ik kies de markt.', short: 'Ik kies …', words: 'kies, de markt, tennis, thuis' },
+      { role: 'Answer the Vertel ook part', frame: 'Ik speel op zaterdag. / Ik ga met vrienden.', short: 'Ik … [Vertel ook]', words: 'op zaterdag, in de zomer, met vrienden, elke week' },
+      { role: 'The reason, with want', frame: 'Dat is leuk, want het is gezellig.', short: 'Dat is …, want …', words: 'want, leuk, fijn, gezellig, vers' },
     ],
   },
   verhaal: {
