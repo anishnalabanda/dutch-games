@@ -264,6 +264,7 @@ tapped, then offers ✓/✗ to mark it, with a tally. The switch and the marks a
 device (`saved/guessMarks.ts`, keys `__saved_guess__` and `__saved_guess_marks__`, no `nl.`
 prefix, so they never sync): turning the mode off and on, or reloading, keeps every tick.
 Only **Reset** or sign out clears them.
+**Respelling**: under each saved word is the same rough English-style respelling as under the Spreken answers (`pronounce` in `spreken/pronounce.ts`), shown in guess mode too, as it does not give the meaning away. Words outside the Spreken answers have only been through the rules, never checked by eye; a wrong one is fixed in `OVERRIDES`.
 **Word parts**: under a compound's meaning the drawer shows the words it is written with,
 each over its own English (`kies + pijn`, *molar · pain*), hidden in guess mode until the
 meaning is shown. They come from `saved/wordParts.ts`, written and checked by hand (an

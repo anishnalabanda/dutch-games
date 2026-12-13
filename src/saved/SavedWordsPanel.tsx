@@ -4,6 +4,7 @@ import { speakDutch, speechSupported } from '../games/luisteren/speech'
 import { TOPICS, TOPIC_LABEL, WORD_TYPES, defaultCategory } from './categories'
 import { useSavedWords, type CustomCategory, type SavedWord } from './SavedWords'
 import { wordParts, type WordParts } from './wordParts'
+import { pronounce } from '../games/spreken/pronounce'
 import { readGuessOn, readMarks, writeGuessOn, writeMarks, type Mark } from './guessMarks'
 import './SavedWords.css'
 
@@ -235,6 +236,11 @@ function WordList({ words }: { words: SavedWord[] }) {
             <div className="saved-word-text">
               <span lang="nl" className="saved-word-nl">
                 {w.word}
+              </span>
+              {/* A rough English-style respelling, as under the Spreken answers. Not a
+                  giveaway in guess mode, so always shown. */}
+              <span className="saved-word-pron" aria-hidden="true">
+                {w.word.split(/\s+/).map(pronounce).join(' ')}
               </span>
               {hidden ? (
                 <button
