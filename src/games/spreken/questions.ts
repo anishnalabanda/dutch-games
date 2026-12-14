@@ -344,7 +344,7 @@ export const questions: ExamQuestion[] = [
   q('t-bericht', 'twee', 'kiezen', 'Hoe stuurt u liever een bericht? Vertel ook waarom.', 'Ik kies de e-mail. Dat is handig, want het is snel. Een brief is te langzaam.', [pic('✉️', 'Een brief'), pic('📧', 'Een e-mail')]),
   q('t-regen', 'twee', 'kiezen', 'Het regent. Hoe gaat u naar het station? Vertel ook waarom.', 'Ik kies de bus. Dat is fijn, want het regent. Ik neem ook een paraplu mee.', [pic('🚌', 'Met de bus'), pic('🚲🌧️', 'Met de fiets')]),
   q('t-collega', 'twee', 'kiezen', 'Uw collega is jarig. Welk cadeau geeft u? Vertel ook waarom.', 'Ik kies de chocolade. Dat is leuk, want het is lekker. Ik geef ook een kaart.', [pic('💐', 'Bloemen'), pic('🍫', 'Chocolade')]),
-  q('t-muziek', 'twee', 'kiezen', 'Hoe luistert u liever naar muziek? Vertel ook waarom.', 'Ik kies de koptelefoon. Dat is handig, want ik luister in de trein. Een concert is te duur.', [pic('🎤👥', 'Naar een concert'), pic('🎧', 'Met een koptelefoon')]),
+  q('t-muziek', 'twee', 'kiezen', 'Hoe luistert u liever naar muziek? Vertel ook waarom.', 'Ik kies de koptelefoon. Dat is handig, want ik kan overal luisteren. Een concert is te duur.', [pic('🎤👥', 'Naar een concert'), pic('🎧', 'Met een koptelefoon')]),
   q('t-slapen', 'twee', 'kiezen', 'Waar slaapt u liever op vakantie? Vertel ook waarom.', 'Ik kies het hotel. Dat is fijn, want het bed is goed. Een tent is te koud.', [pic('⛺', 'In een tent'), pic('🏨', 'In een hotel')]),
   // Choose, and Vertel ook wanneer / waar / met wie / hoe vaak
   q('t-jas', 'twee', 'kiezen', 'Welke jas koopt u liever? Vertel ook wanneer u die draagt.', 'Ik kies de warme jas. Dat is fijn, want hij is warm. Ik draag hem in de winter.', [pic('🧥❄️', 'Een warme winterjas'), pic('🧥🌧️', 'Een regenjas')]),
