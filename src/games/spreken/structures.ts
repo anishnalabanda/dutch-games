@@ -135,11 +135,11 @@ export const STRUCTURES: Record<StructureId, AnswerStructure> = {
   },
   reageren: {
     kind: '"Wat doet u?" (one picture)',
-    tip: 'Spot it: Wat doet u, or Wat gaat u doen. What you do with Ik, why with want, then Daarna with the verb straight after it.',
+    tip: 'Spot it: Wat doet u, or Wat gaat u doen. What you do with Ik, why with want, then Daarna (or Lukt het niet, dan) with the verb straight after it.',
     steps: [
       { role: 'What you do', frame: 'Ik bel de huisbaas. / Ik help het kind.', short: 'Ik …', words: 'bel, neem, breng, help, blijf' },
       { role: 'Why, with want', frame: 'Dat is handig, want hij heeft een sleutel.', short: '…, want …', words: 'want, handig, slim, belangrijk, aardig' },
-      { role: 'What you do next', frame: 'Daarna wacht ik. / Daarna ga ik naar huis.', short: 'Daarna …', words: 'daarna, wacht ik, ga ik, bel ik' },
+      { role: 'What you do next, or if it fails', frame: 'Daarna ga ik naar huis. / Lukt het niet, dan bel ik de huisbaas.', short: 'Daarna … / Lukt het niet, dan …', words: 'daarna, wacht ik, ga ik, bel ik, lukt het niet' },
     ],
   },
   // Part 3, two pictures: always a choice. Both start with Ik kies …; the

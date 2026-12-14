@@ -304,7 +304,7 @@ export const questions: ExamQuestion[] = [
   q('e-gevonden', 'een', 'reageren', 'U vindt een portemonnee op straat. Wat doet u?', 'Ik breng de portemonnee naar de politie. Dat is goed, want hij is niet van mij. Daarna ga ik naar huis.', [pic('👛🛣️', 'Een portemonnee op straat')]),
   q('e-buurpakket', 'een', 'reageren', 'De postbode heeft een pakket voor uw buurvrouw. Zij is niet thuis. Wat doet u?', 'Ik neem het pakket aan. Dat is aardig, want ze is niet thuis. Daarna breng ik het naar haar.', [pic('📦🚪', 'Een pakket voor de buurvrouw')]),
   q('e-kindvalt', 'een', 'reageren', 'Een kind valt in het park. Het huilt. Wat doet u?', 'Ik help het kind. Dat is belangrijk, want het huilt. Daarna zoek ik de ouders.', [pic('🧒😢🌳', 'Een kind is gevallen')]),
-  q('e-kraanlekt', 'een', 'reageren', 'De kraan in uw keuken lekt. Wat doet u?', 'Ik bel de huisbaas. Dat is nodig, want de kraan is kapot. Daarna wacht ik thuis.', [pic('🚰💧', 'De kraan lekt')]),
+  q('e-kraanlekt', 'een', 'reageren', 'De kraan in uw keuken lekt. Wat doet u?', 'Ik maak de kraan zelf. Dat is snel, want ik heb gereedschap. Lukt het niet, dan bel ik de huisbaas.', [pic('🚰💧', 'De kraan lekt')]),
 
   // Part 3: two pictures, always a choice. Shaped on the practice sites'
   // examples (a situation, a question with liever, then Vertel ook).
