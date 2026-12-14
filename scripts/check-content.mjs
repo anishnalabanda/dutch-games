@@ -424,13 +424,31 @@ function checkAnswer(where, it, kind) {
   needsGloss(where, it.model)
   for (const pic of it.pictures) needsGloss(where, pic.caption)
 }
+// Every question takes the pattern the spotting checks give it: what the app
+// tells the owner to look for is exactly how the bank is filed.
+const ss = await import(`${base}/spreken/spot.ts`)
+const usedChecks = new Set()
+for (const [type, checks] of Object.entries(ss.CHECKS)) {
+  checks.forEach((check, i) => {
+    ok(sst.STRUCTURES[check.structure], `spreken spot ${type}: unknown structure "${check.structure}"`)
+    ok(check.test || i === checks.length - 1, `spreken spot ${type}: only the last check may have no test`)
+    ok(check.ask && check.look && (check.no || i === checks.length - 1), `spreken spot ${type} ${check.structure}: needs ask, look and no`)
+    needsGloss(`spreken spot ${type}`, check.look)
+  })
+}
 const sqIds = new Set()
 for (const it of sq.questions) {
   const where = `spreken ${it.id}`
+  const spotted = ss.spot(it.type, it.question)
+  ok(spotted?.check.structure === it.structure, `${where}: filed as "${it.structure}", but the spotting checks give "${spotted?.check.structure}"`)
+  if (spotted) usedChecks.add(`${it.type} ${spotted.check.structure}`)
   ok(!sqIds.has(it.id), `${where}: id appears twice`)
   sqIds.add(it.id)
   ok(it.pictures.length === sq.PICTURE_COUNT[it.type], `${where}: ${it.pictures.length} pictures, a ${it.type} question needs exactly ${sq.PICTURE_COUNT[it.type]}`)
   checkAnswer(where, it, it.type)
+}
+for (const [type, checks] of Object.entries(ss.CHECKS)) {
+  for (const check of checks) ok(usedChecks.has(`${type} ${check.structure}`), `spreken spot ${type}: no question takes "${check.structure}"`)
 }
 for (const type of Object.keys(sq.PICTURE_COUNT)) {
   const n = sq.questions.filter(it => it.type === type).length

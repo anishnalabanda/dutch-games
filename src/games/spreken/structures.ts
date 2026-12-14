@@ -17,7 +17,6 @@ export type StructureId =
   | 'zeggen'
   | 'reageren'
   | 'kiezen'
-  | 'kiezenook'
   | 'verhaal'
   | 'nood'
 
@@ -35,15 +34,18 @@ export interface Step {
 export interface AnswerStructure {
   /** English: the kind of question, as the owner would recognise it. */
   kind: string
-  /** English: the one thing to remember. */
+  /** English: the one thing to remember when answering. */
   tip: string
+  /** English: why this kind of question gets this shape of answer. */
+  why: string
   steps: Step[]
 }
 
 export const STRUCTURES: Record<StructureId, AnswerStructure> = {
   nu: {
     kind: 'One question, about now',
-    tip: 'Spot it: one question, no Vertel ook, not about the past or the future. Answer it, add one thing with ook, end with Dat is … .',
+    tip: 'Answer it, add one thing with ook, end with Dat is … .',
+    why: 'A plain question needs only an answer. Two more short sentences make it 2 or 3 without new grammar: ook adds a fact, Dat is … closes it.',
     steps: [
       { role: 'Answer the question', frame: 'Ik speel graag tennis. / Ja, ik ken mijn buren. / Nee, ik heb geen auto.', short: 'Ik … / Ja, ik … / Nee, ik …', words: 'vind, heb, speel, woon, ga, eet' },
       { role: 'Add one thing, with ook', frame: 'Ik kijk ook graag films. / Ik praat ook met ze.', short: 'Ik … ook …', words: 'ook, graag, soms, vaak, elke week' },
@@ -52,7 +54,8 @@ export const STRUCTURES: Record<StructureId, AnswerStructure> = {
   },
   verleden: {
     kind: 'One question, about the past',
-    tip: 'Spot it: heb je … gedaan, ben je … geweest, gisteren, vorig weekend. Answer with Ik heb or Ik ben, the participle at the end.',
+    tip: 'Ik heb or Ik ben, the participle at the very end.',
+    why: 'Asked in the past, answer in the past. Daarna keeps the story going with the same grammar, and Dat was … closes it.',
     steps: [
       { role: 'What you did', frame: 'Ik heb gisteren gewerkt. / Ik ben naar de markt gegaan.', short: 'Ik heb … / Ik ben …', words: 'heb gewerkt, heb gekookt, heb gegeten, ben gegaan, ben geweest' },
       { role: 'What came next', frame: 'Daarna heb ik gekookt. / Daarna ben ik naar huis gegaan.', short: 'Daarna heb ik … / Daarna ben ik …', words: 'daarna, gekocht, bezocht, gekeken' },
@@ -61,7 +64,8 @@ export const STRUCTURES: Record<StructureId, AnswerStructure> = {
   },
   toekomst: {
     kind: 'One question, about the future',
-    tip: 'Spot it: ga je … doen, morgen, dit weekend, deze zomer. Ik ga, and the second verb at the very end.',
+    tip: 'Ik ga, and the second verb at the very end.',
+    why: 'Asked about later, answer with Ik ga … + a verb at the end: the easiest future. Daarna adds a second plan the same way.',
     steps: [
       { role: 'Your plan', frame: 'Ik ga morgen werken. / Ik ga deze zomer naar India.', short: 'Ik ga …', words: 'ga werken, ga koken, ga tennissen, morgen, dit weekend' },
       { role: 'Your next plan', frame: 'Daarna ga ik tennissen. / Daarna ga ik koken.', short: 'Daarna ga ik …', words: 'daarna, ga, naar, bezoeken' },
@@ -70,7 +74,8 @@ export const STRUCTURES: Record<StructureId, AnswerStructure> = {
   },
   ookvraag: {
     kind: 'A question with Vertel ook (wat, wanneer, waar, met wie, hoe)',
-    tip: 'Spot it: Vertel ook, but not waarom. Sentence 1 answers the first question, sentence 2 the Vertel ook part. Those two pass; sentence 3 adds one thing with ook.',
+    tip: 'Sentence 1 answers the first question, sentence 2 the Vertel ook part. Those two pass; sentence 3 adds one thing with ook.',
+    why: 'It is two questions in one. Give each its own sentence, in the order asked, so the examiner hears both answered. Leave out the Vertel ook part and you have answered half.',
     steps: [
       { role: 'Answer the first question', frame: 'Ik doe op zaterdag boodschappen. / Ja, ik help mijn buren.', short: 'Ik … / Ja, ik … / Nee, ik …', words: 'ja, nee, soms, vaak, meestal' },
       { role: 'Answer the Vertel ook part', frame: 'Ik koop groente en rijst. / Ik ga met vrienden. / Ik begin om negen uur.', short: 'Ik … [Vertel ook]', words: 'koop, bel, met, op zaterdag, om negen uur' },
@@ -79,7 +84,8 @@ export const STRUCTURES: Record<StructureId, AnswerStructure> = {
   },
   waarom: {
     kind: 'Waarom, or Vertel ook waarom',
-    tip: 'Spot it: waarom. Answer it, then the reason: Dat is …, want … (want keeps the normal word order). End with one thing with ook.',
+    tip: 'Answer it, then the reason: Dat is …, want … (want keeps the normal word order). End with one thing with ook.',
+    why: 'A waarom question is only answered when you give a reason, so the reason gets its own fixed sentence with want. That holds even when there is also a Vertel ook.',
     steps: [
       { role: 'Answer the question', frame: 'Ik koop mijn brood bij de supermarkt. / Nee, ik wil geen huisdier.', short: 'Ik … / Ja, ik … / Nee, ik …', words: 'liever, het liefst, vind, ja, nee' },
       { role: 'The reason, with want', frame: 'Dat is makkelijk, want het is dichtbij. / Dat was nodig, want …', short: 'Dat is …, want … / Dat was …, want …', words: 'want, makkelijk, fijn, dichtbij, goedkoop, snel' },
@@ -90,7 +96,8 @@ export const STRUCTURES: Record<StructureId, AnswerStructure> = {
   // first two steps (Ik zie … / Hij …); the "Vertel ook" part picks the third.
   beschrijf: {
     kind: '"Wat ziet u?" or "Noem twee dingen" (one picture)',
-    tip: 'Spot it: Wat ziet u, or Noem … dingen. Who and where, what they do, then name the things with Ik zie ook.',
+    tip: 'Who and where, what they do, then name the things with Ik zie ook.',
+    why: 'It asks for things you can see, so the last sentence names them: as many as it asks for, joined with en.',
     steps: [
       { role: 'Who and where', frame: 'Ik zie een man in de winkel. / Ik zie een markt.', short: 'Ik zie …', words: 'een man, een vrouw, in de winkel, op straat, thuis' },
       { role: 'What happens', frame: 'Hij koopt brood. / Ze doet de was. / Er zijn veel mensen.', short: 'Hij … / Ze … / De … / Het … / Er …', words: 'koopt, wacht, werkt, eet, er zijn, er is' },
@@ -99,7 +106,8 @@ export const STRUCTURES: Record<StructureId, AnswerStructure> = {
   },
   fotowaarom: {
     kind: '"Vertel ook waarom" or "hoe voelt …" (one picture)',
-    tip: 'Spot it: Vertel ook waarom, or how someone feels. Ik zie …, what they do, then the reason with want.',
+    tip: 'Ik zie …, what they do, then the reason with want.',
+    why: 'The Vertel ook part wants a reason or a feeling, so the last sentence gives it with want, like waarom in part 1.',
     steps: [
       { role: 'Who and where', frame: 'Ik zie een man bij de dokter.', short: 'Ik zie …', words: 'een man, een vrouw, bij de dokter, op straat' },
       { role: 'What happens', frame: 'Hij praat met de dokter. / Ze wacht.', short: 'Hij … / Ze … / De … / Het … / Er …', words: 'praat, wacht, loopt, draagt, rent' },
@@ -108,7 +116,8 @@ export const STRUCTURES: Record<StructureId, AnswerStructure> = {
   },
   fotodaarna: {
     kind: '"Wat kan … doen?" or "daarna" (one picture)',
-    tip: 'Spot it: kan doen, nu doen or daarna. Ik zie …, what happens, then what comes next with kan or Daarna.',
+    tip: 'Ik zie …, what happens, then what comes next with kan or Daarna.',
+    why: 'The Vertel ook part looks ahead, so the last sentence says what the person can do or does next: Hij kan … or Daarna … .',
     steps: [
       { role: 'Who and where', frame: 'Ik zie een man bij de fietsenmaker.', short: 'Ik zie …', words: 'een man, een vrouw, op het station, thuis' },
       { role: 'What happens', frame: 'De fiets is kapot. / Het regent hard.', short: 'Hij … / Ze … / De … / Het … / Er …', words: 'is kapot, werkt niet, wacht, zoekt' },
@@ -117,7 +126,8 @@ export const STRUCTURES: Record<StructureId, AnswerStructure> = {
   },
   fotoik: {
     kind: '"Wat vindt u …?" or "Wanneer doet u dat?" (one picture, about you)',
-    tip: 'Spot it: the Vertel ook part asks about u (wat vindt u, hoe vaak, waar, wanneer). Two sentences about the picture, then one about yourself with Ik.',
+    tip: 'Two sentences about the picture, then one about yourself with Ik.',
+    why: 'The Vertel ook part turns to you (u, uw), so the last sentence leaves the picture and starts with Ik.',
     steps: [
       { role: 'Who and where', frame: 'Ik zie een vrouw in de keuken.', short: 'Ik zie …', words: 'een man, een vrouw, in de keuken, in het park' },
       { role: 'What happens', frame: 'Ze kookt groente in een pan.', short: 'Hij … / Ze … / De … / Het … / Er …', words: 'kookt, leest, werkt, fietst, belt' },
@@ -126,7 +136,8 @@ export const STRUCTURES: Record<StructureId, AnswerStructure> = {
   },
   zeggen: {
     kind: '"Wat zegt u?" or "Wat vraagt u?" (one picture)',
-    tip: 'Spot it: Wat zegt u, Wat vraagt u. Talk to the person, not about them, and say u. Greet, say what you want, end with a polite question.',
+    tip: 'Talk to the person, not about them, and say u. Greet, say what you want, end with a polite question.',
+    why: 'You are in the scene and speak to someone: say it to them, as you would at the counter, not a description of the picture.',
     steps: [
       { role: 'Start politely', frame: 'Goedendag. / Pardon. / Sorry.', short: 'Goedendag / Pardon / Sorry.', words: 'goedendag, pardon, sorry' },
       { role: 'Say what you want or what happened', frame: 'Ik wil graag een brood. / Ik zoek het station. / Ik ben te laat.', short: 'Ik …', words: 'wil graag, zoek, heb, ben te laat, bel over' },
@@ -135,36 +146,30 @@ export const STRUCTURES: Record<StructureId, AnswerStructure> = {
   },
   reageren: {
     kind: '"Wat doet u?" (one picture)',
-    tip: 'Spot it: Wat doet u, or Wat gaat u doen. What you do with Ik, why with want, then Daarna (or Lukt het niet, dan) with the verb straight after it.',
+    tip: 'What you do with Ik, why with want, then Daarna (or Lukt het niet, dan) with the verb straight after it.',
+    why: 'You are in the scene and something has gone wrong: say what you do, why, and a next step. No Ik zie: you are acting, not describing.',
     steps: [
       { role: 'What you do', frame: 'Ik bel de huisbaas. / Ik help het kind.', short: 'Ik …', words: 'bel, neem, breng, help, blijf' },
       { role: 'Why, with want', frame: 'Dat is handig, want hij heeft een sleutel.', short: '…, want …', words: 'want, handig, slim, belangrijk, aardig' },
       { role: 'What you do next, or if it fails', frame: 'Daarna ga ik naar huis. / Lukt het niet, dan bel ik de huisbaas.', short: 'Daarna … / Lukt het niet, dan …', words: 'daarna, wacht ik, ga ik, bel ik, lukt het niet' },
     ],
   },
-  // Part 3, two pictures: always a choice. Both start with Ik kies …; the
-  // Vertel ook part decides the rest.
+  // Part 3, two pictures: always a choice, so always this one pattern,
+  // whatever the Vertel ook part asks.
   kiezen: {
-    kind: '"Wat doet u liever?" + waarom (two pictures)',
-    tip: 'Spot it: two pictures, liever, fijner or Welke … kiest u, and Vertel ook waarom. Choose one, only one, in sentence 1. Then the reason with want. End with one more thing, or why not the other.',
+    kind: 'Two pictures: choose one',
+    tip: 'Choose one, only one, in sentence 1. Then the reason with want. Then the Vertel ook part; if it was waarom, you already answered it, so add one more thing, or why not the other.',
+    why: 'Every two-picture question is a choice, and a choice is only half an answer without a reason. So: choice, reason, then whatever else the question asks.',
     steps: [
       { role: 'Choose one', frame: 'Ik kies de trein. / Ik kies het boek.', short: 'Ik kies …', words: 'kies, de trein, het boek, thuis' },
       { role: 'The reason, with want', frame: 'Dat is fijn, want het is snel. / Dat is gezond, want ik beweeg veel.', short: 'Dat is …, want …', words: 'want, makkelijk, fijn, gezond, goedkoop, snel' },
-      { role: 'One more thing, or why not the other', frame: 'Ik lees ook in de trein. / Een dorp is te rustig.', short: 'Ik … ook … / … is te …', words: 'ook, te duur, te druk, te koud, te saai' },
-    ],
-  },
-  kiezenook: {
-    kind: '"Welke kiest u?" + wanneer, waar, met wie or hoe vaak (two pictures)',
-    tip: 'Spot it: two pictures and Vertel ook, but not waarom. Choose in sentence 1, answer the Vertel ook part in sentence 2, then still give a reason with want.',
-    steps: [
-      { role: 'Choose one', frame: 'Ik kies tennis. / Ik kies de markt.', short: 'Ik kies …', words: 'kies, de markt, tennis, thuis' },
-      { role: 'Answer the Vertel ook part', frame: 'Ik speel op zaterdag. / Ik ga met vrienden.', short: 'Ik … [Vertel ook]', words: 'op zaterdag, in de zomer, met vrienden, elke week' },
-      { role: 'The reason, with want', frame: 'Dat is leuk, want het is gezellig.', short: 'Dat is …, want …', words: 'want, leuk, fijn, gezellig, vers' },
+      { role: 'The Vertel ook part, or one more thing', frame: 'Ik speel op zaterdag. / Ik lees ook in de trein. / Een dorp is te rustig.', short: 'Ik … [Vertel ook] / … is te …', words: 'op zaterdag, met vrienden, ook, te duur, te druk' },
     ],
   },
   verhaal: {
     kind: '"Vertel wat … doet" (three pictures)',
-    tip: 'Spot it: three pictures and "Vertel iets over alle plaatjes". One short sentence per picture, in order. After Eerst, Daarna and Tot slot the verb comes first, then the person.',
+    tip: 'One short sentence per picture, in order. After Eerst, Daarna and Tot slot the verb comes first, then the person.',
+    why: 'The pictures are a story in order, and every picture must be told. Eerst, Daarna and Tot slot are one sentence each, so none is forgotten.',
     steps: [
       { role: 'Picture 1', frame: 'Eerst staat Sam op. / Eerst koopt Anna eieren.', short: 'Eerst …', words: 'eerst, gaat, koopt, staat op' },
       { role: 'Picture 2', frame: 'Daarna ontbijt hij. / Daarna bakt ze een taart.', short: 'Daarna …', words: 'daarna, pakt, eet, kookt' },
@@ -173,7 +178,8 @@ export const STRUCTURES: Record<StructureId, AnswerStructure> = {
   },
   nood: {
     kind: 'When you are stuck',
-    tip: 'Silence scores nothing. Say it is hard, then still give a simple answer, or ask for the question again.',
+    tip: 'Say it is hard, then still give a simple answer, or ask for the question again.',
+    why: 'Silence scores nothing; a short answer after Dat vind ik moeilijk still can.',
     steps: [
       { role: 'Say so', frame: 'Dat vind ik moeilijk. / Sorry, ik begrijp het niet.', short: 'Dat vind ik moeilijk. / Sorry, …', words: 'moeilijk, sorry, begrijp' },
       { role: 'Still answer something', frame: 'Ik denk vijftig. / Kunt u de vraag herhalen?', short: 'Ik denk … / Kunt u …?', words: 'denk, kunt u, herhalen' },

@@ -4,6 +4,8 @@ import { GlossedText } from '../../components/GlossedText'
 import { GOLDEN_RULES } from './types'
 import { STRUCTURES, type StructureId } from './structures'
 import { pronounce, PRONUNCIATION_KEY } from './pronounce'
+import { because, spot, CHECKS, type Check } from './spot'
+import type { QuestionType } from './types'
 import type { Picture } from './questions'
 import type { SpeechInput } from './useRecognition'
 import type { Parts } from './useParts'
@@ -76,8 +78,13 @@ export function StructureCard({
   number,
   collapsed = false,
   onToggle,
+  question,
+  type,
 }: {
   structure: StructureId
+  /** Given with `type`, the card says which words in the question point to this pattern. */
+  question?: string
+  type?: QuestionType
   model?: string
   onSay?: (text: string) => void
   /** Its number in the part's pattern list, when one is shown. */
@@ -88,6 +95,7 @@ export function StructureCard({
   onToggle?: () => void
 }) {
   const info = STRUCTURES[structure]
+  const spotted = question && type ? spot(type, question) : null
   const sentences = model ? sentencesOf(model) : []
   const aligned = sentences.length === info.steps.length
   const toggle = onToggle && (
@@ -101,7 +109,17 @@ export function StructureCard({
         {number !== undefined && <span className="sp-structure-n">Pattern {number}</span>}
         How to answer: {info.kind}
       </h4>
+      {!collapsed && spotted && (
+        <p className="sp-structure-spot">
+          <b>Spot it</b> {because(spotted, CHECKS[type!].length === 1)}
+        </p>
+      )}
       {!collapsed && <p className="sp-structure-tip">{info.tip}</p>}
+      {!collapsed && (
+        <p className="sp-structure-why">
+          <b>Why this shape</b> {info.why}
+        </p>
+      )}
       <ol className="sp-pattern" aria-label="The pattern">
         {info.steps.map((step, i) => (
           <li key={step.role}>
@@ -162,6 +180,25 @@ export function StructureCard({
         </>
       )}
     </div>
+  )
+}
+
+/**
+ * The exam question, with the words that give its pattern away marked, so the
+ * eye learns where to look. Without a part (the emergency answers) it is plain.
+ */
+export function SpottedQuestion({ text, type }: { text: string; type?: QuestionType }) {
+  const match = type ? spot(type, text)?.match : undefined
+  const at = match ? text.indexOf(match) : -1
+  if (!match || at < 0) return <GlossedText text={text} />
+  return (
+    <>
+      {at > 0 && <GlossedText text={text.slice(0, at)} />}
+      <mark className="sp-spot-mark" title="This tells you the pattern">
+        <GlossedText text={match} />
+      </mark>
+      <GlossedText text={text.slice(at + match.length)} />
+    </>
   )
 }
 
@@ -289,10 +326,13 @@ export function PatternSidebar({
   structures,
   current,
   title,
+  checks = [],
 }: {
   structures: { id: StructureId; count: number }[]
   current: StructureId
   title: string
+  /** The part's checks, in the order to ask them: how to find a question's pattern. */
+  checks?: Check[]
 }) {
   const wide = useWide()
   const asideRef = useRef<HTMLElement>(null)
@@ -313,6 +353,30 @@ export function PatternSidebar({
       aside.scrollTop = on.offsetTop - aside.clientHeight / 3
     }
   }, [current, wide])
+
+  const numberOf = (id: StructureId) => structures.findIndex((entry) => entry.id === id) + 1
+  const finder = checks.length > 1 && (
+    <div className="sp-find">
+      <h3>Find the pattern</h3>
+      <p className="sp-side-hint">Ask these in order. The first yes is the pattern.</p>
+      <ol className="sp-find-list">
+        {checks.map((check) => (
+          <li key={check.structure} className={check.structure === current ? 'sp-find-on' : undefined}>
+            <span className="sp-find-ask">
+              {check.ask} <b className="sp-find-to">→ {numberOf(check.structure)}</b>
+            </span>
+            <span className="sp-side-words" lang="nl">
+              {check.look.split(',').map((word) => (
+                <span key={word} className="sp-side-word">
+                  <GlossedText text={word.trim()} />
+                </span>
+              ))}
+            </span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  )
 
   const list = (
     <ol className="sp-side-list">
@@ -361,7 +425,12 @@ export function PatternSidebar({
           <span className="sp-side-total">{structures.length}</span>
           <span className="sp-side-for">for {title}</span>
         </div>
-        <p className="sp-side-hint">Learn these {structures.length}. Read a question, then find its number.</p>
+        {structures.length === 1 ? (
+          <p className="sp-side-hint">One pattern for every question in this part: nothing to choose.</p>
+        ) : (
+          <p className="sp-side-hint">Learn these {structures.length}. Read a question, then find its number.</p>
+        )}
+        {finder}
         {list}
       </aside>
     )
@@ -369,8 +438,9 @@ export function PatternSidebar({
   return (
     <details className="sp-side-fold">
       <summary>
-        {structures.length === 1 ? 'The pattern' : `All ${structures.length} patterns`} for {title}
+        {structures.length === 1 ? 'The pattern' : `All ${structures.length} patterns, and how to find one,`} for {title}
       </summary>
+      {finder}
       {list}
     </details>
   )

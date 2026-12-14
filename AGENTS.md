@@ -663,10 +663,24 @@ role play: `zeggen` (Wat zegt u, Wat vraagt u: Goedendag / Pardon / Sorry, `Ik �
 `Kunt u …? / Mag ik …? / Hoeveel …?`) and `reageren` (Wat doet u: `Ik …`, `…, want …`,
 `Daarna …`); only one practice site mentions these two, so they weigh less. **Part 3 (two
 pictures)** is always a choice on every source read (the same sites; no compare-the-pictures task
-found), so it has two patterns, both starting `Ik kies …`: `kiezen` (liever, fijner, Welke … kiest
-u, with Vertel ook waarom: `Dat is …, want …`, then `Ik … ook …` or `… is te …` about the other
-picture) and `kiezenook` (Vertel ook wanneer / waar / met wie / hoe vaak: `Ik … [Vertel ook]`,
-then still a reason, `Dat is …, want …`). **Part 4 (three pictures)** has one pattern, `verhaal`: every practice site asks it the same way (a scene line, then `Vertel wat … doet. Vertel iets over alle plaatjes.`; inburgeringscursus.nl, inburgeringprep.com, inburgering.org) and answers it in the present tense with one sentence per picture, `Eerst …`, `Daarna …`, `Tot slot …` (`npm run check:content` holds every answer to that order). One site says the pictures can also be three things, not a story; no example of that was found, so it has no pattern. Noodzinnen has `nood`. Each has an English name, one tip, and 2 or 3 steps, each an English role and a Dutch frame.
+found), so it has **one** pattern, `kiezen`, whatever the Vertel ook part asks (the owner's
+choice, December 2026: two patterns in a part where the picture count already says "choose" only
+added a decision): `Ik kies …`, then the reason `Dat is …, want …`, then the Vertel ook part (`Ik …
+[Vertel ook]`), or, when that was waarom and is already answered, one more thing or `… is te …`
+about the other picture. **Part 4 (three pictures)** has one pattern, `verhaal`: every practice site asks it the same way (a scene line, then `Vertel wat … doet. Vertel iets over alle plaatjes.`; inburgeringscursus.nl, inburgeringprep.com, inburgering.org) and answers it in the present tense with one sentence per picture, `Eerst …`, `Daarna …`, `Tot slot …` (`npm run check:content` holds every answer to that order). One site says the pictures can also be three things, not a story; no example of that was found, so it has no pattern. Noodzinnen has `nood`. Each has an English name, one tip, a `why` (why this kind of question gets this shape), and 2 or 3 steps, each an English role and a Dutch frame.
+
+**Spotting the pattern** (`spreken/spot.ts`, the owner's request, December 2026: "I should recognise
+instantly which pattern a question is"). Each part has a short list of yes/no `CHECKS`, asked in
+order; the first yes is the pattern, so an overlap is settled by the order, never by judgement
+(part 1: waarom, then Vertel ook, then the past, then later, else now; part 2: Wat zegt/vraagt u,
+Wat doet u, Noem … dingen, waarom or zich voelt, kan doen or daarna, else about u; parts 3 and 4
+have one pattern each). Each check carries the Dutch words to look for. `npm run check:content`
+files every bank question through the checks and fails when one disagrees with its `structure`,
+or a check is used by no question, so what the app says to look for is exactly how the bank is
+filed. On screen: the giveaway words are underlined in the question (`SpottedQuestion`, Patronen
+only, as Examen gives no help before the answer), the structure card says **Spot it** (the
+words, and the checks ruled out before it) and **Why this shape**, and the patterns panel opens
+with **Find the pattern**, the checks in order, each pointing to its pattern number.
 Questions of the same kind share one, so the owner learns the shape of the answer, not one
 answer. Each step also has a `short` form, and `StructureCard` (`spreken/parts.tsx`) shows these first
 as one line, the whole answer's pattern (Start, Middle, End), then the numbered steps. Every
@@ -677,7 +691,7 @@ adding it to the bank: both games get it.
 Shared code in `src/games/spreken/`: `types.ts` (the four question types, rules, the no-key
 self-check list per type), `useRecognition.ts` (browser speech-to-text, nl-NL, interim results;
 `SpeechRecognition` or `webkitSpeechRecognition`; Firefox has neither, so the mic is hidden and
-the answer is typed), `parts.tsx` (`StructureCard`, `Pictures`, `PartTabs`, `GoldenRules`, `MicButton`), `useParts.ts`.
+the answer is typed), `parts.tsx` (`StructureCard`, `SpottedQuestion`, `Pictures`, `PartTabs`, `GoldenRules`, `MicButton`), `spot.ts`, `useParts.ts`.
 Speech out is the Luisteren voice (`luisteren/speech.ts`, `VoiceSettings`), imported from
 there, not moved.
 

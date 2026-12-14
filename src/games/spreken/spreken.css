@@ -279,6 +279,37 @@
   color: #55606d;
   margin-bottom: var(--space-3);
 }
+/* Which words in the question gave the pattern away, and why it fits. */
+.sp-structure p.sp-structure-spot,
+.sp-structure p.sp-structure-why {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  color: #3a4450;
+  margin-bottom: var(--space-2);
+}
+.sp-structure p.sp-structure-why {
+  color: #55606d;
+  margin-bottom: var(--space-3);
+}
+.sp-structure-spot b,
+.sp-structure-why b {
+  font-family: var(--font-heading);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-right: var(--space-1);
+  color: var(--ink);
+}
+.sp-structure-spot b {
+  background: var(--amber);
+  padding: 0 4px;
+  border-radius: 3px;
+}
+/* The giveaway words in the question itself. */
+.sp-spot-mark {
+  background: none;
+  color: inherit;
+  border-bottom: 3px solid var(--amber);
+}
 .sp-steps {
   list-style: none;
   margin: 0;
@@ -626,4 +657,43 @@ body.sp-side-open {
 }
 .sp-structure-collapsed .sp-card-toggle {
   margin-bottom: 0;
+}
+
+/* Find the pattern: the part's checks, in the order to ask them. */
+.sp-find {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-2) var(--space-3);
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+}
+.sp-find h3 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: var(--text-md);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--paper);
+}
+.sp-find-list {
+  margin: 0;
+  padding-left: 1.2rem;
+  display: grid;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+}
+.sp-find-list li {
+  color: var(--paper);
+}
+.sp-find-ask {
+  display: block;
+  margin-bottom: 2px;
+}
+.sp-find-to {
+  font-family: var(--font-heading);
+  color: var(--amber);
+  white-space: nowrap;
+}
+.sp-find-on .sp-find-ask {
+  color: var(--amber);
 }

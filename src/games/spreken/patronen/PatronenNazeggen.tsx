@@ -8,7 +8,8 @@ import { Tag } from '../../../components/Tag'
 import { useDutchSpeech } from '../../luisteren/speech'
 import { VoiceSettings } from '../../luisteren/VoiceSettings'
 import { useRecognition } from '../useRecognition'
-import { GoldenRules, MicButton, PartTabs, PatternSidebar, Pictures, StructureCard } from '../parts'
+import { GoldenRules, MicButton, PartTabs, PatternSidebar, Pictures, SpottedQuestion, StructureCard } from '../parts'
+import { CHECKS } from '../spot'
 import { STRUCTURES, type StructureId } from '../structures'
 import { usePlayer } from '../usePlayer'
 import { WordToolsContext } from '../../../components/wordTools'
@@ -199,18 +200,25 @@ export function PatronenNazeggen() {
             </span>
           </div>
 
-          <PatternSidebar structures={partPatterns} current={current.structure} title={SECTION_LABEL[current.section]} />
+          <PatternSidebar
+            structures={partPatterns}
+            current={current.structure}
+            title={SECTION_LABEL[current.section]}
+            checks={current.section === 'nood' ? [] : CHECKS[current.section]}
+          />
 
           <div className="sp-board">
             <Pictures pictures={current.pictures} />
             <div className="sp-asked">
               <span className="g-label">{current.section === 'nood' ? 'A question that is hard to answer' : 'The exam question'}</span>
               <p className="sp-question" lang="nl">
-                <GlossedText text={current.question} />
+                <SpottedQuestion text={current.question} type={current.section === 'nood' ? undefined : current.section} />
               </p>
             </div>
             <StructureCard
               structure={current.structure}
+              question={current.question}
+              type={current.section === 'nood' ? undefined : current.section}
               model={current.model}
               onSay={speech.supported ? say : undefined}
               number={partPatterns.findIndex((entry) => entry.id === current.structure) + 1}

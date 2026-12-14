@@ -354,7 +354,7 @@ export function ExamenOefenen() {
           </div>
           {error && <p className="ai-error" role="status">{error} Mark it yourself instead.</p>}
           {review ? (
-            <Review review={review} structure={question.structure} onSay={(text) => speak(text, { slow })} />
+            <Review review={review} question={question} onSay={(text) => speak(text, { slow })} />
           ) : (
             <SelfCheck question={question} judged={judged} onMark={mark} onSay={(text) => speak(text, { slow })} />
           )}
@@ -428,7 +428,7 @@ function ModelAnswer({ text, title, onSay }: { text: string; title: string; onSa
 }
 
 /** Claude's marking: the verdict, what to fix, and a safe answer to say next time. */
-function Review({ review, structure, onSay }: { review: SpeakingReview; structure: ExamQuestion['structure']; onSay: (text: string) => void }) {
+function Review({ review, question, onSay }: { review: SpeakingReview; question: ExamQuestion; onSay: (text: string) => void }) {
   const verdict = VERDICT[review.verdict] ?? VERDICT.borderline
   return (
     <section className="ai-review" aria-label="Claude's review">
@@ -455,7 +455,7 @@ function Review({ review, structure, onSay }: { review: SpeakingReview; structur
       )}
 
       {review.model.trim() !== '' && <ModelAnswer text={review.model} title="A safe answer, from Claude" onSay={onSay} />}
-      <StructureCard structure={structure} />
+      <StructureCard structure={question.structure} question={question.question} type={question.type} />
       <p className="ai-small">
         Claude reads a transcript, not your voice, and it can be wrong too. Likely to pass on the first
         try masters the question; borderline and not yet bring it back later.
@@ -478,7 +478,7 @@ function SelfCheck({
 }) {
   return (
     <>
-      <StructureCard structure={question.structure} model={question.model} onSay={onSay} />
+      <StructureCard structure={question.structure} model={question.model} onSay={onSay} question={question.question} type={question.type} />
       <div className="g-actions">
         <Button onClick={() => onSay(question.model)}>&#9654; Hear the answer</Button>
       </div>
