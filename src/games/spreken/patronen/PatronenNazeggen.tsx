@@ -73,6 +73,11 @@ export function PatronenNazeggen() {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mic.listening])
+  // Three pictures: the pictures carry the story, so each question opens with
+  // its answer closed until the owner opens it (the owner's choice).
+  const [openedId, setOpenedId] = useState<string | null>(null)
+  const pictureStoryClosed = current?.section === 'drie' && openedId !== currentId
+  const collapsed = answerHidden || pictureStoryClosed
 
   // A new question starts silent: nothing plays until a play button is pressed
   // (the owner's choice). Whatever was playing stops.
@@ -222,10 +227,11 @@ export function PatronenNazeggen() {
               model={current.model}
               onSay={speech.supported ? say : undefined}
               number={partPatterns.findIndex((entry) => entry.id === current.structure) + 1}
-              collapsed={answerHidden}
+              collapsed={collapsed}
               onToggle={() => {
-                hiddenBeforeMic.current = !answerHidden
-                setAnswerHidden(!answerHidden)
+                if (pictureStoryClosed) setOpenedId(current.id)
+                hiddenBeforeMic.current = !collapsed
+                setAnswerHidden(!collapsed)
               }}
             />
             {speech.supported && (

@@ -255,12 +255,6 @@
 .sp-pictures-3 .sp-picture {
   padding: var(--space-4) var(--space-1) var(--space-2);
 }
-.sp-pictures-3 .sp-picture-emoji {
-  font-size: 2rem;
-}
-.sp-pictures-3 .sp-picture-caption {
-  font-size: var(--text-xs);
-}
 
 /* Patronen nazeggen: the question asked, above the answer to say. */
 .sp-asked {

@@ -202,21 +202,27 @@ export function SpottedQuestion({ text, type }: { text: string; type?: QuestionT
   )
 }
 
-/** One card per picture, numbered when there are three and the order matters. */
+/**
+ * One card per picture, numbered when there are three and the order matters.
+ * Three pictures show no caption: the captions are the answer's sentences, so
+ * the owner tells the story from the pictures alone (the owner's choice).
+ */
 export function Pictures({ pictures }: { pictures: Picture[] }) {
   if (pictures.length === 0) return null
-  const numbered = pictures.length === 3
+  const story = pictures.length === 3
   return (
     <div className={`sp-pictures sp-pictures-${pictures.length}`}>
       {pictures.map((picture, i) => (
-        <figure key={i} className="sp-picture">
-          {numbered && <span className="sp-picture-n">{i + 1}</span>}
+        <figure key={i} className="sp-picture" aria-label={story ? `Picture ${i + 1}` : undefined}>
+          {story && <span className="sp-picture-n">{i + 1}</span>}
           <span className="sp-picture-emoji" aria-hidden="true">
             {picture.emoji}
           </span>
-          <figcaption className="sp-picture-caption" lang="nl">
-            <GlossedText text={picture.caption} />
-          </figcaption>
+          {!story && (
+            <figcaption className="sp-picture-caption" lang="nl">
+              <GlossedText text={picture.caption} />
+            </figcaption>
+          )}
         </figure>
       ))}
     </div>
