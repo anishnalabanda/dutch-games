@@ -359,7 +359,7 @@ export const questions: ExamQuestion[] = [
   q('t-groep', 'twee', 'kiezen', 'Hoe sport u liever? Vertel ook met wie.', 'Ik kies de groep. Dat is leuk, want het is gezellig. Ik sport met vrienden.', [pic('👥', 'In een groep'), pic('🧍', 'Alleen')]),
   q('t-les', 'twee', 'kiezen', 'Waar leert u liever? Vertel ook wanneer.', 'Ik kies de klas. Dat is fijn, want ik zie andere mensen. Ik heb les op dinsdag.', [pic('📚👥', 'In de klas'), pic('💻🏠', 'Online thuis')]),
   q('t-lopend', 'twee', 'kiezen', 'Hoe gaat u liever naar de supermarkt? Vertel ook hoe vaak.', 'Ik kies lopen. Dat is fijn, want het is dichtbij. Ik ga een keer per week.', [pic('🚶', 'Lopen'), pic('🚲', 'Met de fiets')]),
-  q('t-pauzewaar', 'twee', 'kiezen', 'Wat doet u liever in de pauze? Vertel ook waar.', 'Ik kies de wandeling. Dat is gezond, want ik zit veel. Ik loop rond het kantoor.', [pic('🚶', 'Een wandeling'), pic('💻', 'Doorwerken')]),
+  q('t-pauzewaar', 'twee', 'kiezen', 'Wat doet u liever in de pauze? Vertel ook waar.', 'Ik kies doorwerken. Dat is makkelijk, want ik hoef niet te reizen. Ik werk thuis, dus ik doe meer werk.', [pic('🚶', 'Een wandeling'), pic('💻', 'Doorwerken')]),
 
   // Part 4: three pictures, tell them in order. Every practice site asks it the
   // same way: a scene line, then Vertel wat ... doet. Vertel iets over alle plaatjes.
