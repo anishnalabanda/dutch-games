@@ -257,7 +257,10 @@ which lists every glossary word. `npm run check:content` fails when a glossary w
 there, or a `verb`-flagged word is not listed as a verb, so **a new glossary word needs a
 topic and type too**. The
 owner can make, rename and delete their own categories and move a word into one; deleting a
-category sends its words back to their ready-made ones. Everything is one value under
+category sends its words back to their ready-made ones. A **search box** at the top filters the
+drawer to one flat list: a word matches on its Dutch, its English meaning or the English of its
+word parts (so `doctor` finds `huisarts`), case and accents ignored, whole-word and prefix
+matches first; it clears when the drawer closes. Everything is one value under
 `nl.saved.words`, which syncs like progress, belongs to no game and is not private.
 **Guess mode** (a switch at the top of the drawer) blurs each English meaning until it is
 tapped, then offers ✓/✗ to mark it, with a tally. The switch and the marks are kept on the

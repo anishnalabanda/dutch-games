@@ -23,6 +23,33 @@ interface Guess {
 }
 const GuessContext = createContext<Guess | null>(null)
 
+/** Lowercase, accents stripped, so `cafe` finds `café` and `Werk` finds `werk`. */
+const fold = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim()
+
+/**
+ * Saved words whose Dutch or English contains the query. A word that starts
+ * with it, in either language or in any word of its meaning, comes first;
+ * last, a compound whose parts' English has it (`huisarts`: house · doctor).
+ */
+function searchWords(words: SavedWord[], query: string): SavedWord[] {
+  const q = fold(query)
+  const tokens = (s: string) => s.split(/[^a-z0-9']+/)
+  const rank = (w: SavedWord) => {
+    const nl = fold(w.word)
+    const en = fold(lookupWord(w.word)?.gloss ?? '')
+    if (nl === q || tokens(en).includes(q)) return 0
+    if (nl.startsWith(q) || tokens(en).some((t) => t.startsWith(q))) return 1
+    if (nl.includes(q) || en.includes(q)) return 2
+    if (wordParts(w.word)?.some(([, partEn]) => fold(partEn).includes(q))) return 3
+    return -1
+  }
+  return words
+    .map((w) => ({ w, r: rank(w) }))
+    .filter((x) => x.r >= 0)
+    .sort((a, b) => a.r - b.r || a.w.word.localeCompare(b.w.word, 'nl'))
+    .map((x) => x.w)
+}
+
 /**
  * The saved-words sidebar, on every page: a button in the corner opens a drawer
  * with the words grouped by topic, then word type, your own categories first.
@@ -36,6 +63,11 @@ export function SavedWordsPanel() {
   const [marks, setMarks] = useState(readMarks)
   // A marked word has been seen, so it opens with its meaning showing.
   const [revealed, setRevealed] = useState<Set<string>>(() => new Set(Object.keys(marks)))
+  const [query, setQuery] = useState('')
+  // Each opening starts on the whole list, not on the last search.
+  useEffect(() => {
+    if (!open) setQuery('')
+  }, [open])
 
   const resetGuess = () => {
     setRevealed(new Set())
@@ -142,37 +174,77 @@ export function SavedWordsPanel() {
               </p>
             )}
 
-            {custom.map((c) => (
-              <CustomGroup key={c.id} category={c} words={inCustom(c)} />
-            ))}
+            {saved.words.length > 0 && (
+              <div className="saved-form saved-search" role="search">
+                <input
+                  type="search"
+                  aria-label="Search saved words, in Dutch or English"
+                  placeholder="Search in Dutch or English"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  onKeyDown={(e) => {
+                    // Escape clears the search first; a second Escape closes the drawer.
+                    if (e.key === 'Escape' && query) {
+                      e.stopPropagation()
+                      setQuery('')
+                    }
+                  }}
+                />
+              </div>
+            )}
 
-            {TOPICS.map((t) => {
-              const words = ready.filter((w) => defaultCategory(w.word).topic === t.id)
-              if (words.length === 0) return null
-              return (
-                <details key={t.id} className="saved-group" open>
-                  <summary>
-                    {t.label} <span className="saved-group-count">{words.length}</span>
-                  </summary>
-                  {WORD_TYPES.map((type) => {
-                    const ofType = words.filter((w) => defaultCategory(w.word).type === type.id)
-                    if (ofType.length === 0) return null
-                    return (
-                      <section key={type.id} className="saved-type">
-                        <h3 className="saved-type-head">{type.label}</h3>
-                        <WordList words={ofType} />
-                      </section>
-                    )
-                  })}
-                </details>
-              )
-            })}
+            {query.trim() ? (
+              <SearchResults words={searchWords(saved.words, query)} />
+            ) : (
+              <>
+                {custom.map((c) => (
+                  <CustomGroup key={c.id} category={c} words={inCustom(c)} />
+                ))}
 
-            <NewCategory />
+                {TOPICS.map((t) => {
+                  const words = ready.filter((w) => defaultCategory(w.word).topic === t.id)
+                  if (words.length === 0) return null
+                  return (
+                    <details key={t.id} className="saved-group" open>
+                      <summary>
+                        {t.label} <span className="saved-group-count">{words.length}</span>
+                      </summary>
+                      {WORD_TYPES.map((type) => {
+                        const ofType = words.filter((w) => defaultCategory(w.word).type === type.id)
+                        if (ofType.length === 0) return null
+                        return (
+                          <section key={type.id} className="saved-type">
+                            <h3 className="saved-type-head">{type.label}</h3>
+                            <WordList words={ofType} />
+                          </section>
+                        )
+                      })}
+                    </details>
+                  )
+                })}
+
+                <NewCategory />
+              </>
+            )}
           </aside>
         </>
       )}
     </GuessContext.Provider>
+  )
+}
+
+function SearchResults({ words }: { words: SavedWord[] }) {
+  return (
+    <section className="saved-search-results" aria-live="polite">
+      <h3 className="saved-type-head">
+        {words.length === 1 ? '1 match' : `${words.length} matches`}
+      </h3>
+      {words.length === 0 ? (
+        <p className="saved-empty">No saved word has that in its Dutch or its English.</p>
+      ) : (
+        <WordList words={words} />
+      )}
+    </section>
   )
 }
 
