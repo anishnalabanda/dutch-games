@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useRef, useState, type FormEvent } from 'react'
+import { createContext, useContext, useEffect, useRef, useState, type FormEvent, type MouseEvent } from 'react'
 import { lookupWord } from '../games/glossary'
 import { speakDutch, speechSupported } from '../games/luisteren/speech'
 import { TOPICS, TOPIC_LABEL, WORD_TYPES, defaultCategory } from './categories'
@@ -64,9 +64,21 @@ export function SavedWordsPanel() {
   // A marked word has been seen, so it opens with its meaning showing.
   const [revealed, setRevealed] = useState<Set<string>>(() => new Set(Object.keys(marks)))
   const [query, setQuery] = useState('')
+  // One group open at a time, and none when the drawer opens (the owner's choice).
+  const [openGroup, setOpenGroup] = useState<string | null>(null)
+  const groupProps = (id: string) => ({
+    open: openGroup === id,
+    onSummaryClick: (e: MouseEvent) => {
+      e.preventDefault()
+      setOpenGroup(openGroup === id ? null : id)
+    },
+  })
   // Each opening starts on the whole list, not on the last search.
   useEffect(() => {
-    if (!open) setQuery('')
+    if (!open) {
+      setQuery('')
+      setOpenGroup(null)
+    }
   }, [open])
 
   const resetGuess = () => {
@@ -198,15 +210,16 @@ export function SavedWordsPanel() {
             ) : (
               <>
                 {custom.map((c) => (
-                  <CustomGroup key={c.id} category={c} words={inCustom(c)} />
+                  <CustomGroup key={c.id} category={c} words={inCustom(c)} {...groupProps(`custom:${c.id}`)} />
                 ))}
 
                 {TOPICS.map((t) => {
                   const words = ready.filter((w) => defaultCategory(w.word).topic === t.id)
                   if (words.length === 0) return null
+                  const group = groupProps(`topic:${t.id}`)
                   return (
-                    <details key={t.id} className="saved-group" open>
-                      <summary>
+                    <details key={t.id} className="saved-group" open={group.open}>
+                      <summary onClick={group.onSummaryClick}>
                         {t.label} <span className="saved-group-count">{words.length}</span>
                       </summary>
                       {WORD_TYPES.map((type) => {
@@ -248,7 +261,17 @@ function SearchResults({ words }: { words: SavedWord[] }) {
   )
 }
 
-function CustomGroup({ category, words }: { category: CustomCategory; words: SavedWord[] }) {
+function CustomGroup({
+  category,
+  words,
+  open,
+  onSummaryClick,
+}: {
+  category: CustomCategory
+  words: SavedWord[]
+  open: boolean
+  onSummaryClick: (e: MouseEvent) => void
+}) {
   const saved = useSavedWords()!
   const [renaming, setRenaming] = useState(false)
   const [name, setName] = useState(category.name)
@@ -260,8 +283,8 @@ function CustomGroup({ category, words }: { category: CustomCategory; words: Sav
   }
 
   return (
-    <details className="saved-group saved-group-custom" open>
-      <summary>
+    <details className="saved-group saved-group-custom" open={open}>
+      <summary onClick={onSummaryClick}>
         {category.name} <span className="saved-group-count">{words.length}</span>
         <span className="saved-group-tag">yours</span>
       </summary>

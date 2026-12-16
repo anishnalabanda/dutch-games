@@ -252,7 +252,7 @@ When a game adds new Dutch text, add its new words to the glossary;
 A **Saved words** button in the corner of every page opens a drawer (`src/saved/`) listing
 the words saved with ＋. Each word lands in a ready-made **topic** (Health, Housing, Rules and
 law, Talking and language, Small words…) and, inside it, under its **word type** (Nouns, Verbs,
-Adjectives…), never by the game it was saved from. Both come from `saved/wordCategories.ts`,
+Adjectives…), never by the game it was saved from. The groups open closed and work as an accordion: opening one closes the other. Both come from `saved/wordCategories.ts`,
 which lists every glossary word. `npm run check:content` fails when a glossary word has no line
 there, or a `verb`-flagged word is not listed as a verb, so **a new glossary word needs a
 topic and type too**. The
